@@ -56,3 +56,10 @@ Manba: Abdurahimning papkalari bo'yicha boshqa AI qilgan tahlil (2 qism). Faktla
 - Uyqu 7–8 soat, 22:00–23:00, uxlashdan 1 soat oldin ekran yo'q, shakar/gazli cheklash.
 - Har kuni 10 daqiqa → yiliga 60+ soat.
 - Qiyinchilikda tashlamaslik, kichik muntazam qadamlar, tavakkal va harakat.
+
+## 8. "Маркетинг на миллион" (qo'shimcha detallar)
+- Xizmatlarda yangi mijozning katta qismi (~90% gacha, taxminiy) egasining shaxsi, qadriyati va tarixiga bog'liq: "oshxonada sham yasash", "podvalda massaj", "3 dollar bilan boshlash" kabi real hikoyalar.
+- Auditoriya yozsa — shaxsan javob berish va uning biznesiga performance'ni qanday qo'llashni amaliy tushuntirish ishonchni oshiradi.
+- Seth Godin: shovqin ko'p; marketing = odamlar bo'lishishga arziydigan (remarkable) narsa yaratish; smallest viable market; ularning ichki hikoyasi/orzusiga mos hikoya; va'dada barqaror bo'lish.
+- Shaxsiy brend = ishonch; bloging = tanilish/qamrov. Yirik tadbirkorlar kam, lekin aniq pozitsiya bilan chiqishi mumkin.
+- Edward Bernays: PR va targ'ibot iste'mol odatlarini qanday shakllantirgani — mexanizmlarni chuqur tushunish uchun.
