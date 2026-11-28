@@ -63,3 +63,17 @@ Manba: Abdurahimning papkalari bo'yicha boshqa AI qilgan tahlil (2 qism). Faktla
 - Seth Godin: shovqin ko'p; marketing = odamlar bo'lishishga arziydigan (remarkable) narsa yaratish; smallest viable market; ularning ichki hikoyasi/orzusiga mos hikoya; va'dada barqaror bo'lish.
 - Shaxsiy brend = ishonch; bloging = tanilish/qamrov. Yirik tadbirkorlar kam, lekin aniq pozitsiya bilan chiqishi mumkin.
 - Edward Bernays: PR va targ'ibot iste'mol odatlarini qanday shakllantirgani — mexanizmlarni chuqur tushunish uchun.
+
+## 9. "Маркетинг на миллион" [41]–[50]
+- Kotler: marketing = ehtiyojni qondirib foyda, yangi mijoz jalb, mavjudini saqlash. Differensiatsiya: nom, personaj (Mickey Mouse), rang (IBM ko'k, Kodak qizil-sariq) — ko'chirish qiyin va tushunarli ustunlik.
+- 5 pozitsiyalash: ko'proqqa ko'proq (Starbucks); ko'proqqa o'sha narxda (Lexus $36K vs $72K raqobatchi — tekshirilsin); ko'proqqa kamroq (P&G); o'sha narsa arzonroq (Amazon kitob); kamroqqa ancha kam.
+- DRR = reklama xarajati / tushum. Mebel e-com uchun ideal ~15–18% (keysdagi raqam).
+- Prognoz: bozor o'rtachasi + o'rtacha chek, konversiya, LTV, qaror muddati.
+- Agentlik/xizmat — ekspertiza va tavsiya; e-com — mahsulot, narx, reklama; brendli trafik eng sodiq.
+- Agentlik tanlash: hisob-kitob emas, bajarish mas'uliyati va kafolat muhim.
+- Growth hacking: gipoteza → sinov → ishlaganini qoldirish. Ko'p ma'lumotda cho'kmaslik, amaliyotga fokus.
+- Ketma-ketlik: biznes-model → biznes-strategiya → marketing strategiya.
+- Standart mahsulot (iPhone, Malika bozori): narx bilan raqobat qiyin → servis, kutib olish, kafolat, izchil brend.
+- Remarkable: odamlar bir-biriga aytib beradigan haqiqiy qiymat.
+- Nima sotish: analitika, kalit so'zlar, trendlar, inqirozdagi yangi ehtiyojlar.
+- Bubble and prune: avval ko'p variant sinash, keyin eng natijalisini qoldirib, ortiqchasini kesish.
