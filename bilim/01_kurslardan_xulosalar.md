@@ -77,3 +77,20 @@ Manba: Abdurahimning papkalari bo'yicha boshqa AI qilgan tahlil (2 qism). Faktla
 - Remarkable: odamlar bir-biriga aytib beradigan haqiqiy qiymat.
 - Nima sotish: analitika, kalit so'zlar, trendlar, inqirozdagi yangi ehtiyojlar.
 - Bubble and prune: avval ko'p variant sinash, keyin eng natijalisini qoldirib, ortiqchasini kesish.
+
+## 10. "Маркетинг на миллион" (to'liq jamlanma)
+- Ma'lumot amalda ishlatilmasa — bilim emas.
+- Strategiya 3–5 yilga barqaror; instrumentlar (sayt, SMM, AI) o'zgaradi. Strategiyada 20–30% xato ehtimoli normal; tayyorgarliksizlik fors-major emas.
+- Narxni tushirish xato → podacha, upakovka, offer ustida ishlash.
+- Biznes sikli: kirish (performance marketolog, tez sotib ko'rish, CustDev; katta bloger/ochilishga pul tikmaslik) → o'sish/yetuklik (10–20% ulush, brend/kreativ) → pasayish (rebrending).
+- Bo'rttirilgan va'da bilan tez sotuv NPS'ni o'ldiradi → performance + 1 yillik strategiya birga.
+- Marketologni tekshirish: "Lid necha puldan? Konversiya qancha?" — bajargan yoddan biladi.
+- Tadbirkor bilishi kerak: lid, konversiya, voronka, ROMI.
+- AI'ga 100% suyanish chuqur/tanqidiy fikrlashni pasaytiradi; strategiya inson qo'lida.
+- Manbalar: Kotler "Fundamentals of Marketing", Alex Hormozi, Russell Brunson. Mindset → qiymatga asoslangan qimmat sotuv → jarayonlar.
+- O'zbekiston marketing bozori katta va o'smoqda (keysdagi "milliard dollar" — tekshirilmagan).
+- Raqobat emas, kooperatsiya: bozorni birga kengaytirish.
+- MarkCom: norozi mijozni ayblamaslik, uzr + keyingi xizmatga chegirma.
+- Hayp (Cybertruck kabi) brendga bog'lansa arzon trafik; lekin yolg'on va arzonlashtirish yo'q.
+- Raqobatchi agentlikni yomonlash — noto'g'ri; muammo ko'pincha mijozning ichki tizimida.
+- Yagona standart (Sofiya qandolatchilik misoli) va Welcome Training video-darsliklar.
