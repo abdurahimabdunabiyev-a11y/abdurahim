@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontent Studio — shaxsiy brend va kontent marketing</title>
+<meta name="description" content="Ekspertligingizni kuchli brendga aylantiramiz: strategiya, ssenariy, syomka, montaj va target bitta jamoada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0c; --bg2:#121216; --card:#16161b; --line:#26262e;
+  --text:#f2f2f4; --muted:#9a9aa6; --accent:#d4ff3a; --accent-ink:#0a0a0c;
+  --hot:#ff6a3d; --r:22px; --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,.logo,.big{font-family:Unbounded,Manrope,sans-serif;letter-spacing:-.02em;line-height:1.08}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent)}
+h2{font-size:clamp(30px,5vw,54px);font-weight:700;margin-bottom:20px}
+h2 .dim{color:var(--muted)}
+.lead{color:var(--muted);font-size:18px;max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;font-family:inherit}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(212,255,58,.55)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--text)}
+.btn .arr{transition:transform .2s}.btn:hover .arr{transform:translateX(4px)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(10,10,12,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:19px;font-weight:800}
+.logo b{color:var(--accent)}
+.menu{display:flex;gap:30px;font-size:15px;color:var(--muted);font-weight:600}
+.menu a:hover{color:var(--text)}
+.nav .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--text);width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px auto;transition:.3s}
+
+/* HERO */
+.hero{padding:160px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:720px;height:720px;right:-220px;top:-200px;background:radial-gradient(circle,rgba(212,255,58,.16),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 20%,#000 0%,transparent 60%);opacity:.35;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,5.4vw,72px);font-weight:800;margin-bottom:26px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-bottom:36px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.hero-card{background:linear-gradient(160deg,#1c1c22,#111115);border:1px solid var(--line);border-radius:28px;padding:26px;position:relative}
+.phone{aspect-ratio:9/14;border-radius:20px;background:linear-gradient(180deg,#2a2a33,#0f0f13);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:20px}
+.phone .rec{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
+.phone .rec i{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.phone .play{position:absolute;inset:0;margin:auto;width:70px;height:70px;border-radius:50%;background:rgba(212,255,58,.95);display:grid;place-items:center}
+.phone .play::after{content:"";border-left:20px solid var(--accent-ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.phone .cap{font-family:Unbounded;font-weight:700;font-size:20px;line-height:1.15;position:relative}
+.phone .cap span{background:var(--accent);color:var(--accent-ink);padding:0 6px}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:5px;padding:0 20px 110px;opacity:.25}
+.bars i{flex:1;background:var(--accent);border-radius:3px;animation:eq 1.4s ease-in-out infinite alternate}
+@keyframes eq{from{height:12%}to{height:62%}}
+.float-stat{position:absolute;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -20px #000}
+.float-stat b{font-family:Unbounded;font-size:20px;display:block;color:var(--accent)}
+.float-stat small{color:var(--muted);font-size:12px}
+.fs1{left:-34px;top:40px;animation:fl 5s ease-in-out infinite}
+.fs2{right:-24px;bottom:60px;animation:fl 5s ease-in-out -2.5s infinite}
+@keyframes fl{50%{transform:translateY(-10px)}}
+
+/* MARQUEE */
+.marquee{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--bg2)}
+.track{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite}
+.track span{font-family:Unbounded;font-size:20px;font-weight:500;color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.track span::after{content:"✦";color:var(--accent);font-size:16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 26px}
+.stat .big{white-space:nowrap;font-size:clamp(24px,3.2vw,44px);font-weight:800;color:var(--accent);margin-bottom:6px}
+.stat p{font-weight:700}
+.stat small{color:var(--muted);font-size:14px;display:block;margin-top:4px}
+.note{color:var(--muted);font-size:13px;margin-top:20px}
+
+/* PAINS */
+.pains{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:50px}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s}
+.pain:hover{border-color:#3a3a46}
+.pain .n{font-family:Unbounded;font-size:14px;color:var(--muted)}
+.pain h3{font-size:22px;font-weight:700}
+.pain p{color:var(--muted)}
+.pain .fix{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line);font-weight:700;display:flex;gap:10px}
+.pain .fix::before{content:"→";color:var(--accent)}
+
+/* SERVICES */
+.svc-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--muted)}
+.svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.svc:hover{transform:translateY(-4px);border-color:var(--accent)}
+.svc .ico{width:48px;height:48px;border-radius:14px;background:rgba(212,255,58,.1);display:grid;place-items:center;color:var(--accent)}
+.svc .ico svg{width:24px;height:24px}
+.svc .n{position:absolute;right:24px;top:22px;font-family:Unbounded;color:#2e2e38;font-size:30px;font-weight:800}
+.svc h3{font-size:20px;font-weight:700}
+.svc p{color:var(--muted);font-size:15px}
+.svc .out{margin-top:auto;font-size:14px;font-weight:700;color:var(--accent)}
+
+/* CASES */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:50px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.case .top{padding:30px;background:linear-gradient(135deg,#1e2410,#16161b 60%);border-bottom:1px solid var(--line)}
+.case.alt .top{background:linear-gradient(135deg,#2a160f,#16161b 60%)}
+.case .tag{font-size:13px;color:var(--muted);font-weight:600}
+.case h3{font-size:28px;margin:8px 0 18px}
+.case .big{white-space:nowrap;font-size:52px;font-weight:800;color:var(--accent)}
+.case.alt .big{color:var(--hot)}
+.case .top small{color:var(--muted)}
+.case .body{padding:30px;display:flex;flex-direction:column;gap:16px;flex:1}
+.case ul{list-style:none;display:grid;gap:10px}
+.case li{display:flex;gap:12px;font-size:15px}
+.case li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:50%;background:var(--accent)}
+.case .link{margin-top:auto;font-weight:700;display:inline-flex;gap:8px}
+.projects{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.proj{border:1px solid var(--line);border-radius:18px;padding:20px}
+.proj b{display:block;font-size:16px}
+.proj small{color:var(--muted)}
+
+/* PROCESS */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px;counter-reset:s}
+.step{border-top:2px solid var(--line);padding-top:24px;position:relative}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:Unbounded;font-weight:800;font-size:15px;color:var(--accent-ink);background:var(--accent);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;position:absolute;top:-22px}
+.step h3{font-size:19px;margin:30px 0 10px}
+.step p{color:var(--muted);font-size:15px}
+.step small{display:block;margin-top:12px;font-weight:700;font-size:14px}
+.promise{margin-top:50px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px}
+.promise h3{font-size:24px}
+.promise ul{list-style:none;display:grid;gap:12px}
+.promise li{display:flex;gap:12px}
+.promise li::before{content:"✓";color:var(--accent);font-weight:800}
+
+/* PRICING */
+.prices{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin-top:50px;align-items:stretch}
+.price{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:18px;position:relative}
+.price.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.price .badge{position:absolute;top:24px;right:24px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:6px 12px;border-radius:999px;background:var(--accent-ink);color:var(--accent)}
+.price h3{font-size:24px}
+.price .term{font-weight:600;opacity:.7}
+.price .big{font-size:56px;font-weight:800}
+.price .big small{font-size:18px;font-family:Manrope;font-weight:600;opacity:.7}
+.price ul{list-style:none;display:grid;gap:12px;flex:1;align-content:start}
+.price li{display:flex;gap:12px}
+.price li::before{content:"✓";font-weight:800;color:var(--accent)}
+.price.main li::before{color:var(--accent-ink)}
+.price.main .btn{background:var(--accent-ink);color:var(--accent)}
+
+/* FOUNDER */
+.founder{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.photo{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#24242c,#121216);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.photo span{font-family:Unbounded;font-size:110px;font-weight:800;color:#2c2c36}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.founder h3{font-size:32px;margin-bottom:6px}
+.founder .role{color:var(--accent);font-weight:700;margin-bottom:22px}
+.founder p{color:var(--muted);margin-bottom:16px;font-size:17px}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+/* FAQ */
+.faq{max-width:860px;margin:50px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:26px 0;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Unbounded;font-size:24px;color:var(--accent);transition:transform .3s;line-height:1}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 40px 26px 0}
+
+/* FORM */
+.apply{background:var(--bg2);border-top:1px solid var(--line)}
+.apply-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px}
+.progress{display:flex;gap:8px;margin-bottom:28px}
+.progress i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.progress i.on{background:var(--accent)}
+.fstep{display:none;flex-direction:column;gap:18px}
+.fstep.on{display:flex;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.fstep h3{font-size:20px}
+label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:14px}
+input,textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font:inherit;font-size:16px;width:100%;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:100px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;transition:.2s}
+.opts input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opts input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.fnav{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.err{color:var(--hot);font-size:14px;min-height:20px}
+.privacy{color:var(--muted);font-size:13px}
+.done{display:none;text-align:center;padding:40px 10px}
+.done .ok{width:70px;height:70px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:34px;font-weight:800;margin:0 auto 20px}
+.done h3{font-size:24px;margin-bottom:10px}
+.done p{color:var(--muted)}
+
+footer{padding:50px 0;border-top:1px solid var(--line)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.foot a:hover{color:var(--text)}
+.sticky-cta{display:none}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* MOBILE */
+@media (max-width:960px){
+  section{padding:80px 0}
+  .menu{position:fixed;inset:72px 0 auto;background:var(--bg);flex-direction:column;gap:0;padding:10px 20px 24px;border-bottom:1px solid var(--line);transform:translateY(-120%);transition:transform .35s;z-index:-1}
+  .menu.open{transform:none}
+  .menu a{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+  .burger{display:block}
+  .nav .btn{display:none}
+  .hero{padding:120px 0 60px}
+  .hero-grid,.svc-head,.founder,.apply-grid,.promise,.prices,.cases{grid-template-columns:1fr}
+  .hero-card{max-width:380px;margin:20px auto 0}
+  .fs1{left:-10px}.fs2{right:-10px}
+  .stats,.steps{grid-template-columns:repeat(2,1fr)}
+  .svcs{grid-template-columns:1fr 1fr}
+  .projects{grid-template-columns:1fr 1fr}
+  .steps{row-gap:46px}
+  .founder .photo{max-width:420px}
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;justify-content:center;transform:translateY(140%);transition:transform .35s}
+  .sticky-cta.show{transform:none}
+}
+@media (max-width:600px){
+  .pains,.svcs{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:10px}
+  .stat{padding:22px 18px}
+  .form,.price{padding:24px}
+  .case .top,.case .body{padding:24px}
+  .case .big{font-size:42px}
+  .price .big{font-size:46px}
+  .wrap{padding:0 16px}
+  .hero h1{font-size:clamp(28px,8.2vw,40px)}
+  .fs1{left:-6px}.fs2{right:-6px}
+}
+.hero-grid>*,.svc-head>*,.founder>*,.apply-grid>*{min-width:0}
+h1,h2,h3{overflow-wrap:break-word}
+html,body{overflow-x:clip}
+[hidden]{display:none!important}
+@media (max-width:600px){.price .badge{position:static;align-self:flex-start}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#hero" class="logo" data-brand-logo>KONTENT<b>·</b>STUDIO</a>
+    <nav class="menu" id="menu">
+      <a href="#natijalar">Natijalar</a>
+      <a href="#xizmatlar">Xizmatlar</a>
+      <a href="#keyslar">Keyslar</a>
+      <a href="#tariflar">Hamkorlik</a>
+      <a href="#savollar">Savollar</a>
+    </nav>
+    <a href="#ariza" class="btn btn-main">Ariza qoldirish</a>
+    <button class="burger" id="burger" aria-label="Menyu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rv">Shaxsiy brend · Kontent marketing</div>
+      <h1 class="rv">Bilimingizni <em>sotadigan</em> brendga aylantiramiz.</h1>
+      <p class="lead rv">Siz o'z ishingizning ustasisiz. Biz buni auditoriyangizga tushunarli va qiziqarli qilib ko'rsatamiz. Strategiya, ssenariy, syomka, montaj va reklama — bitta jamoada.</p>
+      <div class="cta-row rv">
+        <a href="#ariza" class="btn btn-main">Bepul diagnostika <span class="arr">→</span></a>
+        <a href="#keyslar" class="btn btn-ghost">Keyslarni ko'rish</a>
+      </div>
+    </div>
+    <div class="hero-card rv">
+      <div class="phone">
+        <div class="bars"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.7s"></i><i style="animation-delay:-.1s"></i><i style="animation-delay:-.9s"></i><i style="animation-delay:-.5s"></i><i style="animation-delay:-1.1s"></i><i style="animation-delay:-.2s"></i></div>
+        <div class="rec"><i></i> REELS · 0:24</div>
+        <div class="play"></div>
+        <div class="cap">Mijoz videodan keyin <span>Direct'ga</span> yozadi</div>
+      </div>
+      <div class="float-stat fs1"><b data-count="10000" data-prefix="+">+10 000</b><small>obunachi · 2 oyda</small></div>
+      <div class="float-stat fs2"><b data-count="20" data-suffix="+">20+</b><small>loyiha</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Ta'lim markazlari</span><span>Klinikalar</span><span>Qurilish</span><span>Avtosalonlar</span><span>Ekspertlar</span><span>B2B kompaniyalar</span><span>Restoranlar</span>
+    <span>Ta'lim markazlari</span><span>Klinikalar</span><span>Qurilish</span><span>Avtosalonlar</span><span>Ekspertlar</span><span>B2B kompaniyalar</span><span>Restoranlar</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<section id="natijalar">
+  <div class="wrap">
+    <div class="eyebrow rv">Natijalar</div>
+    <h2 class="rv">Gapdan ko'ra <span class="dim">raqam.</span></h2>
+    <div class="stats">
+      <div class="stat rv"><div class="big" data-count="10000" data-prefix="+">+10 000</div><p>obunachi</p><small>Loyiha A: 2 oyda</small></div>
+      <div class="stat rv"><div class="big" data-count="290000">290 000</div><p>obunachi</p><small>Loyiha B: noldan, 3 yilda</small></div>
+      <div class="stat rv"><div class="big" data-count="20" data-suffix="+">20+</div><p>loyiha</p><small>turli sohalarda</small></div>
+      <div class="stat rv"><div class="big" data-count="3" data-suffix="+">3+</div><p>yil</p><small>media sohasida tajriba</small></div>
+    </div>
+    <p class="note rv">Natijalar aniq loyiha davriga tegishli. Bu boshqa loyiha uchun kafolat emas.</p>
+  </div>
+</section>
+
+<!-- PAINS -->
+<section style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow rv">Tanish holatmi?</div>
+    <h2 class="rv">Sahifa yuritilyapti. <span class="dim">Lekin natija qani?</span></h2>
+    <p class="lead rv">Ko'pincha videolar yetarli. Lekin odam videodan keyin nima qilishni bilmaydi: taklif ko'rinmaydi, yozish yo'li yo'q.</p>
+    <div class="pains">
+      <div class="pain rv"><span class="n">01</span><h3>Kontent bor, yo'nalish yo'q.</h3><p>Postlar chiqyapti, lekin kimga va nima uchun gapirayotganingiz bir-biriga bog'lanmayapti.</p><div class="fix">Auditoriya va taklifdan boshlaymiz.</div></div>
+      <div class="pain rv"><span class="n">02</span><h3>Ekspertsiz, lekin vaqt yo'q.</h3><p>G'oya, ssenariy, syomka va montaj asosiy ishingizdan vaqt olib qo'yyapti.</p><div class="fix">G'oyadan montajgacha jamoa qiladi.</div></div>
+      <div class="pain rv"><span class="n">03</span><h3>Ko'rishlar bor, murojaat kam.</h3><p>Odam videoni ko'radi, lekin xizmatni tushunmaydi yoki keyingi qadamni topolmaydi.</p><div class="fix">Kontentdan arizagacha yo'l quramiz.</div></div>
+      <div class="pain rv"><span class="n">04</span><h3>Reklama ketyapti, xulosa yo'q.</h3><p>Qaysi mavzu, kreativ yoki taklif ishlayotgani raqamda ko'rinmayapti.</p><div class="fix">Har hafta o'lchaymiz va qaror qilamiz.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="xizmatlar">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <div class="eyebrow rv">Strategiyadan nashrgacha</div>
+        <h2 class="rv">Siz ekspertsiz.<br><span class="dim">Qolgani bizda.</span></h2>
+      </div>
+      <div>
+        <p class="lead rv">G'oya, ssenariy, syomka, montaj, nashr va reklamani bitta jamoa qiladi. Siz faqat syomka kuni va tasdiq uchun vaqt ajratasiz.</p>
+        <div class="chips rv"><span class="chip">Ta'lim</span><span class="chip">Klinikalar</span><span class="chip">Qurilish</span><span class="chip">Avtosalonlar</span><span class="chip">B2B</span></div>
+      </div>
+    </div>
+    <div class="svcs">
+      <div class="svc rv"><span class="n">01</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/></svg></div><h3>Strategiya va pozitsiyalash</h3><p>Kim uchun, nima haqida va qanday gapirishingizni aniqlaymiz. Auditoriya, raqobatchilar va taklifdan bitta aniq yo'nalish chiqaramiz.</p><div class="out">Brend yo'nalishi va ish rejasi</div></div>
+      <div class="svc rv"><span class="n">02</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></div><h3>Profilni qadoqlash</h3><p>Bio, highlights, muqova va vizual uslubni birlashtiramiz. Profil xizmatingizni tushuntiradi va yozishni osonlashtiradi.</p><div class="out">Tushunarli, yaxlit profil</div></div>
+      <div class="svc rv"><span class="n">03</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></div><h3>Kontent va ssenariylar</h3><p>Auditoriya savollaridan rubrika tuzamiz. Kuchli boshlanish (hook) va tabiiy ssenariylar yozamiz.</p><div class="out">Kontent reja va tayyor ssenariylar</div></div>
+      <div class="svc rv"><span class="n">04</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></div><h3>Syomka va montaj</h3><p>Kadr, yorug'lik, nutq va montajni brendingiz uslubiga moslaymiz. Subtitr, motion grafika, ovoz — hammasi.</p><div class="out">Kelishilgan hajmda tayyor video</div></div>
+      <div class="svc rv"><span class="n">05</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></div><h3>Target va murojaatlar</h3><p>Taklif va kreativlarni sinaymiz. Reklamadan profilga, kontentdan arizaga olib boradigan yo'lni tartibga solamiz.</p><div class="out">Kreativlar va reklama boshqaruvi</div></div>
+      <div class="svc rv"><span class="n">06</span><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg></div><h3>Tahlil va keyingi qadam</h3><p>Ko'rishlar bilan to'xtamaymiz. Obuna, murojaat va sotuv ma'lumotini ko'rib, keyingi oy rejasini tuzamiz.</p><div class="out">Haftalik xulosa, oylik hisobot</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="keyslar" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow rv">Keyslar</div>
+    <h2 class="rv">Qilingan ish. <span class="dim">O'lchangan natija.</span></h2>
+    <div class="cases">
+      <article class="case rv">
+        <div class="top"><span class="tag">Ta'lim · o'quv markazi</span><h3>Loyiha A</h3><div class="big">+10 000</div><small>obunachi · 2 oyda</small></div>
+        <div class="body">
+          <p style="color:var(--muted)">O'quvchi va ota-onalarning savollaridan kontent qurdik: imtihon, ustozlar, dars usuli, foydali qo'llanmalar.</p>
+          <ul><li>Imtihon va tayyorgarlik savollaridan mavzular</li><li>Ustozlar va dars usulini tanishtiruvchi videolar</li><li>Izohdagi kalit so'z orqali Telegram'ga yo'l</li></ul>
+          <a href="#" class="link">Profilni ko'rish <span>↗</span></a>
+        </div>
+      </article>
+      <article class="case alt rv">
+        <div class="top"><span class="tag">Savdo · maishiy texnika</span><h3>Loyiha B</h3><div class="big">290 000</div><small>obunachi · noldan, 3 yilda</small></div>
+        <div class="body">
+          <p style="color:var(--muted)">Mahsulot foydasini oddiy tilda ochadigan obzorlar, amaliy kontent va izchil nashr.</p>
+          <ul><li>Mahsulot qanday ishlashini ko'rsatadigan obzorlar</li><li>Doimiy rubrikalar va izchil nashr</li><li>Organik auditoriyani noldan o'stirish</li></ul>
+          <a href="#" class="link">Profilni ko'rish <span>↗</span></a>
+        </div>
+      </article>
+    </div>
+    <div class="projects">
+      <div class="proj rv"><b>Loyiha A</b><small>Ta'lim</small></div>
+      <div class="proj rv"><b>Loyiha B</b><small>Savdo</small></div>
+      <div class="proj rv"><b>Loyiha C</b><small>Ta'lim</small></div>
+      <div class="proj rv"><b>Loyiha D</b><small>Mebel</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow rv">Qanday ishlaymiz</div>
+    <h2 class="rv">Har qadam <span class="dim">oldindan kelishiladi.</span></h2>
+    <div class="steps">
+      <div class="step rv"><h3>Tanishamiz</h3><p>Biznesingiz, mijozlaringiz savollari va sahifaning hozirgi holatini o'rganamiz.</p><small>Boshlang'ich holat va vazifalar</small></div>
+      <div class="step rv"><h3>Rejani kelishamiz</h3><p>Maqsad, mavzular, ssenariylar, syomka tartibi va o'lchanadigan ko'rsatkichlar.</p><small>Strategiya va taqvim</small></div>
+      <div class="step rv"><h3>Ishlab chiqaramiz</h3><p>Syomka, montaj va nashrni jamoa olib boradi. Siz faqat syomka va tasdiqqa vaqt ajratasiz.</p><small>Muntazam kontent</small></div>
+      <div class="step rv"><h3>O'lchab, kuchaytiramiz</h3><p>Har hafta qisqa xulosa, har oy raqamli hisobot va keyingi oy rejasi.</p><small>O'sish rejasi</small></div>
+    </div>
+    <div class="promise rv">
+      <h3>Biz nimaga javob beramiz</h3>
+      <ul>
+        <li>Ish hajmi, video soni, muddat va mas'ullar boshlanishdan oldin yozib kelishiladi.</li>
+        <li>Har hafta qisqa xulosa, har oy raqamli hisobot.</li>
+        <li>Sinov paketidan keyin davom etish majburiy emas.</li>
+        <li>Reklama budjeti xizmat haqidan alohida va siz bilan kelishiladi.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="tariflar" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="eyebrow rv">Hamkorlik</div>
+    <h2 class="rv">Avval bir hafta <span class="dim">sinab ko'ring.</span></h2>
+    <div class="prices">
+      <div class="price rv">
+        <div><h3>Sinov</h3><div class="term">1 hafta</div></div>
+        <div class="big" data-price-trial>300 $</div>
+        <p style="color:var(--muted)">Birga ishlashni sinab ko'rish uchun.</p>
+        <ul><li>Profil auditi</li><li>Mavzu va ssenariylar</li><li>Bitta syomkada 6–7 ta video</li><li>Montaj va bir hafta sahifa yuritish</li><li>Bajarilgan ishlar hisoboti</li></ul>
+        <a href="#ariza" class="btn btn-ghost" data-plan="Sinov">Ariza qoldirish <span class="arr">→</span></a>
+      </div>
+      <div class="price main rv">
+        <span class="badge">Asosiy taklif</span>
+        <div><h3>Asosiy hamkorlik</h3><div class="term">4 oy</div></div>
+        <div class="big" data-price-main style="font-size:clamp(34px,4vw,48px)">Kelishiladi <small>· diagnostikadan keyin</small></div>
+        <p style="opacity:.75">Strategiya va kontentni jamoa bilan izchil yuritish.</p>
+        <ul><li>Brend strategiyasi va pozitsiyalash</li><li>Kontent reja va ssenariylar</li><li>Kelishilgan hajmda syomka va montaj</li><li>Nashr va profil yuritish</li><li>Target va arizaga olib boruvchi yo'l</li><li>Haftalik xulosa va oylik tahlil</li></ul>
+        <a href="#ariza" class="btn" data-plan="Asosiy">Ariza qoldirish <span class="arr">→</span></a>
+      </div>
+    </div>
+    <p class="note rv">Reklama budjeti va tashqi xarajatlar alohida. Aniq hajm va narx diagnostikadan keyin kelishiladi.</p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section>
+  <div class="wrap founder">
+    <div class="photo rv"><span data-initials>KS</span><!-- Rasm uchun: <img src="founder.jpg" alt="Asoschi"> --></div>
+    <div>
+      <div class="eyebrow rv">Tanishib olamiz</div>
+      <h3 class="rv" data-founder-name>Asoschi Ismi</h3>
+      <div class="role rv"><span data-brand-name>Kontent Studio</span> asoschisi</div>
+      <p class="rv">Kontent marketing va media sohasida bir necha yillik tajribam bor. Jamoa bilan 20 dan ortiq loyihada ishlaganmiz.</p>
+      <p class="rv">Ishni biznesni va uning mijozini tushunishdan boshlayman: odamlar nimani so'raydi, qayerda ikkilanadi, xizmatni qanday tanlaydi. Shu savollarga javob bergan video odamni Direct'ga yozishga olib keladi.</p>
+      <div class="contacts rv">
+        <a class="btn btn-ghost" data-insta href="#">Instagram</a>
+        <a class="btn btn-ghost" data-tg href="#">Telegram</a>
+        <a class="btn btn-ghost" data-phone href="#">Telefon</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="savollar" style="background:var(--bg2)">
+  <div class="wrap">
+    <div style="text-align:center"><div class="eyebrow rv">Savol-javob</div><h2 class="rv">Oldindan <span class="dim">aniqlashtiramiz.</span></h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Xizmat kimlarga mos?</summary><p>O'z ekspertligi yoki biznesini tizimli ko'rsatmoqchi bo'lgan tadbirkorlar, mutaxassislar va kompaniyalarga. Ayniqsa ta'lim, klinika, qurilish, avtosalon va B2B yo'nalishlariga.</p></details>
+      <details class="rv"><summary>Mendan qancha vaqt talab qilinadi?</summary><p>Boshlang'ich suhbat, ssenariylarni kelishish va syomka kunlari. Jadvalni ish hajmiga qarab oldindan kelishamiz.</p></details>
+      <details class="rv"><summary>Profilim yangi bo'lsa ham boshlasa bo'ladimi?</summary><p>Ha. Unda pozitsiyalash, profilni qadoqlash va birinchi kontent tizimidan boshlaymiz. Sahifa bor bo'lsa, avval audit qilamiz.</p></details>
+      <details class="rv"><summary>Sinov paketidan keyin nima bo'ladi?</summary><p>Tayyor videolarni va ish uslubimizni ko'rasiz. Ma'qul bo'lsa, uzoq muddatli hamkorlikni kelishamiz. Davom etish majburiy emas.</p></details>
+      <details class="rv"><summary>Reklama budjeti narxga kiradimi?</summary><p>Yo'q. Platformaga to'lanadigan budjet alohida. Uni maqsad, auditoriya va test rejasiga qarab birga belgilaymiz.</p></details>
+      <details class="rv"><summary>Natija qachon ko'rinadi?</summary><p>Bu boshlang'ich holat, taklif, auditoriya va budjetga bog'liq. Avval o'lchovlarni belgilaymiz, har hafta kuzatamiz, har oy tahlil qilamiz.</p></details>
+      <details class="rv"><summary>Ariza qoldirsam, to'lov qilishim shartmi?</summary><p>Yo'q. Ariza tanishuv va bepul diagnostika uchun. Shartlar faqat o'zaro kelishuvdan keyin belgilanadi.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section id="ariza" class="apply">
+  <div class="wrap apply-grid">
+    <div>
+      <div class="eyebrow rv">Birinchi qadam</div>
+      <h2 class="rv">Loyihangiz bilan <span class="dim">tanishaylik.</span></h2>
+      <p class="lead rv">Bir necha savolga javob bering. 1 ish kuni ichida o'zimiz bog'lanamiz.</p>
+    </div>
+    <div class="form rv">
+      <form id="form" name="ariza" method="POST" data-netlify="true" netlify-honeypot="bot" novalidate>
+        <input type="hidden" name="form-name" value="ariza">
+        <p hidden><label>Bot: <input name="bot"></label></p>
+        <div class="progress"><i class="on"></i><i></i><i></i></div>
+
+        <div class="fstep on" data-step="0">
+          <h3>Siz haqingizda</h3>
+          <label>Ismingiz<input name="ism" required autocomplete="name"></label>
+          <label>Telefon raqamingiz<input name="telefon" type="tel" required placeholder="+998 __ ___ __ __" autocomplete="tel"></label>
+          <label>Telegram (ixtiyoriy)<input name="telegram" placeholder="@username"></label>
+        </div>
+
+        <div class="fstep" data-step="1">
+          <h3>Loyihangiz</h3>
+          <label>Faoliyatingiz yoki biznesingiz<input name="biznes" required></label>
+          <label>Instagram yoki sayt havolasi (ixtiyoriy)<input name="havola"></label>
+          <div><label style="margin-bottom:10px">Qaysi xizmat kerak?</label>
+            <div class="opts">
+              <label><input type="checkbox" name="xizmat" value="Shaxsiy brend"><span>Shaxsiy brend</span></label>
+              <label><input type="checkbox" name="xizmat" value="Biznes sahifasi"><span>Biznes sahifasi</span></label>
+              <label><input type="checkbox" name="xizmat" value="Kontent va montaj"><span>Kontent va montaj</span></label>
+              <label><input type="checkbox" name="xizmat" value="Target reklama"><span>Target reklama</span></label>
+              <label><input type="checkbox" name="xizmat" value="To'liq marketing"><span>To'liq marketing</span></label>
+              <label><input type="checkbox" name="xizmat" value="Hali bilmayman"><span>Hali bilmayman</span></label>
+            </div>
+          </div>
+          <label>Nimaga erishmoqchisiz?<textarea name="maqsad"></textarea></label>
+        </div>
+
+        <div class="fstep" data-step="2">
+          <h3>Muddat va budjet</h3>
+          <div><label style="margin-bottom:10px">Qachon boshlamoqchisiz?</label>
+            <div class="opts">
+              <label><input type="radio" name="muddat" value="Darhol"><span>Darhol</span></label>
+              <label><input type="radio" name="muddat" value="1 oy ichida"><span>1 oy ichida</span></label>
+              <label><input type="radio" name="muddat" value="Keyinroq"><span>Keyinroq</span></label>
+            </div>
+          </div>
+          <label>Taxminiy oylik budjet
+            <select name="budjet"><option value="">Tanlang</option><option>300 $ gacha</option><option>300–1000 $</option><option>1000–2000 $</option><option>2000 $ dan ko'p</option><option>Hali bilmayman</option></select>
+          </label>
+          <input type="hidden" name="tarif" id="tarif">
+          <p class="privacy">Ma'lumotlaringizni faqat bizning jamoa ko'radi va ular siz bilan bog'lanish uchun ishlatiladi.</p>
+        </div>
+
+        <div class="err" id="err" role="alert"></div>
+        <div class="fnav">
+          <button type="button" class="btn btn-ghost" id="prev" hidden>← Orqaga</button>
+          <button type="button" class="btn btn-main" id="next" style="margin-left:auto">Keyingi <span class="arr">→</span></button>
+          <button type="submit" class="btn btn-main" id="send" hidden style="margin-left:auto">Yuborish <span class="arr">→</span></button>
+        </div>
+      </form>
+      <div class="done" id="done"><div class="ok">✓</div><h3>Rahmat! Arizangiz qabul qilindi.</h3><p>1 ish kuni ichida o'zimiz bog'lanamiz.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#hero" class="logo" data-brand-logo>KONTENT<b>·</b>STUDIO</a>
+    <span><span data-brand-name>Kontent Studio</span> · Shaxsiy brend va kontent marketing · <span data-city>Toshkent</span></span>
+    <span>© <span id="year"></span> Barcha huquqlar himoyalangan.</span>
+  </div>
+</footer>
+
+<a href="#ariza" class="btn btn-main sticky-cta" id="sticky">Bepul diagnostikaga yozilish →</a>
+
+<script>
+/* ============================================================
+   SOZLAMALAR — faqat shu yerni o'zgartiring
+   ============================================================ */
+const SAYT = {
+  brend: "Kontent Studio",          // agentlik nomi
+  logo: ["KONTENT", "STUDIO"],       // logodagi ikki qism
+  asoschi: "Asoschi Ismi",          // asoschi ismi
+  shahar: "Toshkent",
+  instagram: "https://instagram.com/", // Instagram havolasi
+  telegram: "https://t.me/",           // Telegram havolasi
+  telefon: "+998 90 000 00 00",
+  sinovNarxi: "300 $",
+  // Arizalar Telegram botga ham borsin desangiz (ixtiyoriy):
+  tgBotToken: "",   // @BotFather bergan token
+  tgChatId: ""      // arizalar keladigan chat ID
+};
+/* ============================================================ */
+
+document.querySelectorAll('[data-brand-name]').forEach(e=>e.textContent=SAYT.brend);
+document.querySelectorAll('[data-brand-logo]').forEach(e=>e.innerHTML=`${SAYT.logo[0]}<b>·</b>${SAYT.logo[1]}`);
+document.querySelectorAll('[data-founder-name]').forEach(e=>e.textContent=SAYT.asoschi);
+document.querySelectorAll('[data-initials]').forEach(e=>e.textContent=SAYT.asoschi.split(' ').map(w=>w[0]).join('').slice(0,2));
+document.querySelectorAll('[data-city]').forEach(e=>e.textContent=SAYT.shahar);
+document.querySelectorAll('[data-insta]').forEach(e=>e.href=SAYT.instagram);
+document.querySelectorAll('[data-tg]').forEach(e=>e.href=SAYT.telegram);
+document.querySelectorAll('[data-phone]').forEach(e=>{e.href='tel:'+SAYT.telefon.replace(/\s/g,'');e.textContent=SAYT.telefon});
+document.querySelectorAll('[data-price-trial]').forEach(e=>e.textContent=SAYT.sinovNarxi);
+document.title = SAYT.brend + " — shaxsiy brend va kontent marketing";
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Header + sticky CTA
+const hdr=document.getElementById('top'), sticky=document.getElementById('sticky'), ariza=document.getElementById('ariza');
+addEventListener('scroll',()=>{
+  hdr.classList.toggle('scrolled',scrollY>20);
+  const r=ariza.getBoundingClientRect();
+  sticky.classList.toggle('show',scrollY>600 && r.top>innerHeight);
+},{passive:true});
+
+// Mobile menu
+const burger=document.getElementById('burger'), menu=document.getElementById('menu');
+burger.onclick=()=>menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+
+// Reveal + counters
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ');
+function count(el){
+  const end=+el.dataset.count, pre=el.dataset.prefix||'', suf=el.dataset.suffix||'', t0=performance.now(), d=1600;
+  (function tick(t){const p=Math.min((t-t0)/d,1), v=Math.round(end*(1-Math.pow(1-p,3)));
+    el.textContent=pre+fmt(v)+suf; if(p<1) requestAnimationFrame(tick);})(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  if(e.target.dataset.count) count(e.target);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+// Plan buttons -> hidden field
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>document.getElementById('tarif').value=b.dataset.plan));
+
+// Multi-step form
+const form=document.getElementById('form'), steps=[...form.querySelectorAll('.fstep')], bars=[...form.querySelectorAll('.progress i')];
+const prev=document.getElementById('prev'), next=document.getElementById('next'), send=document.getElementById('send'), err=document.getElementById('err');
+let cur=0;
+function show(i){
+  cur=i; steps.forEach((s,k)=>s.classList.toggle('on',k===i)); bars.forEach((b,k)=>b.classList.toggle('on',k<=i));
+  prev.hidden=i===0; next.hidden=i===steps.length-1; send.hidden=i!==steps.length-1; err.textContent='';
+}
+function valid(){
+  for(const inp of steps[cur].querySelectorAll('[required]')){
+    if(!inp.value.trim()){err.textContent="Iltimos, majburiy maydonlarni to'ldiring.";inp.focus();return false}
+    if(inp.type==='tel' && inp.value.replace(/\D/g,'').length<9){err.textContent="Telefon raqamni to'liq kiriting.";inp.focus();return false}
+  }
+  return true;
+}
+next.onclick=()=>valid()&&show(cur+1);
+prev.onclick=()=>show(cur-1);
+form.addEventListener('submit',async e=>{
+  e.preventDefault(); if(!valid()) return;
+  send.disabled=true; send.textContent='Yuborilmoqda...';
+  const fd=new FormData(form);
+  try{ await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString()}); }catch(_){}
+  if(SAYT.tgBotToken && SAYT.tgChatId){
+    const txt=['🆕 Yangi ariza','Ism: '+fd.get('ism'),'Tel: '+fd.get('telefon'),'Telegram: '+(fd.get('telegram')||'-'),'Biznes: '+fd.get('biznes'),'Havola: '+(fd.get('havola')||'-'),'Xizmat: '+(fd.getAll('xizmat').join(', ')||'-'),'Maqsad: '+(fd.get('maqsad')||'-'),'Muddat: '+(fd.get('muddat')||'-'),'Budjet: '+(fd.get('budjet')||'-'),'Tarif: '+(fd.get('tarif')||'-')].join('\n');
+    try{ await fetch(`https://api.telegram.org/bot${SAYT.tgBotToken}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:SAYT.tgChatId,text:txt})}); }catch(_){}
+  }
+  form.style.display='none'; document.getElementById('done').style.display='block';
+});
+</script>
+</body>
+</html>
