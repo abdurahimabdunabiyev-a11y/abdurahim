@@ -23,7 +23,7 @@ function yuborish() {
     const thread = p.getProperty('TG_THREAD');
     if (!token || !chat) throw new Error('TG_TOKEN yoki TG_CHAT kiritilmagan');
 
-    const sh = SpreadsheetApp.getActive().getSheetByName('Lidlar');
+    const sh = SpreadsheetApp.openById('1D6ZwDz8qw_UspYErKzvVn3OD2zn0DZjIx37yrdWb8XE').getSheetByName('Lidlar');
     const v = sh.getDataRange().getDisplayValues();
     for (let i = 1; i < v.length; i++) {
       const [sana, manba, insta, tel, xabar, holat, izoh, ism, yuborildi] = v[i];
