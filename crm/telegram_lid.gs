@@ -51,8 +51,22 @@ function yuborish() {
   }
 }
 
-/** Bir marta ishga tushiring: har daqiqada `yuborish` ni chaqiradigan taymer qo'yadi. */
+/** Guruh va papka raqamini o'zi topadi: papkaga /start@bot_nomi yozilgandan keyin ishlaydi. */
+function guruhniTop() {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty('TG_TOKEN');
+  const r = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates').getContentText());
+  const msgs = (r.result || []).map(u => u.message).filter(m => m && m.chat && m.chat.type !== 'private');
+  if (!msgs.length) throw new Error('Papkaga /start@premiumsolar_lid_bot yozing, keyin qayta Run qiling');
+  const m = msgs[msgs.length - 1];
+  p.setProperty('TG_CHAT', String(m.chat.id));
+  if (m.message_thread_id) p.setProperty('TG_THREAD', String(m.message_thread_id));
+  Logger.log('Topildi: ' + m.chat.title + ' | chat=' + m.chat.id + ' | papka=' + (m.message_thread_id || 'yo\'q'));
+}
+
+/** Bir marta ishga tushiring: guruhni topadi va har daqiqada `yuborish` ni chaqiradigan taymer qo'yadi. */
 function ornatish() {
+  if (!PropertiesService.getScriptProperties().getProperty('TG_CHAT')) guruhniTop();
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('yuborish').timeBased().everyMinutes(1).create();
   yuborish();
