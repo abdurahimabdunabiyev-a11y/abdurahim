@@ -4,7 +4,7 @@ Ishlatish: python3 tg_yubor.py '<json>'   — json: {"ism","tel","insta","xabar"
 Token va manzillar scratchpad'da (repoda emas): tg_token, tg_sozlama.json {"chat", "thread", "menejerlar": [chat_id...]}"""
 import json, sys, os, urllib.request
 
-S = '/tmp/claude-0/-home-user-abdurahim/95b55091-90bf-59e6-b39c-f98dfd0220b8/scratchpad/'
+S = os.path.expanduser('~/.premiumsolar/')  # token va sozlama shu yerda (repoda emas)
 TOKEN = open(S + 'tg_token').read().strip()
 CFG = json.load(open(S + 'tg_sozlama.json'))
 
