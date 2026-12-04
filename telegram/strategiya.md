@@ -33,3 +33,9 @@ Qo'shimcha: kastdev (auditoriyani o'rganish), Xitoy safari progrevi, ombor/fura 
 ## Xitoy progrevi (dekabr oxirigacha)
 Har kuni 20:00: baraban dumaloq videosi, "zavodda nima so'rab kelaylik?", qoidalar eslatmasi, safarga qolgan kunlar.
 Safar paytida: zavoddan jonli dumaloq videolar (har kuni 3-5 ta).
+
+## Mavzular (foydalanuvchi tasdiqlagan, 4-dekabr)
+1. **Soha yangiliklari (Kun.uz uslubi + rasm):** quyosh paneli bo'yicha eng so'nggi, qiziq, tekshirilgan faktlar. Har postda manba. Rasm: Wikimedia/Pexels (ochiq litsenziya, muallif ko'rsatiladi) yoki o'z ombor rasmimiz.
+2. **Ustanovkachilar uchun:** qaysi brendga talab oshyapti; qaysi panelni olishga arziydi/arzimaydi; dunyoda qaysi panel aktual; ustalar mijozni qayerdan topadi; to'g'ri montaj; brak chiqsa kim javobgar; 1-qo'ldan ma'lumot; panel narxi oshdi/tushdi — tezkor.
+3. **O'zimiz:** Xitoy safari; panel keldi/ketdi (dumaloq video); sotuv postlari; kompaniyani tanishtirish.
+Kuniga 5 ta post.

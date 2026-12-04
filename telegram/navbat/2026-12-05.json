@@ -3,39 +3,44 @@
   {
    "time": "09:00",
    "type": "photo",
-   "image": "kartalar/6-kun_hamkorlik_PIN.png",
-   "text": "<b>Biz kimlar bilan ishlaymiz?</b>\n\nUstanovkachilar, do'konlar va dillerlar bilan. O'zimiz o'rnatmaymiz — ustaning mijoziga tegmaymiz. Ishimiz bitta: panel va invertorni ombordan vaqtida yetkazish.\n\nPanellar: Jinko, LONGi, ERA, Trina, Ronma\nInvertorlar: Deye, FoxESS, SolaX\n\n📍 TMZ zavodi ro'parasi\n👉 Ulgurji narx: +998 78 113 88 33\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "image": "rasmlar/2026-12-05_xitoy_narx.jpg",
+   "text": "<b>Xitoy panel eksportidagi soliq imtiyozini olib tashladi — narx arzonlashmadi</b>\n\nXitoy 2026-yil 1-apreldan quyosh paneli eksportiga beriladigan QQS qaytarish imtiyozini bekor qildi. Bungacha eksport qilinadigan panel uchun 9% soliq qaytarib berilardi.\n\nZavodlar bu xarajatni narxga qo'shdi. Kumush ham qimmatlashdi. Sentyabr holatiga ko'ra yuqori quvvatli panellarning eksport narxi yana 1 yuan/Vt dan oshgan.\n\nUstalar uchun xulosa: \"panel arzonlashsin, keyin olaman\" deb kutayotgan mijozga — Xitoy bozorida bu yil narx pastga emas, yuqoriga yurdi.\n\nManba: PV Tech, Caixin. Foto: Oregon DOT / Wikimedia, CC BY 2.0\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "text": "Ombordan bugungi jo'natma 🚛\n\n👉 Ulgurji narx: +998 78 113 88 33",
    "skip": true,
-   "note": "QO'LDA: foydalanuvchi dumaloq videoni o'zi tashlaydi + shu matn"
+   "note": "QO'LDA: ombor/fura dumaloq videosi + 1 qator",
+   "text": "[Viloyat]ga [brend] panellari ketdi 🚛\n\n👉 Ulgurji narx: +998 78 113 88 33"
   },
   {
    "time": "15:00",
+   "type": "text",
+   "text": "<b>Dunyoda qaysi panel ketyapti: TOPCon yoki BC?</b>\n\nHozir dunyoda sotilayotgan panellarning katta qismi — taxminan 70–80% — TOPCon texnologiyasida. Jinko Tiger Neo shular jumlasidan.\n\nLekin eng tez o'sayotgani — BC (back contact). LONGi 2026-yilning birinchi yarmida 19,55 GVt BC panel jo'natdi — bu kompaniya jami jo'natmasining 65%i. Hi-MO X10 — LONGi'ning BC paneli.\n\nSamaradorlik reytinglarida ham yuqorida BC panellar turibdi — 25% atrofida.\n\nManba: TaiyangNews, PV Tech\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "15:02",
    "type": "poll",
-   "question": "Ustalar, bu oy mijozlar qaysi panelni ko'proq so'rayapti?",
+   "question": "Ustalar, mijozlaringiz qaysi panelni so'rayapti?",
    "options": [
-    "Jinko",
-    "LONGi",
-    "Trina",
-    "Ronma",
-    "ERA",
-    "Boshqa"
+    "TOPCon (Jinko Tiger Neo va b.)",
+    "BC (LONGi Hi-MO X10 va b.)",
+    "Farqi yo'q, narxga qaraydi",
+    "Brend so'raydi, texnologiyani emas"
    ]
   },
   {
    "time": "17:45",
-   "type": "text",
-   "text": "<b>Ustalar, viloyatingizda 1 kVt ustanovka qancha turibdi?</b>\n\nIzohga yozing: viloyat + narx. Ismingiz chiqmaydi.\n\nDushanba kuni hamma javobni jamlab, viloyatlar bo'yicha jadval chiqaramiz — o'z narxingizni bozor bilan solishtirasiz.\n\n👉 Ulgurji narx ro'yxati uchun: +998 78 113 88 33\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "type": "photo",
+   "image": "rasmlar/2026-12-05_uz_2500mvt.jpg",
+   "text": "<b>O'zbekistonda 3 yilda 2,5 GVt kichik quyosh stansiyasi o'rnatildi</b>\n\nEnergetika vazirligi ma'lumotiga ko'ra, 2023–2026-yillarda kichik quyosh stansiyalari quvvati 2 508 MVt ga yetdi. Shundan 509,78 MVt 2026-yil 1-yanvardan 13-avgustgacha ishga tushgan. Yil oxirigacha 2 700 MVt kutilmoqda.\n\nAprel holatiga ko'ra 88 489 ta xonadon jami 503 MVt o'rnatgan — ya'ni bitta uyga o'rtacha 5,7 kVt.\n\nUstalar, sizning viloyatingizda 1 kVt ustanovka qancha turibdi? Izohga yozing: viloyat + narx. Dushanba kuni jamlab, viloyatlar bo'yicha jadval chiqaramiz.\n\n👉 Ulgurji narx: +998 78 113 88 33\n\nManba: UzDaily (Energetika vazirligi). Illyustrativ foto: Wikimedia, CC0\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "20:00",
-   "type": "text",
-   "text": "Dekabr oxirida 5 kishi LONGi, Ronma va Deye zavodlariga boradi 🇨🇳\n\n<b>Zavodda nimani so'rab kelaylik?</b> Savolingizni izohga yozing — zavodning o'zida so'rab, javobini shu yerga dumaloq videoda chiqaramiz."
+   "type": "photo",
+   "image": "rasmlar/2026-12-05_longi.jpg",
+   "text": "<b>Mijozlarimiz boradigan LONGi — sentyabrda jahon rekordini yangilagan kompaniya</b>\n\nLONGi kremniy quyosh elementida 28,29% samaradorlikka erishdi. Natijani Germaniyaning ISFH instituti tasdiqlagan.\n\nDekabr oxirida 5 nafar mijozimiz LONGi, Ronma va Deye zavodlariga boradi 🇨🇳 Bitta panel olgan har bir xaridorning ismi barabanda.\n\n<b>Zavodda nimani so'rab kelaylik?</b> Savolingizni izohga yozing — zavodning o'zida so'rab, javobini shu yerga chiqaramiz.\n\nFotoda: LONGi asoschilaridan biri Li Zhenguo, COP30 (2025). Foto: Xuthoria / Wikimedia, CC BY-SA 4.0\n\nPremium Solar — quyosh paneli ulgurji ombori"
   }
  ]
 }
