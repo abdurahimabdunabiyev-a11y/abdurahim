@@ -81,6 +81,25 @@ def cmd_inbox():
         print("izoh:", datetime.datetime.fromtimestamp(n["date"], TZ).strftime("%m-%d %H:%M"), n["text"][:300])
 
 
+def channel_html():
+    """Kanalning ochiq ko'rinishi (oxirgi ~20 post) — takror joylamaslik uchun."""
+    try:
+        req = urllib.request.Request(f"https://t.me/s/{CHANNEL.lstrip('@')}", headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            import html
+            return html.unescape(r.read().decode("utf-8", "ignore"))
+    except Exception as e:
+        print("kanalni o'qib bo'lmadi:", e); return ""
+
+
+def already_posted(slot, page):
+    """Slot matnining boshi kanalda bormi (push qila olmaydigan sessiyalar uchun himoya)."""
+    import re
+    src = slot.get("question") or slot.get("text") or ""
+    first = re.sub(r"<[^>]+>", "", src).strip().split("\n")[0][:40]
+    return bool(first) and first in re.sub(r"<[^>]+>", "", page)
+
+
 def post(slot):
     t = slot["type"]
     if DRY:
@@ -139,11 +158,16 @@ def cmd_due():
     q = load(p, None)
     if not q:
         print("bugungi navbat yo'q:", p.name); return
+    page = None
     for s in q["slots"]:
         if s.get("done") or s.get("skip"):
             continue
         hh, mm = map(int, s["time"].split(":"))
         if (now.hour, now.minute) >= (hh, mm) or "--all" in sys.argv:
+            if page is None:
+                page = channel_html()
+            if s["type"] != "inbox" and already_posted(s, page):
+                print(s["time"], "kanalda allaqachon bor — o'tkazildi"); s["done"] = "kanalda bor"; continue
             ok = post(s)
             if ok and not DRY:
                 s["done"] = now.isoformat(timespec="minutes")
@@ -160,8 +184,15 @@ def cmd_check():
         print("kanaldagi holati:", cm.get("result", cm))
 
 
+def cmd_desc():
+    """Kanal tavsifini brend/kanal_tavsif.txt dan o'rnatadi (bot 'Change info' huquqiga ega bo'lishi kerak)."""
+    txt = (BASE / "brend" / "kanal_tavsif.txt").read_text().strip()
+    r = api("setChatDescription", {"chat_id": CHANNEL, "description": txt})
+    print("tavsif ->", "OK" if r.get("ok") else r)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "due"
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
-    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check}[c]()
+    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc}[c]()
