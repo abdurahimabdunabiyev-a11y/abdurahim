@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Premium Solar TG kanal avto-poster.
+
+Navbat: telegram/navbat/YYYY-MM-DD.json  ->  {"slots":[{"time":"09:00","type":"photo","text":"...","image":"kartalar/x.png"}, ...]}
+Slot turlari:
+  text   - matn (HTML: <b>..</b>)
+  photo  - rasm + matn (image: telegram/ ga nisbatan yo'l)
+  poll   - so'rovnoma (question, options)
+  inbox  - foydalanuvchi botga yuborgan dumaloq video/audio/video'dan navbatdagisini kanalga ko'chirish (+ ixtiyoriy text keyin)
+Foydalanish:
+  poster.py due        - vaqti kelgan (va hali chiqmagan) slotlarni joylaydi
+  poster.py inbox      - botga kelgan yangi media'ni inbox.json ga yig'adi
+  poster.py check      - token, kanal va bot huquqlarini tekshiradi
+  poster.py due --dry  - joylamasdan nima chiqishini ko'rsatadi
+Muhit: TG_BOT_TOKEN, TG_CHANNEL (default @premiumsolaruz), TG_OWNER_IDS (vergul bilan, inbox'ga faqat shulardan qabul qilinadi)
+"""
+import json, os, sys, datetime, urllib.request, urllib.parse, uuid, pathlib
+
+BASE = pathlib.Path(__file__).resolve().parent
+TOKEN = os.environ.get("TG_BOT_TOKEN", "")
+CHANNEL = os.environ.get("TG_CHANNEL", "@premiumsolaruz")
+OWNERS = {int(x) for x in os.environ.get("TG_OWNER_IDS", "").split(",") if x.strip()}
+TZ = datetime.timezone(datetime.timedelta(hours=5))  # Toshkent
+INBOX = BASE / "navbat" / "inbox.json"
+DRY = "--dry" in sys.argv
+
+
+def api(method, data=None, files=None):
+    url = f"https://api.telegram.org/bot{TOKEN}/{method}"
+    if files:
+        b = uuid.uuid4().hex
+        body = b""
+        for k, v in (data or {}).items():
+            body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"\r\n\r\n{v}\r\n".encode()
+        for k, p in files.items():
+            body += f"--{b}\r\nContent-Disposition: form-data; name=\"{k}\"; filename=\"{pathlib.Path(p).name}\"\r\nContent-Type: application/octet-stream\r\n\r\n".encode()
+            body += pathlib.Path(p).read_bytes() + b"\r\n"
+        body += f"--{b}--\r\n".encode()
+        req = urllib.request.Request(url, body, {"Content-Type": f"multipart/form-data; boundary={b}"})
+    else:
+        req = urllib.request.Request(url, json.dumps(data or {}).encode(), {"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b'{"ok":false}')
+
+
+def load(p, default):
+    return json.loads(p.read_text()) if p.exists() else default
+
+
+def save(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1))
+
+
+def cmd_inbox():
+    st = load(INBOX, {"offset": 0, "items": []})
+    r = api("getUpdates", {"offset": st["offset"], "timeout": 0, "allowed_updates": ["message"]})
+    if not r.get("ok"):
+        print("getUpdates xato:", r); return
+    new = 0
+    for u in r["result"]:
+        st["offset"] = u["update_id"] + 1
+        m = u.get("message") or {}
+        uid = (m.get("from") or {}).get("id")
+        if OWNERS and uid not in OWNERS:
+            print("begona foydalanuvchi, o'tkazildi:", uid); continue
+        kind = next((k for k in ("video_note", "voice", "audio", "video", "photo") if k in m), None)
+        if kind:
+            st["items"].append({"chat_id": m["chat"]["id"], "message_id": m["message_id"], "kind": kind,
+                                "caption": m.get("caption", ""), "date": m["date"], "used": False})
+            new += 1
+        elif m.get("text"):
+            st.setdefault("notes", []).append({"from": uid, "text": m["text"], "date": m["date"]})
+    save(INBOX, st)
+    free = [i for i in st["items"] if not i["used"]]
+    print(f"yangi media: {new}, navbatda ishlatilmagan: {len(free)}")
+    for n in st.get("notes", [])[-10:]:
+        print("izoh:", datetime.datetime.fromtimestamp(n["date"], TZ).strftime("%m-%d %H:%M"), n["text"][:300])
+
+
+def post(slot):
+    t = slot["type"]
+    if DRY:
+        print("[DRY]", slot["time"], t, (slot.get("text") or slot.get("question") or "")[:120]); return True
+    if t == "text":
+        r = api("sendMessage", {"chat_id": CHANNEL, "text": slot["text"], "parse_mode": "HTML", "disable_web_page_preview": slot.get("no_preview", False)})
+    elif t == "photo":
+        r = api("sendPhoto", {"chat_id": CHANNEL, "caption": slot["text"], "parse_mode": "HTML"}, {"photo": BASE / slot["image"]})
+    elif t == "poll":
+        r = api("sendPoll", {"chat_id": CHANNEL, "question": slot["question"], "options": slot["options"],
+                             "is_anonymous": True, "allows_multiple_answers": slot.get("multi", False)})
+    elif t == "inbox":
+        st = load(INBOX, {"items": []})
+        want = slot.get("kind")  # masalan "video_note"
+        item = next((i for i in st["items"] if not i["used"] and (not want or i["kind"] == want)), None)
+        if not item:
+            print("inbox bo'sh — dumaloq video yo'q, slot o'tkazildi:", slot["time"]); return False
+        r = api("copyMessage", {"chat_id": CHANNEL, "from_chat_id": item["chat_id"], "message_id": item["message_id"]})
+        if r.get("ok"):
+            item["used"] = True; save(INBOX, st)
+            if slot.get("text"):
+                r = api("sendMessage", {"chat_id": CHANNEL, "text": slot["text"], "parse_mode": "HTML"})
+    else:
+        print("noma'lum tur", t); return False
+    print(slot["time"], t, "->", "OK" if r.get("ok") else r)
+    return bool(r.get("ok"))
+
+
+def cmd_due():
+    now = datetime.datetime.now(TZ)
+    p = BASE / "navbat" / f"{now:%Y-%m-%d}.json"
+    q = load(p, None)
+    if not q:
+        print("bugungi navbat yo'q:", p.name); return
+    for s in q["slots"]:
+        if s.get("done") or s.get("skip"):
+            continue
+        hh, mm = map(int, s["time"].split(":"))
+        if (now.hour, now.minute) >= (hh, mm) or "--all" in sys.argv:
+            ok = post(s)
+            if ok and not DRY:
+                s["done"] = now.isoformat(timespec="minutes")
+    if not DRY:
+        save(p, q)
+
+
+def cmd_check():
+    if not TOKEN:
+        print("TG_BOT_TOKEN yo'q"); return
+    me = api("getMe"); print("bot:", me.get("result", me))
+    if me.get("ok"):
+        cm = api("getChatMember", {"chat_id": CHANNEL, "user_id": me["result"]["id"]})
+        print("kanaldagi holati:", cm.get("result", cm))
+
+
+if __name__ == "__main__":
+    c = sys.argv[1] if len(sys.argv) > 1 else "due"
+    if not TOKEN and not DRY:
+        sys.exit("TG_BOT_TOKEN o'rnatilmagan")
+    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check}[c]()
