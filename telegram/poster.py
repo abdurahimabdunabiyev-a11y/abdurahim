@@ -109,7 +109,31 @@ def post(slot):
     return bool(r.get("ok"))
 
 
+def wait_next(max_min=75):
+    """Keyingi chiqmagan slot vaqtigacha kutadi (max_min daqiqadan uzoq bo'lsa kutmaydi)."""
+    import time
+    now = datetime.datetime.now(TZ)
+    q = load(BASE / "navbat" / f"{now:%Y-%m-%d}.json", None)
+    if not q:
+        return
+    times = []
+    for s in q["slots"]:
+        if s.get("done") or s.get("skip"):
+            continue
+        hh, mm = map(int, s["time"].split(":"))
+        t = now.replace(hour=hh, minute=mm, second=5, microsecond=0)
+        if t > now:
+            times.append(t)
+    if times:
+        d = (min(times) - now).total_seconds()
+        if d <= max_min * 60:
+            print(f"{min(times):%H:%M} gacha kutilmoqda ({int(d//60)} daqiqa)", flush=True)
+            time.sleep(d)
+
+
 def cmd_due():
+    if "--wait" in sys.argv:
+        wait_next()
     now = datetime.datetime.now(TZ)
     p = BASE / "navbat" / f"{now:%Y-%m-%d}.json"
     q = load(p, None)
