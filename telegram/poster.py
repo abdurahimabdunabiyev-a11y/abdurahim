@@ -106,8 +106,18 @@ def post(slot):
         print("[DRY]", slot["time"], t, (slot.get("text") or slot.get("question") or "")[:120]); return True
     if t == "text":
         r = api("sendMessage", {"chat_id": CHANNEL, "text": slot["text"], "parse_mode": "HTML", "disable_web_page_preview": slot.get("no_preview", False)})
+    elif t == "photo" and not (BASE / slot["image"]).exists():
+        print("rasm topilmadi, matn sifatida:", slot["image"])
+        r = api("sendMessage", {"chat_id": CHANNEL, "text": slot["text"], "parse_mode": "HTML"})
     elif t == "photo":
-        r = api("sendPhoto", {"chat_id": CHANNEL, "caption": slot["text"], "parse_mode": "HTML"}, {"photo": BASE / slot["image"]})
+        import re, html as _h
+        plain = _h.unescape(re.sub(r"<[^>]+>", "", slot["text"]))
+        if len(plain) <= 1024:
+            r = api("sendPhoto", {"chat_id": CHANNEL, "caption": slot["text"], "parse_mode": "HTML"}, {"photo": BASE / slot["image"]})
+        else:  # caption limiti 1024: avval rasm, keyin to'liq matn
+            r = api("sendPhoto", {"chat_id": CHANNEL}, {"photo": BASE / slot["image"]})
+            if r.get("ok"):
+                r = api("sendMessage", {"chat_id": CHANNEL, "text": slot["text"], "parse_mode": "HTML"})
     elif t == "poll":
         r = api("sendPoll", {"chat_id": CHANNEL, "question": slot["question"], "options": [{"text": o} for o in slot["options"]],
                              "is_anonymous": True, "allows_multiple_answers": slot.get("multi", False)})
