@@ -32,7 +32,7 @@ S = [
 ("Target kreativ 5 — Xitoy tekinmi?","2 kishi",[
 ("Hook 1",['Abdurahim: "G\'olib aka, rostdanmi, mijozlaringizni Xitoyga tekin olib ketyapsizmi?"']),
 ("Hook 2",['Abdurahim: "G\'olib aka, Xitoyga borib kelish necha pul turadi?"','G\'olib aka: "Bizning mijozlarga — tekin."']),
-("Body",['G\'olib aka: "Ha, rost. Dekabr oxirida mijozlarimizni bir haftaga Xitoyga olib ketyapmiz."','Abdurahim: "Borib nima qilinadi?"','G\'olib aka: "LONGi, ERA, Deye zavodlariga kiramiz, panel qanday yasalishini ko\'rasiz. Kechqurun shaharni aylanamiz, dam olamiz."','Abdurahim: "Pulini kim to\'laydi?"','G\'olib aka: "Samolyot, mehmonxona, ovqat — hammasi bizdan. Siz faqat sumkangizni yig\'asiz."']),
+("Body",['G\'olib aka: "Ha, rost. Dekabr oxirida mijozlarimizni bir haftaga Xitoyga olib ketyapmiz."','Abdurahim: "Borib nima qilinadi?"','G\'olib aka: "LONGi, Ronma, Deye zavodlariga kiramiz, panel qanday yasalishini ko\'rasiz. Kechqurun shaharni aylanamiz, dam olamiz."','Abdurahim: "Pulini kim to\'laydi?"','G\'olib aka: "Samolyot, mehmonxona, ovqat — hammasi bizdan. Siz faqat sumkangizni yig\'asiz."']),
 ("Xitoy",["(G'olib aka baraban yonida)","XITOY_SHORT"]),
 ("CTA 1",["CTA1"]),("CTA 2",["CTA2"])]),
 ("Target kreativ 6 — Muhim e'lon","0.5x, samimiy",[

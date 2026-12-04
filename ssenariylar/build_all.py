@@ -32,7 +32,7 @@ S = [
 ("Target kreativ 5 — Xitoy tekinmi?","2 kishi",[
 ("Hook 1",['Abdurahim: "G\'olib aka, rostdanmi, mijozlaringizni Xitoyga tekin olib ketyapsizmi?"']),
 ("Hook 2",['Abdurahim: "G\'olib aka, Xitoyga borib kelish necha pul turadi?"','G\'olib aka: "Bizning mijozlarga — tekin."']),
-("Body",['G\'olib aka: "Ha, rost. Dekabr oxirida mijozlarimizni bir haftaga Xitoyga olib ketyapmiz."','Abdurahim: "Borib nima qilinadi?"','G\'olib aka: "LONGi, ERA, Deye zavodlariga kiramiz, panel qanday yasalishini ko\'rasiz. Kechqurun shaharni aylanamiz, dam olamiz."','Abdurahim: "Pulini kim to\'laydi?"','G\'olib aka: "Samolyot, mehmonxona, ovqat — hammasi bizdan. Siz faqat sumkangizni yig\'asiz."']),
+("Body",['G\'olib aka: "Ha, rost. Dekabr oxirida mijozlarimizni bir haftaga Xitoyga olib ketyapmiz."','Abdurahim: "Borib nima qilinadi?"','G\'olib aka: "LONGi, Ronma, Deye zavodlariga kiramiz, panel qanday yasalishini ko\'rasiz. Kechqurun shaharni aylanamiz, dam olamiz."','Abdurahim: "Pulini kim to\'laydi?"','G\'olib aka: "Samolyot, mehmonxona, ovqat — hammasi bizdan. Siz faqat sumkangizni yig\'asiz."']),
 ("Xitoy",["(G'olib aka baraban yonida)","XITOY_SHORT"]),
 ("CTA 1",["CTA1"]),("CTA 2",["CTA2"])]),
 ("Target kreativ 6 — Muhim e'lon","0.5x, samimiy",[
@@ -42,7 +42,7 @@ S = [
 ("Reels 1 — 2000 dollar","2 kishi, ombor oldida",[
 ("Hook 1",['Abdurahim: "Aka, rostdanmi? Mijozlarga 2000 dollardan bervormoqchimisiz?!"']),
 ("Hook 2",["(Ekranda katta yozuv: \"XITOYGA 5 TA SAFAR SOVG'A\")",'Abdurahim: "G\'olib aka, rostdanmi, mijozlarga 2000 dollar tarqatyapsizmi?"']),
-("Body",['G\'olib aka: "Sal noto\'g\'ri eshitibsiz. Undan ancha qimmat narsa beryapmiz."','Abdurahim: "2000 dollardan qimmat? Nima ekan u, aka?"',"(G'olib aka stolga pasport va chipta qo'yadi)",'G\'olib aka: "Xitoy. 5 ta mijozimizni Xitoyga olib ketyapmiz. Tekinga."','Abdurahim: "Dam olishgami?"','G\'olib aka: "Dam olish ham bor. Lekin asosiysi — LONGi, ERA, Deye zavodlari. Samolyot, mehmonxona, ovqat, 7 kun — hammasi bizdan."','Abdurahim: "Qanday qilib boriladi?"','G\'olib aka: "Premium Solar\'dan bitta panel olsangiz ham — ismingiz mana shu barabanga tushadi."']),
+("Body",['G\'olib aka: "Sal noto\'g\'ri eshitibsiz. Undan ancha qimmat narsa beryapmiz."','Abdurahim: "2000 dollardan qimmat? Nima ekan u, aka?"',"(G'olib aka stolga pasport va chipta qo'yadi)",'G\'olib aka: "Xitoy. 5 ta mijozimizni Xitoyga olib ketyapmiz. Tekinga."','Abdurahim: "Dam olishgami?"','G\'olib aka: "Dam olish ham bor. Lekin asosiysi — LONGi, Ronma, Deye zavodlari. Samolyot, mehmonxona, ovqat, 7 kun — hammasi bizdan."','Abdurahim: "Qanday qilib boriladi?"','G\'olib aka: "Premium Solar\'dan bitta panel olsangiz ham — ismingiz mana shu barabanga tushadi."']),
 ("CTA 1",['"Baraban qachon aylanadi, kim Xitoyga ketadi — hammasini shu sahifada ko\'rsatamiz. O\'tkazib yubormaslik uchun obuna bo\'lib qo\'ying."']),
 ("CTA 2",['"Quyosh paneli bilan shug\'ullanadigan o\'rtog\'ingiz bo\'lsa, shu videoni unga tashlab qo\'ying. Kim biladi, siz bahona u Xitoyga dam olgani ketar."'])]),
 ("Reels 2 — Nechta Cobalt","2 kishi, ombor hovlisi, orqada palletlar",[
