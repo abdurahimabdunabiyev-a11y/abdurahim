@@ -1,0 +1,38 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-06_original.jpg",
+   "text": "<b>Bozorda soxta panel bor. Originalni qanday tekshirasiz?</b>\n\nBu gap emas — muammo dunyo bo'yicha bor. LONGi 2026-yilda Afrika bozoriga alohida ogohlantirish berdi: soxta modullar sotilmoqda, o'rnatishdan oldin tekshiring. Sanoat jurnallari (pv magazine) yorlig'i almashtirilib, kam quvvatli panel kattaroq vatt bilan sotilgan holatlarni yozgan.\n\nTekshirish tartibi:\n\n1️⃣ <b>LONGi — QR kod.</b> 2022-yildan har bir LONGi modulining yorlig'ida alohida QR kod bor (\"One Module One Code\"). Uni skanerlaysiz yoki shtrix-kodni LONGi'ning rasmiy tekshirish saytiga kiritasiz.\n\n2️⃣ <b>Seriya raqami.</b> Har bir panelda alohida seriya raqami bo'ladi. Soxta panellarda raqam zavod bazasiga mos kelmaydi. Shubha bo'lsa — yorliq fotosini olib, zavodga yuboring.\n\n3️⃣ <b>Yorliqning o'zi.</b> Yelim izi, xira yoki qiyshiq bosma, imlo xatosi, bir partiyada har xil dizayn — bularning hammasi yorliq almashtirilganini bildirishi mumkin.\n\n4️⃣ <b>Juda arzon narx.</b> Original brend bozor narxidan keskin arzon bo'lsa, birinchi savol: \"Hujjati qani?\"\n\nPremium Solar'da har bir panelni seriya raqami va yorlig'i bilan o'zingiz tekshirib olishingiz mumkin.\n\n<i>Manba: LONGi (One Module One Code, 2022), pv magazine, PV Tech.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "15:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-06_narx_ichida.jpg",
+   "text": "<b>Panel narxi ichida nima bor? 2026-yilda eng qimmat qism — kumush</b>\n\nKo'pchilik panel narxini kremniy belgilaydi deb o'ylaydi. Endi unday emas.\n\n🥈 <b>Kumush</b> — tahlilchilar 2026-yil yanvarida uni modul tannarxining taxminan 16–17% iga baholadi. Bu eng katta yagona xarajat. Yacheyka tannarxida kumush pastasi 30% gacha yetadi.\n🧱 <b>Polikremniy</b> — atigi ~10% (Intertek CEA).\n🪟 <b>Shisha</b> va 🔩 <b>alyumin rama</b> — 2024-yil oxirida har biri taxminan 13–14% edi (SinoLink).\n\nUstaga bundan nima foyda?\n• Kumush birjada qimmatlashsa, bir necha oydan keyin panel narxi ham ko'tariladi.\n• Bir xil vattli ikki panel narxi farq qilsa — sababi ko'pincha shisha (bitta yoki ikki tomonlama), rama qalinligi va yacheyka texnologiyasida.\n\n<i>Manba: pv magazine (2026-yil yanvar), Intertek CEA, SinoLink Securities. Raqamlar manbaga qarab farq qiladi.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "17:45",
+   "type": "text",
+   "text": "<b>Brak panel chiqdi. Kafolat aslida qanday ishlaydi?</b>\n\nPanelda ikki xil kafolat bo'ladi, ko'pchilik ularni aralashtiradi:\n\n🛠 <b>Mahsulot kafolati</b> — panelning o'zi: yoriq, rama, ulanish qutisi, ishlab chiqarish nuqsoni. Masalan, Jinko Tiger Neo 610–630 W uchun — 12 yil.\n📉 <b>Quvvat kafolati</b> — panel yillar o'tib qancha quvvat yo'qotishi mumkin. Tiger Neo uchun — 30 yil: 30 yildan keyin ham nominal quvvatning kamida 87,4% i kafolatlanadi.\n\nBrak chiqsa, zavod nima so'raydi? Jinko'ning rasmiy kafolat arizasida: <b>modulning seriya raqami</b> va <b>yorliq hamda nuqsonning fotosi</b>.\n\nDemak, ustaga 3 ta qoida:\n1. Panel kelganda seriya raqamlarini suratga oling yoki yozib qo'ying.\n2. Nuqsonni topgan zahoti foto va video qiling — o'rnatishdan oldin ham, keyin ham.\n3. Yuk xati va hisob-fakturani saqlang: kafolat shundan boshlanadi.\n\nKafolatda nimani eng muhim deb bilasiz? Izohda yozing.\n\n<i>Manba: JinkoSolar Tiger Neo texnik ma'lumoti va rasmiy kafolat arizasi.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "20:00",
+   "type": "poll",
+   "question": "Panel olishda sizni ham aldashganmi?",
+   "options": [
+    "Ha — soxta yoki boshqa brend bergan",
+    "Ha — vatti yozilganidan kam chiqqan",
+    "Ha — kafolat ishlamagan",
+    "Yo'q, hali duch kelmaganman"
+   ]
+  }
+ ]
+}
