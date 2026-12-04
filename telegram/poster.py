@@ -191,8 +191,15 @@ def cmd_desc():
     print("tavsif ->", "OK" if r.get("ok") else r)
 
 
+def cmd_del():
+    """poster.py del <message_id> — kanaldagi postni o'chiradi."""
+    mid = int(sys.argv[2])
+    r = api("deleteMessage", {"chat_id": CHANNEL, "message_id": mid})
+    print("o'chirish", mid, "->", "OK" if r.get("ok") else r)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "due"
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
-    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc}[c]()
+    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del}[c]()
