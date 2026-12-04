@@ -1,0 +1,38 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>Bir hafta — 10 ta fakt. Saqlab qo'ying</b>\n\n1. Xitoy 2026-yil 1-apreldan panel eksportiga 9% QQS qaytarishni bekor qildi.\n2. Noyabr oxiri: Xitoydan tashqarida TOPCon panel o'rtacha 0,114 $/Vt (InfoLink).\n3. 2026-yilda panel tannarxidagi eng katta qism — kumush, ~16–17%.\n4. LONGi har bir paneliga alohida QR kod beradi — originalni tekshirsa bo'ladi.\n5. Jinko Tiger Neo: 12 yil mahsulot, 30 yil quvvat kafolati.\n6. Har xil zavod MC4 ulagichlarini ulash standartga zid va yong'in xavfi bor.\n7. Sovuqda panel quvvati oshadi: Tiger Neo uchun har 1°C ga +0,29%.\n8. O'zbekistonda 1 kVt stansiya yiliga ≈ 1 500–1 700 kVt·soat beradi.\n9. Dunyoda 2026-yilda quyosh o'rnatish 20 yilda birinchi marta kamaymoqda — Xitoy hisobiga.\n10. O'zbekistonda 88 489 ta xonadonda quyosh stansiyasi bor (aprel, 2026).\n\nQaysi biri siz uchun yangilik bo'ldi? Raqamini izohga yozing.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "15:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-11_soya.jpg",
+   "text": "<b>Bitta panelga soya tushsa, nega butun stansiya sekinlashadi?</b>\n\nPanellar odatda ketma-ket (zanjir) ulanadi. Ketma-ket zanjirda tok eng zaif panelga qarab cheklanadi — suv quvuridagi eng tor joy kabi.\n\nShuning uchun:\n• Bitta panelning bir qismiga daraxt, mo'ri yoki sim soyasi tushsa, butun zanjirning ishlab chiqarishi sezilarli tushishi mumkin.\n• Panel ichidagi <b>bypass diodlar</b> soyali qismni chetlab o'tkazadi va zararni kamaytiradi, lekin uni butunlay yo'qotmaydi.\n\nUstaga 3 ta qoida:\n1. Obyektni kunning turli vaqtida ko'ring — ertalab va kechki soya boshqacha.\n2. Qishda quyosh past bo'ladi, soya uzunroq tushadi.\n3. Soyasi bor qismdagi panellarni alohida zanjirga yoki invertorning boshqa MPPT kirishiga ulang.\n\n<i>Manba: NREL, panel ishlab chiqaruvchilarning texnik qo'llanmalari.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Kanalda nimani ko'proq ko'rmoqchisiz?",
+   "options": [
+    "Narxlar va bozor yangiliklari",
+    "O'rnatish bo'yicha amaliy maslahatlar",
+    "Brendlar va panel solishtiruvlari",
+    "Mijoz topish va sotish",
+    "Xitoy safari va zavodlar"
+   ]
+  },
+  {
+   "time": "20:00",
+   "type": "text",
+   "text": "<b>🇨🇳 Xitoy safariga 3 haftadan kam vaqt qoldi</b>\n\nDekabr oxirida 5 kishi biz bilan LONGi, Ronma va Deye zavodlariga 7 kunga uchadi. Yo'l, mehmonxona, ovqat — hammasi Premium Solar hisobidan.\n\nBu hafta kanalda zavodlar haqida nimalarni bildik:\n• <b>LONGi</b> — kremniy elementda 28,29% jahon rekordi\n• <b>Deye</b> — 2025-yil oxirigacha 5 mln+ invertor, shundan 2 mln gibrid\n• <b>Ronma</b> — 2018-yilda tashkil topgan, yiliga 10 GVt yacheyka va 5 GVt panel\n\nKim boradi:\n🏆 3 kishi — bizdan eng ko'p panel olgan mijozlar\n🎲 2 kishi — barabandan\n\nRo'yxatga kirish uchun hali vaqt bor: har bir xaridda ismingiz barabanga tushadi.\n\n📞 +998 78 113 88 33\n📍 TMZ zavodi ro'parasi\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  }
+ ]
+}
