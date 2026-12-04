@@ -4,3 +4,4 @@ mashq/out/
 mashq/assets/frames/
 montaj/*.m4a
 montaj/*.png
+__pycache__/
