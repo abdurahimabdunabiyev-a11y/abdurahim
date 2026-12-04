@@ -109,7 +109,7 @@ def post(slot):
     elif t == "photo":
         r = api("sendPhoto", {"chat_id": CHANNEL, "caption": slot["text"], "parse_mode": "HTML"}, {"photo": BASE / slot["image"]})
     elif t == "poll":
-        r = api("sendPoll", {"chat_id": CHANNEL, "question": slot["question"], "options": slot["options"],
+        r = api("sendPoll", {"chat_id": CHANNEL, "question": slot["question"], "options": [{"text": o} for o in slot["options"]],
                              "is_anonymous": True, "allows_multiple_answers": slot.get("multi", False)})
     elif t == "inbox":
         st = load(INBOX, {"items": []})
