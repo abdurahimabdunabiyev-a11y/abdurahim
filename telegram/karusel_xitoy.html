@@ -1,116 +1,133 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:J;src:url(file:///root/.fonts/montaj/PlusJakartaSansExtraBold.ttf);font-weight:800}
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:J;src:url(file:///root/.fonts/montaj/PlusJakartaSansExtraBold.ttf);font-weight:800}
 @font-face{font-family:J;src:url(file:///root/.fonts/montaj/PlusJakartaSansBold.ttf);font-weight:700}
 @font-face{font-family:J;src:url(file:///root/.fonts/montaj/PlusJakartaSansSemiBold.ttf);font-weight:600}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:J;background:#000}
-.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:radial-gradient(120% 80% at 80% 0%,#1d4a3c 0%,#0b241e 45%,#041512 100%);color:#f2f1ef;padding:96px 84px;display:flex;flex-direction:column}
-.s:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff05 0 2px,transparent 2px 6px);pointer-events:none}
-.logo{position:absolute;left:84px;bottom:70px;width:200px}
-.pg{position:absolute;right:84px;bottom:88px;font-weight:700;font-size:30px;color:#9db8ad;letter-spacing:3px}
-.y{color:#f6b52f}.g{color:#2e8a63}
-.k{font-weight:700;font-size:30px;letter-spacing:6px;color:#f6b52f;text-transform:uppercase}
-h1{font-weight:800;font-size:112px;line-height:1.0;letter-spacing:-3px;margin-top:40px}
-h2{font-weight:800;font-size:84px;line-height:1.04;letter-spacing:-2px;margin-top:36px}
-p{font-weight:600;font-size:44px;line-height:1.3;margin-top:44px;color:#dfe8e3}
-.big{font-weight:800;font-size:300px;line-height:.9;letter-spacing:-12px;color:#f6b52f}
-.src{position:absolute;left:84px;bottom:190px;font-weight:600;font-size:24px;color:#7f9b90}
-/* chipta */
-.pass{margin-top:70px;background:#f2f1ef;color:#0b241e;border-radius:36px;position:relative;overflow:hidden}
-.pass .top{background:#22674d;color:#fff;padding:34px 48px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:34px;letter-spacing:4px}
-.pass .route{display:flex;justify-content:space-between;align-items:center;padding:48px 48px 20px}
-.pass .route b{font-weight:800;font-size:120px;letter-spacing:-4px}
-.pass .route i{font-style:normal;font-size:70px;color:#f6b52f}
-.pass .row{display:flex;gap:40px;padding:20px 48px}
-.pass .f{flex:1}.pass .f small{display:block;font-weight:700;font-size:24px;letter-spacing:3px;color:#6b8a7e}
-.pass .f span{font-weight:800;font-size:44px}
-.pass .blank{border-bottom:5px dashed #c9d3cf;display:inline-block;width:100%;height:56px}
-.pass .cut{border-top:6px dashed #c9d3cf;margin:30px 0 0;position:relative}
-.pass .cut:before,.pass .cut:after{content:"";position:absolute;top:-30px;width:54px;height:54px;border-radius:50%;background:#0b241e}
-.pass .cut:before{left:-27px}.pass .cut:after{right:-27px}
-.pass .bar{padding:34px 48px 40px;display:flex;justify-content:space-between;align-items:center}
-.pass .code{height:90px;width:520px;background:repeating-linear-gradient(90deg,#0b241e 0 6px,transparent 6px 10px,#0b241e 10px 12px,transparent 12px 20px,#0b241e 20px 28px,transparent 28px 32px)}
-.stamp{position:absolute;right:130px;top:650px;transform:rotate(-14deg);border:8px solid #c0392b;color:#c0392b;font-weight:800;font-size:46px;padding:10px 26px;border-radius:14px;letter-spacing:3px;opacity:.9}
-.list div{display:flex;gap:30px;align-items:center;margin-top:34px;font-weight:700;font-size:46px}
-.list em{font-style:normal;flex:0 0 120px;height:120px;border-radius:28px;background:#ffffff10;border:3px solid #f6b52f55;display:flex;align-items:center;justify-content:center;font-size:64px}
-.q{margin-top:60px;background:#ffffff0d;border-left:10px solid #f6b52f;border-radius:0 24px 24px 0;padding:40px 44px;font-weight:700;font-size:50px;line-height:1.25}
-.cta{margin-top:60px;background:#f6b52f;color:#041512;border-radius:30px;padding:44px;font-weight:800;font-size:64px;text-align:center;letter-spacing:-1px}
-
-.rc{margin-top:50px;background:#f2f1ef;color:#0b241e;border-radius:22px;padding:44px 52px;position:relative;font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:J;background:#000}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:radial-gradient(90% 60% at 70% 20%,#14382e 0%,#08201a 55%,#041512 100%);color:#f2f1ef;padding:96px 84px;display:flex;flex-direction:column}
+.s:before{content:"";position:absolute;inset:34px;border:2px solid #f6b52f30;border-radius:34px;pointer-events:none;z-index:3}
+.ill{position:absolute;left:0;top:0;width:1080px;z-index:0}
+.s>*:not(.ill){position:relative;z-index:2}
+.logo{position:absolute!important;left:84px;bottom:74px;width:190px}
+.pg{position:absolute!important;right:84px;bottom:92px;font-weight:700;font-size:28px;color:#9db8ad;letter-spacing:3px}
+.y{color:#f6b52f}.g{color:#3fae7d}
+.k{font-weight:700;font-size:28px;letter-spacing:7px;color:#f6b52f;text-transform:uppercase}
+.k:before{content:"";display:inline-block;width:46px;height:3px;background:#f6b52f;vertical-align:middle;margin-right:18px}
+h1{font-weight:800;font-size:100px;line-height:1.02;letter-spacing:-3px;margin-top:30px}
+h2{font-weight:800;font-size:64px;line-height:1.08;letter-spacing:-2px;margin-top:28px}
+.sub{font-weight:600;font-size:42px;color:#cfdcd5;margin-top:34px;line-height:1.3}
+.rc{background:#f2f1ef;color:#0b241e;border-radius:22px;padding:30px 48px 26px;position:relative;font-weight:700;box-shadow:0 30px 80px #0008}
 .rc:after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:24px;background:radial-gradient(circle at 18px -2px,transparent 18px,#f2f1ef 19px) 0 0/36px 24px repeat-x}
-.rc h3{font-weight:800;font-size:34px;letter-spacing:6px;text-align:center;color:#22674d}
-.rc .ln{display:flex;justify-content:space-between;font-size:40px;padding:18px 0;border-bottom:3px dotted #c9d3cf}
-.rc .ln b{font-weight:800;color:#22674d}
-.rc .tot{display:flex;justify-content:space-between;font-weight:800;font-size:58px;padding-top:26px}
-.rc .tot span:last-child{color:#c0392b}
-.paid{position:absolute;right:-20px;top:-40px;transform:rotate(-12deg);border:8px solid #2e8a63;color:#2e8a63;font-weight:800;font-size:50px;padding:8px 24px;border-radius:14px;letter-spacing:3px;background:#f2f1efcc}
-.sub{font-weight:600;font-size:46px;color:#f6b52f;margin-top:40px;line-height:1.25}
-.sc{font-size:220px;line-height:1;margin-top:70px}
-.duo{display:flex;gap:28px;margin-top:50px}
-.duo div{flex:1;background:#ffffff0d;border:3px solid #ffffff1a;border-radius:30px;padding:40px 36px}
-.duo b{display:block;font-weight:800;font-size:150px;line-height:1}
-.duo span{display:block;font-weight:700;font-size:38px;margin-top:16px;line-height:1.25}
-.chat{margin-top:40px}
-.bub{max-width:80%;border-radius:34px;padding:30px 40px;font-weight:700;font-size:46px;line-height:1.25;margin-top:26px}
-.bub.l{background:#ffffff14;border-bottom-left-radius:8px}
+.rc h3{font-weight:800;font-size:28px;letter-spacing:8px;text-align:center;color:#22674d;padding-bottom:10px}
+.ln{display:flex;align-items:center;gap:22px;font-size:40px;padding:14px 0;border-bottom:3px dotted #c9d3cf}
+.ln svg{width:50px;height:50px;flex:0 0 50px}
+.ln b{margin-left:auto;font-weight:800;color:#22674d}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:58px;padding-top:18px}
+.tot span:last-child{color:#c0392b}
+.paid{position:absolute;right:-24px;top:-44px;transform:rotate(-12deg);border:7px solid #2e8a63;color:#2e8a63;font-weight:800;font-size:46px;padding:6px 24px;border-radius:14px;letter-spacing:3px;background:#f2f1efee}
+.duo{display:flex;gap:26px}
+.duo div{flex:1;background:#ffffff0a;border:2px solid #f6b52f40;border-radius:28px;padding:30px 32px}
+.duo b{display:block;font-weight:800;font-size:96px;line-height:1}
+.duo span{display:block;font-weight:700;font-size:34px;margin-top:10px;line-height:1.25}
+.note{margin-top:30px;border-left:8px solid #f6b52f;padding:6px 0 6px 30px;font-weight:700;font-size:42px;line-height:1.25}
+.bub{max-width:82%;border-radius:32px;padding:26px 36px;font-weight:700;font-size:42px;line-height:1.25;margin-top:22px}
+.bub.l{background:#ffffff12;border:2px solid #ffffff18;border-bottom-left-radius:8px}
 .bub.r{background:#f6b52f;color:#041512;margin-left:auto;border-bottom-right-radius:8px}
-.bub small{display:block;font-size:24px;letter-spacing:2px;opacity:.6;margin-bottom:6px}
-
-#s1{background:linear-gradient(180deg,#04151200 0%,#04151233 35%,#041512ee 68%,#041512 100%),url(foto_baza/samolyot_oyna.jpg) center 75%/cover;justify-content:flex-end;padding-bottom:230px}
-#s2{background:linear-gradient(180deg,#041512dd 0%,#04151200 30%,#04151244 50%,#041512 66%),url(foto_baza/shanghai.jpg) center -230px/1200px auto no-repeat,#041512}
-#s2 .rc{margin-top:250px;padding:28px 48px}#s2 .rc .ln{padding:10px 0}#s2 .rc .tot{padding-top:16px}#s2 .sub{margin-top:40px!important;font-size:36px!important}
-#s3{background:linear-gradient(180deg,#041512f2 0%,#041512c8 45%,#041512f5 100%),url(foto_baza/zavod_liniya.jpg) center/cover}
-#s4{background:linear-gradient(180deg,#041512cc 0%,#04151233 14%,#04151266 25%,#041512f0 45%,#041512 100%),url(foto_baza/usta_tom_1.jpg) center top/auto 720px no-repeat,#041512}
-#s4 .chat{margin-top:230px}
-#s4 h2{margin-top:24px!important}#s4 .cta{margin-top:30px!important}
-.s .k{text-shadow:0 2px 10px #000a}
+.bub small{display:block;font-size:22px;letter-spacing:3px;opacity:.6;margin-bottom:4px}
+.cta{margin-top:34px;background:#f6b52f;color:#041512;border-radius:28px;padding:38px;font-weight:800;font-size:60px;text-align:center;letter-spacing:-1px;box-shadow:0 20px 60px #f6b52f30}
 </style></head><body>
+<div class="s" id="s1" style="justify-content:flex-end;padding-bottom:220px"><svg class="ill" viewBox="0 0 1080 820" height="820">
+<defs><radialGradient id="gl"><stop offset="0" stop-color="#f6b52f" stop-opacity=".45"/><stop offset="1" stop-color="#f6b52f" stop-opacity="0"/></radialGradient>
+<linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#041512" stop-opacity="0"/><stop offset="1" stop-color="#041512"/></linearGradient></defs>
+<circle cx="700" cy="360" r="330" fill="url(#gl)"/>
+<circle cx="700" cy="360" r="150" fill="#f6b52f"/>
+<g fill="#0f2c25">
+<rect x="40" y="470" width="90" height="230"/><rect x="140" y="430" width="70" height="270"/><rect x="420" y="450" width="80" height="250"/><rect x="520" y="400" width="60" height="300"/><rect x="820" y="440" width="90" height="260"/><rect x="930" y="480" width="110" height="220"/></g>
+<g fill="#174a3c">
+<path d="M228 700V560h120v140z"/><path d="M215 560h146l-20-26H235z"/><path d="M240 534h96l-18-24h-60z"/><path d="M256 510h64l-14-22h-36z"/><path d="M285 488h6v-30h-6z"/>
+<rect x="404" y="330" width="10" height="370"/><circle cx="409" cy="560" r="44"/><circle cx="409" cy="430" r="28"/><circle cx="409" cy="350" r="12"/><rect x="380" y="580" width="58" height="120"/>
+<path d="M600 700L614 300Q645 270 676 300L700 700z"/><path d="M720 700V420h70v280z"/><path d="M800 700V500h60v200z"/>
+</g>
+<g fill="#f6b52f" opacity=".55"><rect x="740" y="450" width="10" height="10"/><rect x="760" y="480" width="10" height="10"/><rect x="740" y="540" width="10" height="10"/><rect x="630" y="400" width="8" height="12"/><rect x="650" y="470" width="8" height="12"/><rect x="160" y="470" width="10" height="10"/><rect x="180" y="520" width="10" height="10"/></g>
+<path d="M-20 300 Q 250 140 560 170" fill="none" stroke="#f6b52f" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round"/>
+<g transform="translate(560 168) rotate(-8)"><path d="M-70 0c0-12 16-18 40-18h90c18 0 32 8 32 18s-14 18-32 18h-90c-24 0-40-6-40-18z" fill="#f2f1ef"/>
+<path d="M0 -10l-36-62h22l50 62zM0 12l-30 52h20l44-52z" fill="#d9dcd8"/><path d="M-62 -4l-14-36h14l22 34z" fill="#d9dcd8"/>
+<circle cx="66" cy="-2" r="6" fill="#22674d"/><g fill="#22674d"><circle cx="40" cy="-3" r="4"/><circle cx="24" cy="-3" r="4"/><circle cx="8" cy="-3" r="4"/><circle cx="-8" cy="-3" r="4"/></g></g>
+<rect x="0" y="560" width="1080" height="260" fill="url(#fd)"/>
+<g transform="translate(830 330) scale(.78)">
+<path d="M70 40V10a10 10 0 0110-10h60a10 10 0 0110 10v30" fill="none" stroke="#c99428" stroke-width="12"/>
+<rect x="0" y="40" width="220" height="280" rx="30" fill="#f6b52f"/>
+<rect x="40" y="40" width="16" height="280" fill="#e0a12a"/><rect x="164" y="40" width="16" height="280" fill="#e0a12a"/>
+<circle cx="50" cy="334" r="16" fill="#0b241e"/><circle cx="170" cy="334" r="16" fill="#0b241e"/>
+<g transform="rotate(-10 110 140)"><rect x="66" y="110" width="104" height="60" rx="10" fill="#f2f1ef"/><text x="118" y="150" text-anchor="middle" font-family="J" font-weight="800" font-size="30" fill="#c0392b">CHN</text></g>
+<circle cx="150" cy="240" r="36" fill="#22674d"/><text x="150" y="250" text-anchor="middle" font-family="J" font-weight="800" font-size="26" fill="#f2f1ef">TAS</text>
+</g></svg>
+ <div class="k">Dekabr oxiri · Xitoy</div>
+ <h1>Chamadoningizni tayyorlang.</h1>
+ <h1 class="y" style="margin-top:6px">Xitoyga ketamiz.</h1>
+ <div class="sub">Cho'ntagingizdan <span class="y">1 tiyin</span> ham chiqmaydi.</div>
+ <img class="logo" src="brend/logo_shaffof.png"><div class="pg">01 / 04 →</div></div>
 
-<div class="s" id="s1">
- <div class="k">🧳 Dekabr oxiri · Xitoy</div>
-  <h1 style="font-size:100px;margin-top:30px">Chamadoningizni tayyorlang.</h1>
- <h1 style="font-size:100px;margin-top:10px" class="y">Xitoyga ketamiz.</h1>
- <div class="sub" style="color:#dfe8e3">Cho'ntagingizdan <span class="y">1 tiyin</span> ham chiqmaydi.</div>
- <img class="logo" src="brend/logo_shaffof.png"><div class="pg">01 / 04 →</div>
-</div>
-
-<div class="s" id="s2">
+<div class="s" id="s2"><svg class="ill" viewBox="0 0 1080 480" height="480"><path d="M120 400 Q 540 250 980 360" fill="none" stroke="#f6b52f" stroke-width="4" stroke-dasharray="4 18" stroke-linecap="round" opacity=".7"/>
+<circle cx="120" cy="400" r="12" fill="#f6b52f"/><circle cx="980" cy="360" r="12" fill="#f6b52f"/>
+<text x="120" y="446" text-anchor="middle" font-family="J" font-weight="800" font-size="26" fill="#9db8ad" letter-spacing="3">TAS</text>
+<text x="980" y="408" text-anchor="middle" font-family="J" font-weight="800" font-size="26" fill="#9db8ad" letter-spacing="3">CHN</text></svg>
  <div class="k">Hisobni biz to'laymiz</div>
- <h2 style="font-size:66px">Premium Solar 5 ta mijozini Xitoyga olib ketadi.</h2>
- <div class="rc">
+ <h2>Premium Solar 5 ta mijozini Xitoyga olib ketadi.</h2>
+ <div class="rc" style="margin-top:190px">
   <h3>· HISOB ·</h3>
-  <div class="ln"><span>✈️ Samolyot</span><b>bizdan</b></div>
-  <div class="ln"><span>🏨 Mehmonxona</span><b>bizdan</b></div>
-  <div class="ln"><span>🍜 Ovqat</span><b>bizdan</b></div>
-  <div class="ln"><span>🏭 LONGi · Deye · Ronma</span><b>eshik ochiq</b></div>
+  <div class="ln"><svg viewBox="0 0 50 50"><path d="M6 28l38-14-8 22-9-7-6 8-1-10z" fill="none" stroke="#22674d" stroke-width="3.5" stroke-linejoin="round"/></svg><span>Samolyot</span><b>bizdan</b></div>
+  <div class="ln"><svg viewBox="0 0 50 50"><path d="M6 36V14M6 28h38v8M6 22h14v6M20 22h16a8 8 0 018 8" fill="none" stroke="#22674d" stroke-width="3.5" stroke-linecap="round"/></svg><span>Mehmonxona</span><b>bizdan</b></div>
+  <div class="ln"><svg viewBox="0 0 50 50"><path d="M6 24h38a19 19 0 01-38 0zM18 18l6-12M28 18l10-12" fill="none" stroke="#22674d" stroke-width="3.5" stroke-linecap="round"/></svg><span>Ovqat</span><b>bizdan</b></div>
+  <div class="ln"><svg viewBox="0 0 50 50"><path d="M5 44V24l12-8v8l12-8v8l12-8v28zM34 10v-6h6v14" fill="none" stroke="#22674d" stroke-width="3.5" stroke-linejoin="round"/></svg><span>LONGi · Deye · Ronma</span><b>eshik ochiq</b></div>
   <div class="tot"><span>SIZDAN:</span><span>0 so'm</span></div>
   <div class="paid">TO'LANGAN</div>
  </div>
- <div class="sub" style="font-size:40px;margin-top:56px">👛 Hamyoningiz qanday ketsa, shunday qaytadi.</div>
- <img class="logo" src="brend/logo_shaffof.png"><div class="pg">02 / 04 →</div>
-</div>
+ <div class="sub" style="font-size:36px;margin-top:48px;color:#f6b52f">Hamyoningiz qanday ketsa, shunday qaytadi.</div>
+ <img class="logo" src="brend/logo_shaffof.png"><div class="pg">02 / 04 →</div></div>
 
 <div class="s" id="s3">
  <div class="k">Kimlar ketadi?</div>
- <h1 style="font-size:150px"><span class="y">3</span> + <span class="g">2</span> = 5</h1>
- <div class="duo">
-  <div><b class="y">3</b><span>🏆 bizdan eng ko'p panel olganlar</span></div>
-  <div><b class="g">2</b><span>🎲 barabandan, omad bilan</span></div>
+ <h1 style="font-size:120px"><span class="y">3</span> + <span class="g">2</span> = 5</h1>
+ <svg viewBox="0 0 912 400" width="912" height="400" style="margin-top:20px">
+<g font-family="J" font-weight="800" text-anchor="middle">
+<rect x="20" y="170" width="120" height="190" rx="10" fill="#22674d"/><text x="80" y="290" font-size="80" fill="#f2f1ef">2</text>
+<rect x="150" y="110" width="120" height="250" rx="10" fill="#f6b52f"/><text x="210" y="250" font-size="96" fill="#041512">1</text>
+<rect x="280" y="210" width="120" height="150" rx="10" fill="#174a3c"/><text x="340" y="315" font-size="72" fill="#f2f1ef">3</text>
+<path d="M190 30h40v26a20 20 0 01-40 0zM190 38h-14a12 12 0 0014 18M230 38h14a12 12 0 01-14 18M204 76h12v14h-12zM194 90h32v10h-32z" fill="#f6b52f"/>
+</g>
+<line x1="0" y1="362" x2="912" y2="362" stroke="#f6b52f55" stroke-width="3"/>
+<g transform="translate(640 190)">
+<path d="M-90 172l60-110M90 172l-60-110" stroke="#9db8ad" stroke-width="10" stroke-linecap="round"/>
+<circle r="135" fill="#0b241e" stroke="#f6b52f" stroke-width="10"/>
+<circle r="135" fill="none" stroke="#f6b52f55" stroke-width="2" stroke-dasharray="2 14"/>
+<path d="M-135 0h270M0 -135v270M-95 -95l190 190M95 -95l-190 190" stroke="#f6b52f30" stroke-width="3"/>
+<g><rect x="-70" y="20" width="44" height="24" rx="12" fill="#3fae7d" transform="rotate(20 -48 32)"/><rect x="10" y="50" width="44" height="24" rx="12" fill="#f2f1ef" transform="rotate(-30 32 62)"/><rect x="-30" y="70" width="44" height="24" rx="12" fill="#f6b52f"/><rect x="40" y="-10" width="44" height="24" rx="12" fill="#e57b5a" transform="rotate(50 62 2)"/><rect x="-90" y="60" width="44" height="24" rx="12" fill="#f2f1ef"/><rect x="-20" y="10" width="44" height="24" rx="12" fill="#7fb8e0" transform="rotate(-15 2 22)"/></g>
+<circle r="14" fill="#f6b52f"/><path d="M0 0l150 -40" stroke="#f6b52f" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="-40" r="16" fill="#f6b52f"/>
+<g><rect x="160" y="-170" width="54" height="28" rx="14" fill="#3fae7d" transform="rotate(-25 187 -156)"/><rect x="200" y="-110" width="54" height="28" rx="14" fill="#3fae7d" transform="rotate(15 227 -96)"/></g>
+<path d="M130 -120l20 -12M150 -80l26 -4" stroke="#f6b52f" stroke-width="4" stroke-linecap="round"/>
+</g></svg>
+ <div class="duo" style="margin-top:30px">
+  <div><b class="y">3</b><span>bizdan eng ko'p panel olganlar</span></div>
+  <div><b class="g">2</b><span>barabandan, omad bilan</span></div>
  </div>
- <div class="q" style="margin-top:50px">Bitta panel olgan bo'lsangiz ham — ismingiz <span class="y">barabanda.</span></div>
- <p style="font-size:40px;color:#9db8ad">Yo'lkira yo'q. Mehmonxona puli yo'q. Bahona ham yo'q.</p>
- <img class="logo" src="brend/logo_shaffof.png"><div class="pg">03 / 04 →</div>
-</div>
+ <div class="note">Bitta panel olgan bo'lsangiz ham — ismingiz <span class="y">barabanda.</span></div>
+ <img class="logo" src="brend/logo_shaffof.png"><div class="pg">03 / 04 →</div></div>
 
 <div class="s" id="s4">
  <div class="k">Qaytgandan keyin</div>
- <div class="chat">
-  <div class="bub l"><small>MIJOZ</small>Aka, shu panel yaxshimi?</div>
-  <div class="bub r"><small>SIZ</small>Men u tug'ilgan zavodda bo'lganman. 😎</div>
- </div>
- <h2 style="font-size:72px;margin-top:40px">Gap tamom.</h2>
- <div class="cta" style="margin-top:50px">Izohga yozing: XITOY 👇</div>
- <p style="text-align:center;font-size:34px;margin-top:22px;color:#9db8ad">Chamadonni o'zingiz olasiz — qolganini bizga qo'yib bering.</p>
- <img class="logo" src="brend/logo_shaffof.png"><div class="pg">04 / 04</div>
-</div>
+ <svg viewBox="0 0 912 330" width="912" height="330" style="margin-top:20px">
+<defs><linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5d8f"/><stop offset="1" stop-color="#173a5e"/></linearGradient></defs>
+<line x1="0" y1="320" x2="912" y2="320" stroke="#f6b52f55" stroke-width="3"/>
+<path d="M120 320V170l110-60v60l110-60v60l110-60v60l110-60v210z" fill="#174a3c"/>
+<path d="M120 170l110-60v60l110-60v60l110-60v60l110-60" fill="none" stroke="#3fae7d" stroke-width="4"/>
+<g fill="url(#pn)" stroke="#7fb8e0" stroke-width="2"><path d="M140 160l80-44v34l-80 44z"/><path d="M250 160l80-44v34l-80 44z"/><path d="M360 160l80-44v34l-80 44z"/><path d="M470 160l80-44v34l-80 44z"/></g>
+<g fill="#0b241e"><rect x="160" y="220" width="70" height="44" rx="6"/><rect x="260" y="220" width="70" height="44" rx="6"/><rect x="460" y="220" width="70" height="44" rx="6"/><rect x="560" y="220" width="70" height="44" rx="6"/><rect x="360" y="230" width="80" height="90" rx="6"/></g>
+<g fill="#f6b52f" opacity=".7"><rect x="170" y="230" width="22" height="24"/><rect x="470" y="230" width="22" height="24"/><rect x="590" y="230" width="22" height="24"/></g>
+<rect x="700" y="80" width="40" height="240" fill="#174a3c"/><rect x="690" y="70" width="60" height="16" fill="#3fae7d"/>
+<g transform="translate(400 20)"><path d="M0 70C-26 40-40 22-40 0a40 40 0 0180 0c0 22-14 40-40 70z" fill="#f6b52f"/><circle cy="0" r="15" fill="#041512"/></g>
+<circle cx="820" cy="70" r="46" fill="#f6b52f" opacity=".9"/>
+</svg>
+ <div class="bub l"><small>MIJOZ</small>Aka, shu panel yaxshimi?</div>
+ <div class="bub r"><small>SIZ</small>Men u tug'ilgan zavodda bo'lganman.</div>
+ <div class="cta">Izohga yozing: XITOY</div>
+ <img class="logo" src="brend/logo_shaffof.png"><div class="pg">04 / 04</div></div>
 </body></html>
