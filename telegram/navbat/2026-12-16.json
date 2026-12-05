@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Sovuqda panel kuchlanishi oshadi",
+    "gap": [
+     "Panel orqasidagi yorliqda Voc ni ko'rsating.",
+     "Sovuq ertalab kuchlanish oshadi — zanjir invertor chegarasidan oshib ketishi mumkin.",
+     "Zanjirni eng past haroratga hisoblang, formula kanalda."
+    ],
+    "qanday": "Panel orqa tomoni, yorliq yaqindan, keyin G'olib aka."
+   }
   },
   {
    "time": "17:45",

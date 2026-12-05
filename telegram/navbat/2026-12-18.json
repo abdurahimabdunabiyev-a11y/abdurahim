@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Mijoz \"qishda panel ishlamaydi\" desa",
+    "gap": [
+     "Ishlaydi, faqat kamroq: kun qisqa, quyosh past.",
+     "Sovuq panelga zarar emas — samaradorlik oshadi.",
+     "Qishda o'rnatgan mijoz bahordan to'liq foyda oladi."
+    ],
+    "qanday": "Tashqarida, iloji bo'lsa quyoshli kunda panel yonida."
+   }
   },
   {
    "time": "17:45",

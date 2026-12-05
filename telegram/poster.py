@@ -208,8 +208,42 @@ def cmd_del():
     print("o'chirish", mid, "->", "OK" if r.get("ok") else r)
 
 
+TEAM_CHAT = os.environ.get("TG_TEAM_CHAT", "-1003977481616")  # "Premium Solar + AR media", umumiy chat (General)
+OYLAR = ["", "yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
+
+
+def cmd_videosoroq():
+    """poster.py videosoroq [--bugun] — dumaloq video uchun TZ ni jamoa guruhiga yuboradi (default: ertangi kun).
+    TZ navbat faylidagi inbox slotining "tz" maydonidan olinadi: {"mavzu","gap":[...],"qanday"}. Bir kunga bir marta."""
+    day = datetime.datetime.now(TZ).date() + datetime.timedelta(days=0 if "--bugun" in sys.argv else 1)
+    q = load(BASE / "navbat" / f"{day:%Y-%m-%d}.json", None)
+    slot = next((s for s in (q or {}).get("slots", []) if s.get("type") == "inbox" and s.get("tz")), None)
+    if not slot:
+        print("TZ yo'q:", day); return
+    sent_p = BASE / "navbat" / "videosoroq_yuborildi.json"
+    sent = load(sent_p, [])
+    if str(day) in sent:
+        print("allaqachon yuborilgan:", day); return
+    tz = slot["tz"]
+    kun = "Bugungi" if "--bugun" in sys.argv else "Ertangi"
+    gap = "\n".join(f"• {g}" for g in tz["gap"])
+    text = (f"🎥 <b>{kun} dumaloq video — {day.day}-{OYLAR[day.month]}, kanalga {slot['time']} da</b>\n\n"
+            f"Umid aka, G'olib aka, assalomu alaykum 👋\n\n"
+            f"<b>Mavzu:</b> {tz['mavzu']}\n\n<b>G'olib aka aytadi:</b>\n{gap}\n\n"
+            f"<b>Qanday olinadi:</b> {tz['qanday']}\n\n"
+            f"⏱ 30–50 soniya (dumaloq video 60 soniyagacha). Telegram'da to'g'ridan-to'g'ri dumaloq video bilan oling.\n"
+            f"✅ Tayyor bo'lsa, {slot['time']} gacha shu chatga tashlang.")
+    if DRY:
+        print(text); return
+    r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text, "parse_mode": "HTML"})
+    print("videosoroq", day, "->", "OK" if r.get("ok") else r)
+    if r.get("ok"):
+        sent.append(str(day)); save(sent_p, sent)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "due"
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
-    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del}[c]()
+    {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del,
+     "videosoroq": cmd_videosoroq}[c]()

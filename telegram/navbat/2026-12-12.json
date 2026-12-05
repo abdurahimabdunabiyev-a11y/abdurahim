@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Bu panellar qayerdan keladi?",
+    "gap": [
+     "Dunyodagi panellarning asosiy qismi Xitoyda ishlab chiqariladi.",
+     "Shuning uchun brend, kafolat va hujjat muhim.",
+     "Yanvarda mijozlarimiz bilan zavodlarni o'z ko'zimiz bilan ko'ramiz."
+    ],
+    "qanday": "Fura tushirilayotganda yoki palet yonida."
+   }
   },
   {
    "time": "17:45",

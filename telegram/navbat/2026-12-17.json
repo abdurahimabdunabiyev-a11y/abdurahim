@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Panelni qabul qilishda nimani tekshirish kerak",
+    "gap": [
+     "Quti, shisha, yorliq, seriya raqami, kabellar — 5 daqiqa.",
+     "Panelni tik holatda tashing, ustiga chiqmang.",
+     "Shikast bo'lsa — darhol suratga oling."
+    ],
+    "qanday": "Fura tushirilayotganda, G'olib aka bitta panelni ochib ko'rsatadi."
+   }
   },
   {
    "time": "17:45",

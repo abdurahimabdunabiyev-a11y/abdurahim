@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Ustalardan eng ko'p kelgan savol",
+    "gap": [
+     "Shu haftada ustalar eng ko'p nimani so'radi — bitta savolni ayting.",
+     "Qisqa javob bering.",
+     "\"Savolingiz bo'lsa — izohga yozing\" deb yakunlang."
+    ],
+    "qanday": "Omborda, panellar fonida. Umid aka telefonni ko'z darajasida ushlaydi, G'olib aka kameraga qarab gapiradi."
+   }
   },
   {
    "time": "17:45",

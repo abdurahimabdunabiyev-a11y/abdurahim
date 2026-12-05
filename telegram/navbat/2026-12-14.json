@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Bu hafta panel narxi",
+    "gap": [
+     "Kanaldagi bugungi Narx indeksidan 1–2 ta asosiy raqamni ayting.",
+     "Xulosa: narx hozircha joyida.",
+     "\"Obyekt tayyor bo'lsa — kutmang, bahorga bo'lsa — kuzatib boring.\""
+    ],
+    "qanday": "Omborda, panellar fonida. Umid aka telefonni ko'z darajasida ushlaydi, G'olib aka kameraga qarab gapiradi."
+   }
   },
   {
    "time": "17:45",

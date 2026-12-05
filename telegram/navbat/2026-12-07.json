@@ -10,7 +10,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Panelni hozir olish kerakmi yoki kutish?",
+    "gap": [
+     "Xitoyda panel narxi hozir joyida turibdi.",
+     "1-apreldan Xitoy eksportga 9% QQS qaytarishni bekor qilgan — narxni pastga tushirmaydi.",
+     "\"Obyekt tayyor bo'lsa — kutmang\" deb yakunlang."
+    ],
+    "qanday": "Omborda, panellar fonida. Umid aka telefonni ko'z darajasida ushlaydi, G'olib aka kameraga qarab gapiradi."
+   }
   },
   {
    "time": "15:00",

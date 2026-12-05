@@ -9,7 +9,16 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true
+   "skip": true,
+   "tz": {
+    "mavzu": "Mijozga narxni qanday aytish kerak",
+    "gap": [
+     "Mijoz uskuna narxini tayyor narx deb tushunib qoladi.",
+     "Narxni qismlarga bo'lib ayting: panel, invertor, konstruksiya, montaj, yetkazish.",
+     "Kanalda shablon bor — saqlab oling."
+    ],
+    "qanday": "Stol yonida, qo'lda qog'oz va ruchka. G'olib aka qatorlarni yozib ko'rsatadi."
+   }
   },
   {
    "time": "15:00",
