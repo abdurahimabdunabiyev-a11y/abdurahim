@@ -226,6 +226,45 @@ VIDEO_TZ = {
 }
 
 
+BARABAN_OXIRI = datetime.date(2026, 12, 31)
+TEL = "📞 +998 78 113 88 33"
+PROGREV = [
+    "<b>⏳ Dekabr tugashiga {n} kun qoldi</b>\n\nBaraban kun sayin to'lib boryapti 🎲 Bugun ham panel olgan mijozlarimizning ismini tashladik.\n\nBitta panel olsangiz ham — ismingiz barabanda. Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz ✈️",
+    "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\n5 kishi boradi: 3 tasi — eng ko'p panel olganlar, 2 tasi — barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
+    "<b>🎲 Bugun ham barabanga yangi ismlar tushdi</b>\n\nSizning ismingiz bormi? 👆\n\nYo'q bo'lsa — hali ulgurasiz. Bitta panel = barabanda bitta ism.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Keyin \"eh, ulgurmadim\" demang ❗️",
+    "<b>Chamadoningiz tayyormi? 🧳</b>\n\nYanvarda 5 nafar mijozimiz biz bilan Xitoyga uchadi.\n\nKim bo'ladi — dekabr oxirida aniqlanadi. Ungacha <b>{n} kun</b> bor, baraban esa har kuni to'lyapti.\n\nPanel olgan har bir mijoz — ishtirokchi.",
+    "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — bugun panel oling, ertaga ism barabanda bo'ladi 🎲",
+]
+
+
+def cmd_progrev():
+    """poster.py progrev — kanalga kunlik qisqa Xitoy/baraban progrevi (31-dekabrgacha, kuniga bir marta)."""
+    today = datetime.datetime.now(TZ).date()
+    n = (BARABAN_OXIRI - today).days
+    if n < 0:
+        print("baraban tugagan — progrev yo'q"); return
+    sent_p = BASE / "navbat" / "progrev_yuborildi.json"
+    sent = load(sent_p, [])
+    if str(today) in sent:
+        print("bugun progrev chiqqan"); return
+    q = load(BASE / "navbat" / f"{today:%Y-%m-%d}.json", {"slots": []})
+    if any("Xitoy safari" in (s.get("text") or "") for s in q["slots"]):
+        print("bugun navbatda Xitoy safari posti bor — progrev o'tkazildi"); return
+    if n == 0:
+        body = "<b>❗️ Bugun dekabrning oxirgi kuni</b>\n\nBarabanga ism tushishi uchun oxirgi imkoniyat. Bugun panel olgan mijoz ham ishtirokchi.\n\nTez orada g'oliblarni aniqlaymiz — kanalni kuzatib boring 🎲"
+    elif n <= 3:
+        body = f"<b>🔥 Oxirgi {n} kun!</b>\n\nDekabr tugayapti. Ulgurib qolganlar — yanvarda biz bilan Xitoyda ✈️\n\nBitta panel olsangiz ham — ismingiz barabanda."
+    else:
+        body = PROGREV[today.toordinal() % len(PROGREV)].format(n=n)
+    text = f"{body}\n\n{TEL}\n\nPremium Solar — quyosh paneli ulgurji ombori"
+    if DRY:
+        print(text); return
+    r = api("sendMessage", {"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"})
+    print("progrev", today, "->", "OK" if r.get("ok") else r)
+    if r.get("ok"):
+        sent.append(str(today)); save(sent_p, sent)
+
+
 def cmd_videosoroq():
     """poster.py videosoroq [--bugun] — dumaloq video uchun TZ ni jamoa guruhiga yuboradi (default: ertangi kun).
     Faqat 2 tur: baraban (dush, chor, juma, yak; 31-dekabrgacha) va yuk keldi/ketdi (qolgan kunlar). Bir kunga bir marta."""
@@ -234,8 +273,10 @@ def cmd_videosoroq():
     sent = load(sent_p, [])
     if str(day) in sent:
         print("allaqachon yuborilgan:", day); return
-    tur = "baraban" if day.weekday() in (0, 2, 4, 6) and day <= datetime.date(2026, 12, 31) else "yuk"
+    tur = "baraban" if day <= BARABAN_OXIRI else "yuk"
     mavzu, gaplar, qanday = VIDEO_TZ[tur]
+    if tur == "baraban":
+        qanday += "\n\n🚛 Bugun yuk kelsa yoki ketsa — alohida qisqa video ham oling: fura fonida bitta gap (qaysi brend keldi / qaysi viloyatga ketdi)."
     kun = "Bugungi" if "--bugun" in sys.argv else "Ertangi"
     gap = "\n".join(f"• {g}" for g in gaplar)
     text = (f"🎥 <b>{kun} dumaloq video — {day.day}-{OYLAR[day.month]}</b>\n\n"
@@ -257,4 +298,4 @@ if __name__ == "__main__":
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
     {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del,
-     "videosoroq": cmd_videosoroq}[c]()
+     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev}[c]()
