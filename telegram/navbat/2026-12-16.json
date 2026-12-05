@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🛠 Montaj maktabi: sovuqda panel kuchlanishi oshadi — invertorni yoqib yubormang</b>\n\nPanelning kuchlanishi (Voc) harorat pasayganda oshadi. Yozda hisoblagan zanjiringiz qishning sovuq ertalabida invertorning maksimal kirish kuchlanishidan oshib ketishi mumkin. Bu invertorni buzadi va kafolat bunday holatni qoplamaydi.\n\nHisob oddiy:\n<code>Voc (sovuqda) = Voc × [1 + |koeffitsient| × (25 − eng past harorat)]</code>\n\nKoeffitsient panelning texnik pasportida \"Temperature coefficient of Voc\" deb yozilgan (TOPCon panellarda odatda −0,25…−0,30 %/°C atrofida).\n\nMisol: Voc = 50 V, koeffitsient −0,25%/°C, hududda qishda −15°C bo'ladi:\n50 × [1 + 0,0025 × 40] = <b>55 V</b> — har bir panel.\n\nZanjirdagi panellar soni × 55 V invertor pasportidagi \"Max DC input voltage\" dan kam bo'lishi shart.\n\nSaqlab qo'ying — har obyektda kerak bo'ladi.\n\n<i>Manba: panel ishlab chiqaruvchilarning texnik pasportlari, IEC 62548.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Zanjirni (string) qanday hisoblaysiz?",
+   "options": [
+    "Qo'lda, formula bilan",
+    "Invertor dasturida / onlayn kalkulyatorda",
+    "Tajriba bo'yicha, hisobsiz",
+    "Hali o'rganyapman"
+   ]
+  }
+ ]
+}

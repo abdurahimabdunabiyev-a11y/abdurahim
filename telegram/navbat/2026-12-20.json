@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📌 Hafta xulosasi</b>\n\n• 📊 Narx indeksi: Xitoyda xomashyo arzonlashyapti, panel narxi hozircha joyida.\n• Setevoy yoki gibrid: mijozga birinchi savol — \"svet o'chadimi?\"\n• Sovuqda panel kuchlanishi oshadi — zanjirni eng past haroratga hisoblang.\n• Panelni qabul qilishda 5 ta tekshiruv.\n• TotalEnergies O'zbekistonda yana ~1 GVt quyosh loyihasini muhokama qilmoqda.\n• Qumdan panelgacha 4 bosqich.\n\nErtaga 09:00 da — yangi <b>📊 Narx indeksi</b>.\n\nKanalni foydali deb bilsangiz, bitta ustaga ulashing — biz uchun eng katta yordam shu.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Shu haftaning qaysi posti eng foydali bo'ldi?",
+   "options": [
+    "Narx indeksi",
+    "Setevoy yoki gibrid",
+    "Sovuqda kuchlanish hisobi",
+    "Panelni qabul qilish"
+   ]
+  }
+ ]
+}

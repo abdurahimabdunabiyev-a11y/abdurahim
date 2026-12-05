@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>⚖️ Qaysi biri yaxshi: setevoy (on-grid) yoki gibrid invertor?</b>\n\n<b>Setevoy (on-grid)</b>\n• Faqat elektr tarmog'i bor paytda ishlaydi. Svet o'chsa, xavfsizlik uchun u ham o'chadi.\n• Akkumulyator yo'q — arzonroq.\n• Kimga: svet deyarli o'chmaydigan joy, maqsad — elektr pulini kamaytirish yoki tarmoqqa sotish.\n\n<b>Gibrid</b>\n• Akkumulyator ulanadi: svet o'chganda uy yoki sex ishlashda davom etadi.\n• Qimmatroq: invertor ham, akkumulyator ham pul.\n• Kimga: svet tez-tez o'chadigan joy, to'xtab qolsa zarar ko'radigan biznes (muzlatgich, sex, do'kon).\n\nMijozga birinchi beradigan savolingiz: <b>\"Svet o'chadimi va o'chganda nima ishlashi kerak?\"</b> Javobi invertorni o'zi tanlab beradi.\n\nOmborda: Deye, FoxESS, SolaX — setevoy ham, gibrid ham.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Mijozlaringiz ko'proq qaysi invertorni so'rayapti?",
+   "options": [
+    "Setevoy (on-grid)",
+    "Gibrid (akkumulyatorli)",
+    "Avtonom (off-grid)",
+    "Har xil, yarim-yarim"
+   ]
+  }
+ ]
+}

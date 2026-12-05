@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📦 Ombor: panelni qabul qilganda 5 ta narsani tekshiring</b>\n\nPanel kelganda tekshirmasdan olsangiz, keyin muammo chiqsa kim aybdorligini isbotlash qiyin. Qabulda 5 daqiqa sarflang:\n\n1. <b>Quti va palet.</b> Yirtilgan, ezilgan, namlangan joy yo'qmi? Bor bo'lsa — darhol suratga oling.\n2. <b>Shisha.</b> Darz, siniq, \"o'rgimchak to'ri\"ga o'xshash chiziq yo'qmi?\n3. <b>Yorliq (label).</b> Model, quvvat va seriya raqami hujjatdagi bilan bir xilmi?\n4. <b>Seriya raqamini tekshirish.</b> Brendning sayti yoki QR kodi orqali panel originalligini ko'ring.\n5. <b>Kabel va MC4 ulagichlar.</b> Butunmi, ezilmaganmi?\n\nVa eng muhimi: panelni <b>tik holatda</b> tashing va hech qachon ustiga chiqmang — ko'zga ko'rinmaydigan mikro-darz keyin quvvatni tushiradi.\n\nBizning omborda har bir yuk shu tartibda topshiriladi. 📍 TMZ zavodi ro'parasi\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Sizda qabul paytida muammo chiqqanmi?",
+   "options": [
+    "Ha, siniq/darz panel chiqqan",
+    "Ha, boshqa model kelgan",
+    "Yo'q, hammasi joyida bo'lgan",
+    "Tekshirmasdan olaman"
+   ]
+  }
+ ]
+}
