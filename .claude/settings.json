@@ -3,17 +3,25 @@
     "allow": [
       "mcp__AI_xodim__instagram_list_direct_messages",
       "mcp__AI_xodim__instagram_send_dm",
+      "mcp__AI_xodim__instagram_unanswered_comments",
+      "mcp__AI_xodim__instagram_list_comments",
+      "mcp__AI_xodim__instagram_reply_comment",
+      "mcp__AI_xodim__instagram_private_reply",
       "mcp__AI_xodim__telegram_list_messages",
       "mcp__Google_Sheets__get_values",
       "mcp__Google_Sheets__append_values",
       "mcp__Google_Sheets__update_values",
+      "CronList",
+      "CronCreate",
+      "ReadNotifications",
+      "Bash(python3 /tmp/claude-0/:*)",
       "Bash(python3 /home/user/abdurahim/crm/tg_yubor.py:*)",
       "Bash(python3 tg_yubor.py:*)",
       "Bash(echo:*)",
-      "Bash(cd /tmp/claude-0/-home-user-abdurahim/95b55091-90bf-59e6-b39c-f98dfd0220b8/scratchpad:*)",
       "Bash(cd /home/user/abdurahim/crm:*)",
-      "Write(/tmp/claude-0/-home-user-abdurahim/95b55091-90bf-59e6-b39c-f98dfd0220b8/scratchpad/**)",
-      "Edit(/tmp/claude-0/-home-user-abdurahim/95b55091-90bf-59e6-b39c-f98dfd0220b8/scratchpad/**)",
+      "Write(/tmp/claude-0/**)",
+      "Edit(/tmp/claude-0/**)",
+      "Read(/tmp/claude-0/**)",
       "Read(/home/user/abdurahim/crm/**)"
     ]
   }
