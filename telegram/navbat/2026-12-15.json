@@ -9,17 +9,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Setevoy yoki gibrid invertor",
-    "gap": [
-     "Omborda Deye setevoy va gibrid invertorni yonma-yon ko'rsating.",
-     "Setevoy — svet o'chsa o'chadi, arzonroq.",
-     "Gibrid — akkumulyator bilan svet o'chganda ham ishlaydi.",
-     "Mijozga birinchi savol: \"svet o'chadimi?\""
-    ],
-    "qanday": "Ikki invertor yonma-yon, G'olib aka o'rtada."
-   }
+   "skip": true
   },
   {
    "time": "17:45",

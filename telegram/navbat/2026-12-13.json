@@ -9,16 +9,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Baraban to'lib boryapti",
-    "gap": [
-     "Shu hafta panel olganlarning ismini barabanga tashlaymiz — ko'rsating.",
-     "G'oliblar dekabr oxirida aniqlanadi, safar yanvarda.",
-     "\"Ulgurib qoling\" deb yakunlang."
-    ],
-    "qanday": "Baraban yonida. G'olib aka 2–3 ta qog'ozni barabanga tashlaydi."
-   }
+   "skip": true
   },
   {
    "time": "17:45",

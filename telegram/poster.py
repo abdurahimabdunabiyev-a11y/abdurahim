@@ -212,27 +212,38 @@ TEAM_CHAT = os.environ.get("TG_TEAM_CHAT", "-1003977481616")  # "Premium Solar +
 OYLAR = ["", "yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"]
 
 
+VIDEO_TZ = {
+    "baraban": ("Barabanga koptokcha tashlash 🎲",
+                ["\"Bugun panel olgan mijozlarimiz: [ismlar] — ismlari barabanga tushdi.\"",
+                 "\"Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz.\"",
+                 "\"Bitta panel olsangiz ham, ismingiz shu yerda bo'ladi.\""],
+                "Baraban yonida. G'olib aka koptokchani (ism yozilgan) kameraga ko'rsatib, barabanga tashlaydi va bir aylantiradi. Umid aka oladi."),
+    "yuk": ("Yuk keldi / yuk ketdi 🚛",
+            ["Keldi bo'lsa: \"Fura keldi — [brend], [nechta panel yoki palet].\"",
+             "Ketdi bo'lsa: \"Yuk [qaysi viloyatga] ketdi.\" (mijoz ismi — faqat roziligi bilan)",
+             "\"Nalichie bor — 📞 +998 78 113 88 33\""],
+            "Fura eshigi ochilayotganda yoki yuklash jarayoni fonida, G'olib aka old planda. Bugun yuk bo'lmasa — bu videoni o'tkazib yuboring."),
+}
+
+
 def cmd_videosoroq():
     """poster.py videosoroq [--bugun] — dumaloq video uchun TZ ni jamoa guruhiga yuboradi (default: ertangi kun).
-    TZ navbat faylidagi inbox slotining "tz" maydonidan olinadi: {"mavzu","gap":[...],"qanday"}. Bir kunga bir marta."""
+    Faqat 2 tur: baraban (dush, chor, juma, yak; 31-dekabrgacha) va yuk keldi/ketdi (qolgan kunlar). Bir kunga bir marta."""
     day = datetime.datetime.now(TZ).date() + datetime.timedelta(days=0 if "--bugun" in sys.argv else 1)
-    q = load(BASE / "navbat" / f"{day:%Y-%m-%d}.json", None)
-    slot = next((s for s in (q or {}).get("slots", []) if s.get("type") == "inbox" and s.get("tz")), None)
-    if not slot:
-        print("TZ yo'q:", day); return
     sent_p = BASE / "navbat" / "videosoroq_yuborildi.json"
     sent = load(sent_p, [])
     if str(day) in sent:
         print("allaqachon yuborilgan:", day); return
-    tz = slot["tz"]
+    tur = "baraban" if day.weekday() in (0, 2, 4, 6) and day <= datetime.date(2026, 12, 31) else "yuk"
+    mavzu, gaplar, qanday = VIDEO_TZ[tur]
     kun = "Bugungi" if "--bugun" in sys.argv else "Ertangi"
-    gap = "\n".join(f"• {g}" for g in tz["gap"])
-    text = (f"🎥 <b>{kun} dumaloq video — {day.day}-{OYLAR[day.month]}, kanalga {slot['time']} da</b>\n\n"
-            f"Umid aka, G'olib aka, assalomu alaykum 👋\n\n"
-            f"<b>Mavzu:</b> {tz['mavzu']}\n\n<b>G'olib aka aytadi:</b>\n{gap}\n\n"
-            f"<b>Qanday olinadi:</b> {tz['qanday']}\n\n"
-            f"⏱ 30–50 soniya (dumaloq video 60 soniyagacha). Telegram'da to'g'ridan-to'g'ri dumaloq video bilan oling.\n"
-            f"✅ Tayyor bo'lsa, {slot['time']} gacha shu chatga tashlang.")
+    gap = "\n".join(f"• {g}" for g in gaplar)
+    text = (f"🎥 <b>{kun} dumaloq video — {day.day}-{OYLAR[day.month]}</b>\n\n"
+            f"@bro_umka Umid aka, @ashirov0414 G'olib aka, assalomu alaykum 👋\n\n"
+            f"<b>Mavzu:</b> {mavzu}\n\n<b>G'olib aka aytadi:</b>\n{gap}\n\n"
+            f"<b>Qanday olinadi:</b> {qanday}\n\n"
+            f"⏱ 20–40 soniya, Telegram'da dumaloq video bilan.\n"
+            f"✅ Tayyor bo'lsa, 12:00 gacha shu chatga tashlang.")
     if DRY:
         print(text); return
     r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text, "parse_mode": "HTML"})

@@ -9,16 +9,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Bitta panelga soya tushsa nima bo'ladi",
-    "gap": [
-     "Panellar zanjirda ulanadi — eng zaif panel butun zanjirni sekinlashtiradi.",
-     "Obyektni ertalab va kechqurun ko'ring.",
-     "Soyali panellarni alohida zanjirga ulang."
-    ],
-    "qanday": "Iloji bo'lsa o'rnatilgan stansiya yonida, bo'lmasa omborda panel oldida."
-   }
+   "skip": true
   },
   {
    "time": "15:00",

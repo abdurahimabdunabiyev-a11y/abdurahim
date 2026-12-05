@@ -10,16 +10,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Originalni qanday tekshirasiz",
-    "gap": [
-     "Bozorda soxta panel ham uchraydi.",
-     "LONGi panelidagi QR kodni telefon bilan skanerlab ko'rsating.",
-     "\"Hujjati va seriya raqami bor panelni oling\" deb yakunlang."
-    ],
-    "qanday": "Omborda, LONGi panel yonida. Avval yorliq va QR kod yaqindan, keyin G'olib akaning yuzi."
-   }
+   "skip": true
   },
   {
    "time": "15:00",

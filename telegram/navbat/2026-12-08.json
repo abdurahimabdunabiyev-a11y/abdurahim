@@ -10,16 +10,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Ustani tekin qayta ishlashga majbur qiladigan xato",
-    "gap": [
-     "Har xil zavodning MC4 ulagichini bir-biriga ulash mumkin emas.",
-     "Qo'lda ikkita ulagichni ko'rsatib, farqini ayting.",
-     "\"Bitta brend ulagichni ishlating\" deb yakunlang."
-    ],
-    "qanday": "Stol ustida MC4 ulagichlar, yaqindan. G'olib aka qo'lida ushlab ko'rsatadi."
-   }
+   "skip": true
   },
   {
    "time": "15:00",

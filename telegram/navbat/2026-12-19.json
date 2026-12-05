@@ -9,16 +9,7 @@
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
-   "skip": true,
-   "tz": {
-    "mavzu": "Panel qanday yasaladi — yanvarda zavodda ko'ramiz",
-    "gap": [
-     "Kremniy → plastina → yacheyka → panel: 4 bosqich.",
-     "LONGi hamma bosqichni o'zi qiladi.",
-     "Yanvarda 5 mijozimiz bilan ko'rishga boramiz, baraban hali ochiq."
-    ],
-    "qanday": "Omborda, panellar fonida. Umid aka telefonni ko'z darajasida ushlaydi, G'olib aka kameraga qarab gapiradi."
-   }
+   "skip": true
   },
   {
    "time": "17:45",
