@@ -22,6 +22,7 @@ CHANNEL = os.environ.get("TG_CHANNEL", "@premiumsolaruz")
 OWNERS = {int(x) for x in os.environ.get("TG_OWNER_IDS", "").split(",") if x.strip()}
 TZ = datetime.timezone(datetime.timedelta(hours=5))  # Toshkent
 INBOX = BASE / "navbat" / "inbox.json"
+POLLS = BASE / "navbat" / "sorovnomalar.json"
 DRY = "--dry" in sys.argv
 
 
@@ -121,6 +122,11 @@ def post(slot):
     elif t == "poll":
         r = api("sendPoll", {"chat_id": CHANNEL, "question": slot["question"], "options": [{"text": o} for o in slot["options"]],
                              "is_anonymous": True, "allows_multiple_answers": slot.get("multi", False)})
+        if r.get("ok"):  # natijasini keyin olish uchun message_id saqlanadi
+            st = load(POLLS, {"items": []})
+            st["items"].append({"message_id": r["result"]["message_id"], "question": slot["question"],
+                                "sana": datetime.datetime.now(TZ).isoformat(timespec="minutes"), "natija": None})
+            save(POLLS, st)
     elif t == "inbox":
         st = load(INBOX, {"items": []})
         want = slot.get("kind")  # masalan "video_note"
@@ -298,9 +304,33 @@ def cmd_videosoroq():
         sent.append(str(day)); save(sent_p, sent)
 
 
+def cmd_natija():
+    """poster.py natija [message_id] — so'rovnomani yopadi (stopPoll) va ovozlarni chiqaradi.
+    message_id berilmasa: 48 soatdan eski, hali yopilmagan hamma so'rovnomalar."""
+    st = load(POLLS, {"items": []})
+    now = datetime.datetime.now(TZ)
+    want = sys.argv[2] if len(sys.argv) > 2 else None
+    subs = api("getChatMemberCount", {"chat_id": CHANNEL}).get("result")
+    for it in st["items"]:
+        if want and str(it["message_id"]) != want:
+            continue
+        if not want and (it["natija"] or now - datetime.datetime.fromisoformat(it["sana"]) < datetime.timedelta(hours=48)):
+            continue
+        r = api("stopPoll", {"chat_id": CHANNEL, "message_id": it["message_id"]})
+        if not r.get("ok"):
+            print(it["message_id"], "xato:", r); continue
+        p = r["result"]; jami = p["total_voter_count"]
+        it["natija"] = {"jami": jami, "obunachi": subs,
+                        "variantlar": {o["text"]: o["voter_count"] for o in p["options"]}}
+        print(f"\n{it['question']}  ({it['sana']}) — {jami} ovoz, kanalda {subs} obunachi")
+        for o in p["options"]:
+            print(f"  {o['text']}: {o['voter_count']} ({o['voter_count'] * 100 // max(jami, 1)}%)")
+    save(POLLS, st)
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "due"
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
     {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del,
-     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev}[c]()
+     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev, "natija": cmd_natija}[c]()

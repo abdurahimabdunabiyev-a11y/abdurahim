@@ -37,12 +37,10 @@
   {
    "time": "20:00",
    "type": "poll",
-   "question": "Ustalar: mijozdan avans olasizmi?",
+   "question": "Сизга қайси ёзувда ўқиш қулай? / Sizga qaysi yozuvda o'qish qulay?",
    "options": [
-    "Ha, 100% oldindan",
-    "Ha, taxminan 50%",
-    "Ha, 30% gacha",
-    "Yo'q, ish bitgach olaman"
+    "Кирилл — Қуёш панели",
+    "Lotin — Quyosh paneli"
    ]
   }
  ]
