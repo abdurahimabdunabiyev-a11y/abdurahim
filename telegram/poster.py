@@ -233,7 +233,7 @@ PROGREV = [
     "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\n5 kishi boradi: 3 tasi — eng ko'p panel olganlar, 2 tasi — barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
     "<b>🎲 Bugun ham barabanga yangi ismlar tushdi</b>\n\nSizning ismingiz bormi? 👆\n\nYo'q bo'lsa — hali ulgurasiz. Bitta panel = barabanda bitta ism.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Keyin \"eh, ulgurmadim\" demang ❗️",
     "<b>Chamadoningiz tayyormi? 🧳</b>\n\nYanvarda 5 nafar mijozimiz biz bilan Xitoyga uchadi.\n\nKim bo'ladi — dekabr oxirida aniqlanadi. Ungacha <b>{n} kun</b> bor, baraban esa har kuni to'lyapti.\n\nPanel olgan har bir mijoz — ishtirokchi.",
-    "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — bugun panel oling, ertaga ism barabanda bo'ladi 🎲",
+    "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — panel oling, ismingiz barabanga tushadi 🎲",
 ]
 
 
@@ -255,7 +255,10 @@ def cmd_progrev():
     elif n <= 3:
         body = f"<b>🔥 Oxirgi {n} kun!</b>\n\nDekabr tugayapti. Ulgurib qolganlar — yanvarda biz bilan Xitoyda ✈️\n\nBitta panel olsangiz ham — ismingiz barabanda."
     else:
-        body = PROGREV[today.toordinal() % len(PROGREV)].format(n=n)
+        # yakshanba — ish kuni emas: "bugun ham ism tashladik" degan matnlar chiqmaydi
+        pool = [1, 3, 4] if today.weekday() == 6 else range(len(PROGREV))
+        pool = list(pool)
+        body = PROGREV[pool[today.toordinal() % len(pool)]].format(n=n)
     text = f"{body}\n\n{TEL}\n\nPremium Solar — quyosh paneli ulgurji ombori"
     if DRY:
         print(text); return
@@ -273,6 +276,8 @@ def cmd_videosoroq():
     sent = load(sent_p, [])
     if str(day) in sent:
         print("allaqachon yuborilgan:", day); return
+    if day.weekday() == 6:
+        print("yakshanba — Premium Solar dam oladi, video so'ralmaydi"); return
     tur = "baraban" if day <= BARABAN_OXIRI else "yuk"
     mavzu, gaplar, qanday = VIDEO_TZ[tur]
     if tur == "baraban":
