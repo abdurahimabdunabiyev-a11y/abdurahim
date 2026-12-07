@@ -61,7 +61,13 @@ const Speaker: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const z = zoomAt(t);
+  let bump = 0;
+  for (const b of data.bigs) {
+    const i = interpolate(t, [b.start, b.start + 0.35], [0, 1], { ...clamp, easing: ease });
+    const o = interpolate(t, [b.end - 0.1, b.end + 0.35], [1, 0], { ...clamp, easing: ease });
+    bump = Math.max(bump, Math.min(i, o));
+  }
+  const z = zoomAt(t) * (1 + 0.05 * bump);
   const s = splitAmount(t);
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "black" }}>
@@ -331,11 +337,20 @@ type Chunk = (typeof data.chunks)[number];
 type Big = (typeof data.bigs)[number];
 const bigActive = (t: number) => data.bigs.some((b) => t >= b.start && t < b.end);
 
+const ACCENT = new Set(["barabandan", "xitoyga", "xitoyda", "eng yirik", "xitoydagi", "malakangizni", "barchasi", "sayohatni", "tugma"]);
+// Silliq kirish: 5 kadrda pastdan 18 px ko'tariladi, xiralik 6→0, shaffoflik 0→1, ozgina kattalashib joyiga tushadi.
+const useEnter = (n = 5) => {
+  const frame = useCurrentFrame();
+  return interpolate(frame, [0, n], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+};
 const SmallLine: React.FC<{ c: Chunk }> = ({ c }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = c.start + frame / fps;
   const up = bigActive(t);
+  const p = useEnter(5);
+  const txt = c.text.toLowerCase();
+  const acc = ACCENT.has(txt);
   return (
     <div
       style={{
@@ -344,38 +359,47 @@ const SmallLine: React.FC<{ c: Chunk }> = ({ c }) => {
         width: W,
         textAlign: "center",
         fontFamily: FONT,
-        fontWeight: 600,
-        fontSize: 60,
+        fontWeight: acc ? 800 : 600,
+        fontSize: acc ? 70 : 60,
         letterSpacing: "-0.04em",
-        color: "white",
+        color: acc ? SUN : "white",
+        opacity: p,
+        filter: `blur(${(1 - p) * 6}px)`,
+        transform: `translateY(${(1 - p) * 18}px) scale(${0.94 + 0.06 * p})`,
         textShadow: "0 2px 12px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.5)",
       }}
     >
-      {c.text.toLowerCase()}
+      {txt}
     </div>
   );
 };
 
 // B-roll paytida: KATTA HARFLI qalin so'z chiziq ustida (referensdagi grafika sahifalaridagidek), qattiq almashadi.
-const PillLine: React.FC<{ c: Chunk }> = ({ c }) => (
-  <div
-    style={{
-      position: "absolute",
-      top: HALF - 118,
-      width: W,
-      textAlign: "center",
-      fontFamily: FONT,
-      fontWeight: 800,
-      fontSize: 74,
-      letterSpacing: "-0.035em",
-      color: "white",
-      textTransform: "uppercase",
-      textShadow: "0 3px 16px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.6)",
-    }}
-  >
-    {c.text}
-  </div>
-);
+const PillLine: React.FC<{ c: Chunk }> = ({ c }) => {
+  const p = useEnter(6);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: HALF - 118,
+        width: W,
+        textAlign: "center",
+        fontFamily: FONT,
+        fontWeight: 800,
+        fontSize: 74,
+        letterSpacing: "-0.035em",
+        color: "white",
+        textTransform: "uppercase",
+        opacity: p,
+        filter: `blur(${(1 - p) * 8}px)`,
+        transform: `translateY(${(1 - p) * 24}px) scale(${0.9 + 0.1 * p})`,
+        textShadow: "0 3px 16px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.6)",
+      }}
+    >
+      {c.text}
+    </div>
+  );
+};
 
 // Kalit so'z: to'q sariq gradient, 3D qalinlik, harflar pastdan birma-bir "o'sib" chiqadi
 // (referens: har harf ~5 kadrda 0→1, harflar orasida ~1.5 kadr, tartib aralash).
@@ -398,11 +422,12 @@ const BigWord: React.FC<{ b: Big }> = ({ b }) => {
   const text = b.text.toUpperCase();
   const chars = [...text];
   const size = Math.min(150, Math.floor((W * 0.86) / (0.74 * Math.max(chars.length, 1))));
-  const out = interpolate(frame, [dur - 2, dur], [1, 0], clamp);
+  const out = interpolate(frame, [dur - 4, dur], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const drift = interpolate(frame, [0, dur], [1, 1.05], clamp) * interpolate(frame, [dur - 4, dur], [1, 0.92], clamp);
   const rank = new Map<number, number>();
   ORDER.filter((i) => i < chars.length).concat(chars.map((_, i) => i).filter((i) => !ORDER.includes(i))).forEach((idx, r) => rank.set(idx, r));
   return (
-    <div style={{ position: "absolute", top: 960, width: W, textAlign: "center", opacity: out }}>
+    <div style={{ position: "absolute", top: 960, width: W, textAlign: "center", opacity: out, transform: `scale(${drift})`, filter: `blur(${(1 - out) * 6}px)` }}>
       <div
         style={{
           display: "inline-block",

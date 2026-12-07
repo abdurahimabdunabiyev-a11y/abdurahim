@@ -94,3 +94,14 @@ Referenslar: instagram.com/reel/DgfVSK8S-Zh, DgpSfslyQyn, Dgcwpy3ye8A, DgaA1tNSj
   cut_hit/sub; kalit so'zda ui_pop (wide/soft/boop/step) + cut_hit/sub −12 + drip/plink −17;
   B-roll so'zlari almashganda drip/bubble yoki ui_pop/soft −18; B-roll whoosh/flick, chips, 100%, CTA — avvalgidek.
   Har kichik so'zga tovush QO'YMA (referensda yo'q).
+
+## v5 tuzatish (foydalanuvchi: "plavnilik yetishmaydi, SFX yoqimsiz, shrift zerikarli")
+- Qattiq almashish RAD ETILDI. Har so'z 5 kadrda silliq kiradi: pastdan 18 px, blur 6→0, scale 0.94→1,
+  bezier(0.16,1,0.3,1). B-roll so'zlari 6 kadr, 24 px, scale 0.9→1.
+- Muhim so'zlar (Xitoy, baraban, malaka...) sariq, 800, 70 px — qator bir xil bo'lib zeriktirmasin.
+- Kalit so'z ushlab turganda 1→1.05 sekin kattalashadi, 4 kadrda blur bilan chiqadi; shu payt kamera +5% silliq yaqinlashadi.
+- SFX: sintetik bank (earshot sfx) RAD ETILDI — "yoqimsiz". Faqat haqiqiy yozilgan Mixkit SFX
+  (`shablon/sfx_real/`, Mixkit Free License, earshot realness ≥0.89): 2356 dry pop (kalit so'z, −11),
+  3115 swoosh (kalit so'z ostida, −22), 168 air sweep (B-roll kirish, −13), 164 sweep (chiqish, −20),
+  175 short sweep (kadr almashuvi, −21), 2357 bubble pop (B-roll so'zlari −23, CTA −12),
+  1481 cinematic swoosh (100%), 3120 tech slide (boshida). Kam va past — nutqdan baland emas.
