@@ -15,6 +15,7 @@ import {
 import data from "./data.json";
 
 const FONT = "Montserrat";
+loadFont({ family: FONT, url: staticFile("MontserratMedium.ttf"), weight: "500" });
 loadFont({ family: FONT, url: staticFile("MontserratSemiBold.ttf"), weight: "600" });
 loadFont({ family: FONT, url: staticFile("MontserratBold.ttf"), weight: "700" });
 loadFont({ family: FONT, url: staticFile("MontserratExtraBold.ttf"), weight: "800" });
@@ -142,18 +143,21 @@ const BrollPanel: React.FC = () => {
   );
 };
 
+// Referens animatsiyasi: so'z 4 kadrda xiradan aniqlashib, ozgina kichrayib tushadi.
+// Hali aytilmagan so'z umuman chizilmaydi — qator har so'zda markazga qayta tekislanadi.
 const Word: React.FC<{ text: string; delay: number; big?: boolean; color: string }> = ({ text, delay, big, color }) => {
   const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const sp = spring({ frame: frame - delay, fps, config: { damping: 16, stiffness: 220, mass: 0.6 } });
+  if (frame < delay) return null;
+  const p = interpolate(frame - delay, [0, 4], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <span
       style={{
         display: "inline-block",
-        opacity: interpolate(sp, [0, 0.5], [0, 1], clamp),
-        transform: `translateY(${(1 - sp) * (big ? 34 : 18)}px) scale(${big ? 0.86 + 0.14 * sp : 1})`,
+        opacity: p,
+        filter: `blur(${(1 - p) * (big ? 12 : 8)}px)`,
+        transform: `scale(${(big ? 1.14 : 1.08) - (big ? 0.14 : 0.08) * p})`,
         color,
-        marginRight: big ? "0.22em" : "0.28em",
+        margin: big ? "0 0.13em" : "0 0.14em",
       }}
     >
       {text}
@@ -161,7 +165,10 @@ const Word: React.FC<{ text: string; delay: number; big?: boolean; color: string
   );
 };
 
-const shadow = "0 4px 22px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)";
+const shadow = "0 3px 18px rgba(0,0,0,0.5), 0 1px 2px rgba(0,0,0,0.55)";
+export const CTX_STEP = 3;
+export const KEY_STEP = 4;
+export const keyDelay = (ctx: string) => (ctx ? ctx.split(" ").length * CTX_STEP + 2 : 0);
 
 const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
   const frame = useCurrentFrame();
@@ -169,17 +176,15 @@ const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
   const dur = (c.end - c.start) * fps;
   const ctxW = c.ctx ? c.ctx.split(" ") : [];
   const keyW = c.key ? c.key.split(" ") : [];
-  const stepCtx = Math.min(4, Math.max(2, Math.floor((dur * 0.45) / Math.max(ctxW.length, 1))));
-  const keyStart = ctxW.length * stepCtx;
-  const stepKey = Math.min(5, Math.max(2, Math.floor((dur - keyStart) * 0.4 / Math.max(keyW.length, 1))));
+  const keyStart = keyDelay(c.ctx);
   const len = c.key.length;
-  const keySize = Math.min(124, Math.floor((W * 0.86) / (0.66 * Math.max(len, 1))));
-  const out = interpolate(frame, [dur - 3, dur], [1, 0], clamp);
+  const keySize = Math.min(128, Math.floor((W * 0.88) / (0.64 * Math.max(len, 1))));
+  const out = interpolate(frame, [dur - 2, dur], [1, 0], clamp);
   return (
     <div
       style={{
         position: "absolute",
-        top: 1120,
+        top: 975,
         left: 0,
         width: W,
         textAlign: "center",
@@ -189,16 +194,16 @@ const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
       }}
     >
       {c.ctx ? (
-        <div style={{ fontWeight: 600, fontSize: c.key ? 46 : 80, color: "white", marginBottom: 6 }}>
+        <div style={{ fontWeight: 500, fontSize: c.key ? 44 : 76, color: "rgba(255,255,255,0.92)", height: c.key ? 56 : 92 }}>
           {ctxW.map((w, i) => (
-            <Word key={i} text={w} delay={i * stepCtx} color="white" />
+            <Word key={i} text={w} delay={i * CTX_STEP} color="rgba(255,255,255,0.92)" />
           ))}
         </div>
       ) : null}
       {c.key ? (
-        <div style={{ fontWeight: 800, fontSize: keySize, lineHeight: 1.05, letterSpacing: -1 }}>
+        <div style={{ fontWeight: 800, fontSize: keySize, lineHeight: 1.02, letterSpacing: "-0.03em" }}>
           {keyW.map((w, i) => (
-            <Word key={i} text={w} big delay={keyStart + i * stepKey} color={c.sun ? SUN : "white"} />
+            <Word key={i} text={w} big delay={keyStart + i * KEY_STEP} color={c.sun ? SUN : "white"} />
           ))}
         </div>
       ) : null}
@@ -209,7 +214,8 @@ const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
 const PillCaption: React.FC<{ c: Cap }> = ({ c }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const sp = spring({ frame, fps, config: { damping: 14, stiffness: 240, mass: 0.6 } });
+  const sp = interpolate(frame, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  void fps;
   const text = `${c.ctx} ${c.key}`.trim();
   return (
     <div style={{ position: "absolute", top: HALF - 40, left: 0, width: W, display: "flex", justifyContent: "center" }}>
@@ -222,8 +228,9 @@ const PillCaption: React.FC<{ c: Cap }> = ({ c }) => {
           backgroundColor: SUN,
           padding: "12px 28px",
           borderRadius: 16,
-          transform: `scale(${0.6 + 0.4 * sp})`,
-          opacity: interpolate(sp, [0, 0.4], [0, 1], clamp),
+          transform: `scale(${1.12 - 0.12 * sp})`,
+          opacity: sp,
+          filter: `blur(${(1 - sp) * 8}px)`,
           boxShadow: "0 8px 30px rgba(0,0,0,0.35)",
         }}
       >
@@ -238,7 +245,7 @@ const Chips: React.FC = () => {
   const { fps } = useVideoConfig();
   const names = ["LONGi", "ERA", "Deye"];
   return (
-    <div style={{ position: "absolute", top: 1140, width: W, textAlign: "center", fontFamily: FONT }}>
+    <div style={{ position: "absolute", top: 1000, width: W, textAlign: "center", fontFamily: FONT }}>
       <div style={{ display: "flex", justifyContent: "center", gap: 22 }}>
         {names.map((n, i) => {
           const sp = spring({ frame: frame - i * 6, fps, config: { damping: 12, stiffness: 200, mass: 0.6 } });
@@ -275,7 +282,7 @@ const Percent: React.FC = () => {
   const n = Math.round(interpolate(frame, [0, 14], [0, 100], { ...clamp, easing: ease }));
   const sp = spring({ frame, fps, config: { damping: 11, stiffness: 180, mass: 0.7 } });
   return (
-    <div style={{ position: "absolute", top: 1020, width: W, textAlign: "center", fontFamily: FONT, textShadow: shadow }}>
+    <div style={{ position: "absolute", top: 860, width: W, textAlign: "center", fontFamily: FONT, textShadow: shadow }}>
       <div style={{ fontWeight: 600, fontSize: 48, color: "white" }}>
         <Word text="hammasi" delay={0} color="white" />
       </div>

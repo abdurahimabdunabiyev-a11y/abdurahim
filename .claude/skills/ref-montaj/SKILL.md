@@ -20,15 +20,23 @@ shrift yomon, motion yo'q. Har doim shu skilldagi Remotion yo'lidan foydalan.
    ochiladi (0.27 s), yopiladi (0.23 s). O'rtada 6 px sariq chiziq markazdan yoyiladi.
    Kadrlar orasida fade QILMA (qora chaqnaydi) — to'g'ridan almashadi, ichida 1.10→1.00 sekin zoom.
    B-roll faqat haqiqiy kadr (broll-topish skill, Mixkit 16:9 asl faylni ishlat, 9x16 emas).
-5. **Subtitr.** Montserrat (600 kichik qator, 800 kalit). Kichik harflar, KATTA HARF EMAS.
-   Joyi: top 1120 px (pastki 40% boshlanishi). Kichik qator 46 px oq; kalit so'z ≤124 px
-   (uzun so'zda avtomatik kichrayadi), oq yoki brend sariq #F6B52F. So'zlar navbat bilan
-   pastdan spring bilan suzib chiqadi. Soya: 0 4px 22px rgba(0,0,0,.55).
+5. **Subtitr (referensdan 10 fps bilan o'lchangan).** Montserrat: kichik qator 500 (Medium) 44 px,
+   kalit 800 ≤128 px, letter-spacing −0.03em. Kichik harflar, KATTA HARF EMAS.
+   Joyi: top 975 px — ekran o'rtasidan sal pastda, ko'krak ustida (pastga tushirma).
+   Animatsiya: har so'z 4 kadrda blur 12→0, scale 1.14→1, opacity 0→1 (easeOutCubic).
+   Spring/sakrash YO'Q. Aytilmagan so'z chizilmaydi — qator har so'zda markazga qayta tekislanadi.
+   Qadam: kichik qator 3 kadr/so'z, kalit 4 kadr/so'z. Soya: 0 3px 18px rgba(0,0,0,.5).
    B-roll paytida subtitr chiziq ustida sariq "pill" (44 px, qora matn).
 6. **Motion kartochkalar.** Raqam → noldan sanab chiqadi (290 px sariq). Brendlar → chiplar
    ketma-ket sakrab chiqadi. CTA → logo pufakchasi + atrofida to'lqin halqa.
-7. **Ovoz.** Faqat nutq (highpass 80, kompressor) + juda past SFX (earshot, −12…−18 dB),
-   loudnorm I=−14. Foydalanuvchi so'ramasa fon musiqasi QO'YMA.
+7. **Ovoz / SFX (referens tahlili: earshot timeline).** Referenslarda SFX baland (+20 dB bed ustida)
+   va zich (har 1–2 s). `shablon/sfx.py`: har kalit so'z chiqishida pop (ui_pop/wide, pop/1,
+   ui_pop/blip, pop/3 navbatma-navbat, −9 dB); B-roll blok kirishida whoosh_fast/whip (−8),
+   chiqishida swipe/flick (−13); blok ichidagi kadr almashuvida whoosh_fast/tight (−14);
+   pill — hover_tick/ping (−13); chiplar — knock/snap ×3 (−7); 100% — riser/snatch + impact/punch;
+   CTA — logo_sting/zip_ping; boshida whoosh_big/thump_airy. Nutq har SEGS bo'yicha manbadan
+   atrim bilan olinadi (video bilan bir xil kesish), loudnorm'dan keyin aresample=48000
+   (aks holda amix ovozni qisqartiradi). Yakun loudnorm I=−14. Fon musiqasi — faqat so'ralsa.
 8. **Brend qoidalari** premium-solar-ssenariy skillidan: faktlar to'g'ri, isbotsiz "eng" yo'q.
 
 ## Ish tartibi
