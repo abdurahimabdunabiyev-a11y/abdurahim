@@ -200,7 +200,7 @@ Tanlovni montaj planida qisqa asoslab yoz.
 ## 9.5 Katta videolarni qabul qilish (4K 60)
 
 Claude ilovasi 30 MB dan katta faylni qabul qilmaydi. Foydalanuvchida App Store/Google Drive yo'q.
-Yechim — **"Montaj Yuklash" sahifasi**: https://claude.ai/artifact/J1Emidie83yWqgp1qwL6rm
+Yechim — **"Montaj Yuklash" sahifasi**: https://claude.ai/artifact/6PzZRExTUf4HX2YSkq5nEb
 (manba: `artifacts/video-yuklash.html`, capabilities: assets + db + user).
 
 - Sahifa videoni 15 MB bo'laklarga bo'lib, har birini **base64 matn (`text/plain`)** qilib `assets` ga yuklaydi. (Video bo'lakni `video/mp4` deb yuklab bo'lmaydi — platforma MP4 sarlavhasini tekshirib `unsupported_type` beradi; matnni tekshirmaydi.)
