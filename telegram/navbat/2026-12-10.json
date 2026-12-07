@@ -3,7 +3,7 @@
   {
    "time": "09:00",
    "type": "text",
-   "text": "<b>Mijozga narxni to'g'ri ayting: \"uskuna\" va \"tayyor\" narx aralashmasin</b>\n\nOktabrda bizning call-markazimizga kelgan murojaatlarda bir xil holat ko'p takrorlandi: mijoz reklamadagi uskuna narxini montaj bilan tayyor narx deb tushunadi. Keyin yakuniy summani eshitib, \"qimmat ekan\" deb ketadi. Bir holatda farq taxminan 7 mln so'm chiqdi.\n\nBunday tushunmovchilik ustaga ham, sotuvchiga ham mijozni yo'qotadi. Yechim — narxni doim qismlarga bo'lib aytish:\n\n<code>Panel:       __ dona × __ W = ____ so'm\nInvertor:    ____ so'm\nKonstruksiya, kabel, ulagich: ____ so'm\nMontaj:      ____ so'm\nYetkazish:   ____ so'm\n———————————————\nJAMI (tayyor): ____ so'm</code>\n\nMijoz har bir qatorni ko'rsa, solishtirish ham oson bo'ladi: boshqa usta qaysi qatorni aytmay qoldirganini o'zi ko'radi.\n\nShablonni saqlab qo'ying va mijozga xuddi shunday yuboring.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "text": "<b>Mijoz \"qimmat ekan\" deb ketib qolmasin</b>\n\nAkalar, ko'p uchraydigan holat: mijoz reklamada faqat panel narxini ko'radi va \"hammasi shu pul\" deb o'ylaydi. Keyin montaj, kabel, yetkazishni qo'shib aytsangiz — \"qimmat ekan\" deb ketadi.\n\nBizning call-markazga kelgan bir holatda farq 7 million so'mga yaqin chiqqan.\n\nYechim — narxni doim bo'lib-bo'lib ayting:\n\n<code>Panel:        ____ so'm\nInvertor:     ____ so'm\nKabel, temir: ____ so'm\nMontaj:       ____ so'm\nYetkazish:    ____ so'm\nJAMI:         ____ so'm</code>\n\nMijoz har bir qatorni ko'rsa, boshqa usta qaysi qatorni aytmay qoldirganini o'zi tushunadi.\n\nSaqlab qo'ying, kerak bo'ladi 👆\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "12:00",
@@ -12,26 +12,15 @@
    "skip": true
   },
   {
-   "time": "15:00",
-   "type": "photo",
-   "image": "rasmlar/2026-12-10_mijoz.jpg",
-   "text": "<b>Mijozni qayerdan topish mumkin? Raqamlar shuni ko'rsatadi</b>\n\n📊 Energetika vazirligi ma'lumotiga ko'ra, 2026-yil aprel holatiga O'zbekistonda 88 489 ta xonadon quyosh stansiyasi o'rnatgan.\n\n📊 Bizning oktabrdagi 19 ta buyurtmamizdan 8 tasi tavsiya orqali kelgan — ya'ni har 5 ta buyurtmadan 2 tasi \"tanishim aytdi\" bilan.\n\nShundan kelib chiqib, ustalar uchun ishlaydigan yo'llar:\n\n1. <b>Eski mijoz — eng yaxshi reklama.</b> Ish bitgach, qo'shnilariga tavsiya qilishni so'rang. Tavsiya bilan kelganga kichik bonus va'da qiling.\n2. <b>Obyektning o'zi.</b> O'rnatilgan stansiya yonidagi kichik banner va telefon raqami — qo'shnilar birinchi bo'lib qiziqadi.\n3. <b>Mahalla va tuman Telegram guruhlari.</b> Tayyor obyekt fotosi + mijoz fikri.\n4. <b>Elektrik va do'konlar bilan hamkorlik.</b> Ular quyosh so'ragan mijozni sizga yuboradi.\n5. <b>Biznes egalari.</b> Do'kon, sex, ombor — elektr pulini hisoblaydi, mavsumga qaramaydi.\n\n<i>Manba: UzDaily (Energetika vazirligi), Premium Solar oktabr savdo ma'lumoti.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
    "time": "17:45",
-   "type": "text",
-   "text": "<b>Bitta 620 W panel O'zbekistonda yiliga qancha tok beradi?</b>\n\nPV Knowhow hisobiga ko'ra, O'zbekistonda o'rnatilgan har 1 kVt quyosh stansiyasi yiliga taxminan <b>1 500–1 700 kVt·soat</b> elektr ishlab chiqaradi.\n\nBundan oddiy hisob:\n• 1 ta 620 W panel → yiliga ≈ 930–1 050 kVt·soat\n• 10 kVt stansiya → yiliga ≈ 15 000–17 000 kVt·soat\n\nMavsum farqi katta: yozda bir kunlik ishlab chiqarish qishdagidan bir necha baravar ko'p, chunki kun uzun va quyosh baland.\n\nMijozga taklif berishda shu raqamni uning oylik elektr iste'moli bilan solishtiring — mijoz o'zi qancha tejashini ko'radi.\n\n⚠️ Bu o'rtacha hisob. Aniq natija tom yo'nalishi, burchagi, soyaga va hududga bog'liq.\n\n<i>Manba: PV Knowhow (Uzbekistan Solar Report).</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "20:00",
    "type": "poll",
-   "question": "Xitoy zavodida birinchi navbatda nimani ko'rmoqchisiz?",
+   "question": "Xitoy zavodiga borsangiz, birinchi nimani ko'rardingiz?",
    "options": [
     "Panel qanday yasalishini",
-    "Sifat nazorati va testlarni",
-    "Yangi texnologiyalar: BC, TOPCon",
-    "Invertor ishlab chiqarishni (Deye)",
-    "Zavod narxlarini"
+    "Panelni qanday sinashini",
+    "Yangi turdagi panellarni",
+    "Invertor qanday yig'ilishini",
+    "Zavoddagi narxlarni"
    ]
   }
  ]

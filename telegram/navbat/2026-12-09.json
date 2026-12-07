@@ -3,7 +3,7 @@
   {
    "time": "09:00",
    "type": "text",
-   "text": "<b>20 yilda birinchi marta: dunyoda quyosh o'rnatish kamaymoqda</b>\n\n📈 2025-yil — rekord: dunyoda 664 GVt quyosh stansiyasi o'rnatildi, jami quvvat 3 TVt dan oshdi (SolarPower Europe).\n\n📉 2026-yil prognozi — pasayish:\n• BloombergNEF: 584 GVt, ya'ni 2025-yilga nisbatan −10,8%\n• SolarPower Europe: 612 GVt, −8%\n\nSabab — Xitoy. BNEF bo'yicha Xitoyning o'zida o'rnatish 29% ga kamayib, 271 GVt atrofida bo'ladi. Xitoydan tashqarida esa bozor taxminan 15% o'smoqda.\n\nSolarPower Europe pasayishni vaqtinchalik deb hisoblaydi va 2027-yildan o'sish qayta tiklanishini kutmoqda.\n\nUstaga xulosa: dunyo bo'yicha pasayish Xitoy hisobiga. Bizning mintaqa o'sayotgan bozorlar qatorida — O'zbekistonda faqat kichik stansiyalar 3 yilda 2,5 GVt ga yetdi.\n\n<i>Manba: BloombergNEF, SolarPower Europe, pv magazine.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "text": "<b>620 vatt yoki 635 vatt — qaysi birini olay?</b>\n\nAkalar, Jinko'ning bu ikki paneli <b>bir xil kattalikda</b>. Farqi — bitta panel qancha tok berishida.\n\n10 kVt'lik uy uchun hisoblaymiz:\n• 620 W dan — <b>17 ta</b> panel kerak\n• 635 W dan — <b>16 ta</b> panel kerak\n\nBitta panel kam — demak qisqich, profil va montaj ham bittaga kam.\n\nQanday tanlash kerak? Oddiy:\n• Tom katta bo'lsa — qaysi birining 1 vatti arzon bo'lsa, o'shani oling\n• Tom kichik bo'lsa — kuchlirog'ini oling, joy tejaladi\n\n<i>Manba: JinkoSolar Tiger Neo texnik ma'lumoti</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "12:00",
@@ -12,20 +12,9 @@
    "skip": true
   },
   {
-   "time": "15:00",
-   "type": "photo",
-   "image": "rasmlar/2026-12-09_ronma.jpg",
-   "text": "<b>Biz boradigan Ronma zavodi: yosh, lekin tez o'sgan kompaniya</b>\n\n🏭 Ronma Solar 2018-yilda tashkil topgan. Shtab-kvartirasi — Xitoyning Chjeszyan provinsiyasidagi Jinhua shahrida.\n\n⚙️ Yacheyka va panel ishlab chiqaradi, quyosh stansiyalari qurish bilan ham shug'ullanadi. Xodimlari — taxminan 2 000 kishi.\n\n📊 2026-yilgi ma'lumotga ko'ra, quvvati — yiliga 10 GVt yacheyka va 5 GVt panel.\n\n🌎 Qiziq fakt: Ronma 2026-yilda Braziliyadagi eng yaxshi hamkor-ustalarini Xitoyga zavod va texnologiya bilan tanishishga olib borgan. Biz ham xuddi shunday — yanvarda 5 nafar mijozimiz bilan boramiz 🇨🇳\n\n<i>Manba: Canal Solar, ENF Solar, Intersolar.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
    "time": "17:45",
-   "type": "text",
-   "text": "<b>620 W yoki 635 W? Faqat vattga qarab tanlash to'g'rimi?</b>\n\nJinko'ning 78 yacheykali Tiger Neo panellari ikkala quvvatda ham bir xil o'lchamda: 2465 × 1134 mm (taxminan 2,8 m²).\n\nDemak, farq — bir xil maydondan olinadigan quvvatda:\n• 635 W ≈ 22,7% samaradorlik\n• 620 W ≈ 22,2% samaradorlik\n• Farq — 15 W, ya'ni 2,4%\n\n10 kVt obyektda bu qanday ko'rinadi:\n• 620 W × 17 dona = 10,54 kVt\n• 635 W × 16 dona = 10,16 kVt\n\nBitta panel kam — demak, bitta panelga ketadigan qisqich, profil va montaj vaqti ham kam. Tom kichik bo'lsa, bu farq hal qiluvchi.\n\nQaysi birini olish kerak? Ikkala panelning <b>1 vatt narxini</b> solishtiring va obyektdagi joyni hisoblang. Tom katta bo'lsa — arzonroq vatt, tom kichik bo'lsa — kuchliroq panel.\n\n<i>Manba: JinkoSolar Tiger Neo 78HL4 texnik ma'lumoti.</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "20:00",
    "type": "poll",
-   "question": "Ustalar: qaysi hududda ishlaysiz?",
+   "question": "Akalar, qaysi viloyatda ishlaysiz?",
    "options": [
     "Toshkent shahri va viloyati",
     "Samarqand",

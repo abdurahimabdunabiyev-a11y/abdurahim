@@ -15,11 +15,6 @@
   },
   {
    "time": "15:00",
-   "type": "text",
-   "text": "<b>Panel ham telefonga o'xshaydi — yangi modeli chiqib turadi</b>\n\nHozir dunyoda sotilayotgan panellarning 10 tadan 7–8 tasi — <b>TOPCon</b> degan turi. Jinko Tiger Neo ham shulardan. Sinalgan, hamma ishlatadi.\n\nLekin yangi tur tez ommalashyapti — <b>BC</b>. Oddiy panelning old tomonida ingichka kumush chiziqlar bo'ladi. BC'da ular orqaga o'tkazilgan, shuning uchun old tomoni butunlay quyoshni ushlaydi.\n\nLONGi bu yil yarim yilda sotgan panellarining 3 tadan 2 tasi — BC.\n\nOddiy qilib aytganda:\n• TOPCon — sinalgan, keng tarqalgan\n• BC — yangiroq, sal kuchliroq\n\n<i>Manba: TaiyangNews, PV Tech</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "15:00",
    "type": "poll",
    "question": "Ustalar, mijozingiz panel tanlaganda nimaga qaraydi?",
    "options": [
@@ -34,17 +29,6 @@
    "type": "photo",
    "image": "rasmlar/2026-12-05_uz_2500mvt.jpg",
    "text": "<b>O'zbekistonda 88 mingdan ortiq uyda quyosh paneli bor</b>\n\nEnergetika vazirligi aytishicha, aprel holatiga 88 489 ta xonadon quyosh stansiyasi qo'ygan.\n\nBitta uyga o'rtacha 5–6 kVt qo'yilgan. Bu taxminan <b>9–10 ta panel</b> degani.\n\nUstaga xulosa: oddiy uy mijozi uchun taklifni shu hajmdan boshlang — ko'pchilik aynan shuncha oladi.\n\n📞 Ulgurji narx: +998 78 113 88 33\n\n<i>Manba: UzDaily (Energetika vazirligi)</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "20:00",
-   "type": "poll",
-   "question": "Ustalar: mijozdan avans olasizmi?",
-   "options": [
-    "Ha, 100% oldindan",
-    "Ha, taxminan 50%",
-    "Ha, 30% gacha",
-    "Yo'q, ish bitgach olaman"
-   ]
   }
  ]
 }

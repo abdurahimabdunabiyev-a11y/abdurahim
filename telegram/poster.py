@@ -328,9 +328,67 @@ def cmd_natija():
     save(POLLS, st)
 
 
+def _num(s):
+    s = s.strip().replace(",", ".")
+    m = 1000 if s.endswith("K") else 1000000 if s.endswith("M") else 1
+    return int(float(s.rstrip("KM")) * m)
+
+
+def cmd_statistika():
+    """poster.py statistika [N] — kanalning ochiq sahifasidan oxirgi N (default 60) post:
+    ko'rish, reaksiya, so'rovnoma natijasi. navbat/statistika.json ga yozadi va eng yaxshi/yomonini chiqaradi."""
+    import re, html as _h
+    n = int(sys.argv[2]) if len(sys.argv) > 2 else 60
+    name = CHANNEL.lstrip("@")
+    posts, before = {}, None
+    while len(posts) < n:
+        url = f"https://t.me/s/{name}" + (f"?before={before}" if before else "")
+        page = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode()
+        blocks = re.split(r'(?=<div class="tgme_widget_message_wrap)', page)[1:]
+        if not blocks:
+            break
+        ids = []
+        for b in blocks:
+            m = re.search(rf'data-post="{name}/(\d+)"', b)
+            if not m:
+                continue
+            pid = int(m.group(1)); ids.append(pid)
+            txt = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', b, re.S)
+            poll = re.search(r'tgme_widget_message_poll_question">(.*?)</div>', b, re.S)
+            first = _h.unescape(re.sub(r"<[^>]+>", " ", (poll or txt).group(1) if (poll or txt) else "")).strip()[:90]
+            v = re.search(r'tgme_widget_message_views">([^<]+)<', b)
+            d = re.search(r'datetime="([^"]+)"', b)
+            reac = sum(_num(x) for x in re.findall(r'tgme_reaction[^>]*>.*?</i>([0-9.,KM]+)', b, re.S))
+            it = {"id": pid, "sana": d.group(1)[:16] if d else "", "boshi": first,
+                  "korish": _num(v.group(1)) if v else 0, "reaksiya": reac,
+                  "tur": "poll" if poll else ("video" if "roundvideo" in b or "video_note" in b else "post")}
+            if poll:
+                it["poll"] = [(_h.unescape(re.sub(r"<[^>]+>", "", o)).strip(), p) for p, o in re.findall(
+                    r'tgme_widget_message_poll_option_percent">(\d+)%</div>.*?tgme_widget_message_poll_option_text">(.*?)</div>', b, re.S)]
+                vc = re.search(r'tgme_widget_message_voters">([^<]+)<', b)
+                it["ovoz"] = _num(vc.group(1)) if vc else 0
+            posts[pid] = it
+        if not ids or min(ids) == before:
+            break
+        before = min(ids)
+    rows = sorted(posts.values(), key=lambda x: x["id"], reverse=True)[:n]
+    save(BASE / "navbat" / "statistika.json", {"olingan": datetime.datetime.now(TZ).isoformat(timespec="minutes"), "postlar": rows})
+    yosh = [r for r in rows if r["sana"] and (datetime.datetime.now(datetime.timezone.utc) -
+            datetime.datetime.fromisoformat(r["sana"] + ":00+00:00")).days >= 2]  # 2 kundan eski — ko'rish yig'ilgan
+    top = sorted(yosh, key=lambda x: x["korish"], reverse=True)
+    print(f"{len(rows)} post olindi; 2 kundan eskilar: {len(yosh)}")
+    print("ENG KO'P KO'RILGAN:"); [print(f"  {r['korish']:>5} 👁 {r['reaksiya']:>3}❤ {r['sana'][:10]} {r['tur']}: {r['boshi']}") for r in top[:7]]
+    print("ENG KAM:"); [print(f"  {r['korish']:>5} 👁 {r['reaksiya']:>3}❤ {r['sana'][:10]} {r['tur']}: {r['boshi']}") for r in top[-5:]]
+    print("SO'ROVNOMALAR:")
+    for r in rows:
+        if r["tur"] == "poll":
+            print(f"  {r['sana'][:10]} {r['boshi']} — {r.get('ovoz', 0)} ovoz: " + "; ".join(f"{o} {p}%" for o, p in r["poll"]))
+
+
 if __name__ == "__main__":
     c = sys.argv[1] if len(sys.argv) > 1 else "due"
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
     {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del,
-     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev, "natija": cmd_natija}[c]()
+     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev, "natija": cmd_natija,
+     "statistika": cmd_statistika}[c]()

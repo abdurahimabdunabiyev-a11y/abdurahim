@@ -3,23 +3,18 @@
   {
    "time": "09:00",
    "type": "text",
-   "text": "<b>📌 Hafta xulosasi: kanalda nimalarni o'tdik</b>\n\n• Originalni tekshirish: LONGi har bir paneliga QR kod beradi.\n• Panel tannarxida eng katta qism — kumush.\n• Kafolat qanday ishlaydi va brak chiqsa nima qilinadi.\n• Soya: bitta panelga tushgan soya butun zanjirni sekinlashtiradi.\n• Bitta 620 W panel O'zbekistonda yiliga ≈ 930–1 050 kVt·soat beradi.\n• Mijozga narxni qismlarga bo'lib aytish shabloni.\n\nO'tkazib yuborgan bo'lsangiz — kanalni yuqoriga aylantiring, hammasi turibdi.\n\nErtaga dushanba — yangi rubrika: <b>📊 Narx indeksi</b>. Xitoy bozorida narx oshdimi, tushdimi va hozir panel olish kerakmi — har dushanba 09:00 da.\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "12:00",
-   "type": "inbox",
-   "kind": "video_note",
-   "skip": true
+   "text": "<b>📌 Hafta xulosasi</b>\n\nAkalar, bu hafta kanalda:\n\n• Ustani ishni qaytadan qilishga majbur qiladigan 4 ta xato\n• Ikki yuzli panel qachon foyda beradi\n• 620 W yoki 635 W — qaysi birini olish\n• Mijozga narxni qanday aytish kerak\n• Bitta panel bir yilda qancha tok beradi\n• Nega hamma panel Xitoydan keladi\n\nO'tkazib yuborgan bo'lsangiz — kanalni yuqoriga aylantiring, hammasi turibdi.\n\nYaxshi dam oling, akalar! Ertaga yangi hafta 💪\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "17:45",
    "type": "poll",
-   "question": "Narx indeksida nimani ko'rmoqchisiz?",
+   "question": "Keyingi hafta nima haqida yozaylik?",
    "options": [
-    "Panel narxi (Xitoy bozori)",
-    "Invertor narxi",
-    "Dollar kursi ta'siri",
-    "Hammasini qisqa qilib"
+    "Invertorni qanday tanlash",
+    "Akkumulyator: kerakmi, qaysi biri",
+    "Soxta panelni qanday tanish",
+    "Mijozga qanday taklif berish",
+    "Izohda o'zim yozaman 👇"
    ]
   }
  ]
