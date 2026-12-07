@@ -5,6 +5,7 @@ import {
   AbsoluteFill,
   Easing,
   Img,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -69,6 +70,13 @@ const Speaker: React.FC = () => {
   }
   const z = zoomAt(t) * (1 + 0.05 * bump);
   const s = splitAmount(t);
+  // Kalit so'z paytida "Bir Pas" uslubi: fon oq-qora va sal xira, so'z boshning orqasida, odam rangli qoladi
+  let fx = 0;
+  for (const b of data.bigs) {
+    const i = interpolate(t, [b.start - 0.05, b.start + 0.3], [0, 1], { ...clamp, easing: ease });
+    const o = interpolate(t, [b.end - 0.15, b.end + 0.2], [1, 0], { ...clamp, easing: ease });
+    fx = Math.max(fx, Math.min(i, o));
+  }
   return (
     <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "black" }}>
       <AbsoluteFill
@@ -77,7 +85,17 @@ const Speaker: React.FC = () => {
           transformOrigin: "50% 30%",
         }}
       >
-        <Video name="Spiker" src={staticFile("speaker.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
+        <AbsoluteFill style={{ filter: `grayscale(${0.85 * fx}) blur(${3 * fx}px) brightness(${1 - 0.35 * fx})` }}>
+          <Video name="Spiker" src={staticFile("speaker.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
+        </AbsoluteFill>
+        {data.bigs.map((b, i) => (
+          <Sequence key={i} name={`Orqa so'z: ${b.text}`} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round((b.end - b.start) * fps) + 6)} layout="none">
+            <BehindWord b={b} />
+            <AbsoluteFill style={{ opacity: fx }}>
+              <OffthreadVideo src={staticFile("speaker_cut.webm")} transparent muted trimBefore={Math.round(b.start * fps)} style={{ width: W, height: H }} />
+            </AbsoluteFill>
+          </Sequence>
+        ))}
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -355,7 +373,7 @@ const SmallLine: React.FC<{ c: Chunk }> = ({ c }) => {
     <div
       style={{
         position: "absolute",
-        top: up ? 880 : 985,
+        top: 985 + 0 * Number(up),
         width: W,
         textAlign: "center",
         fontFamily: FONT,
@@ -415,7 +433,7 @@ const Letter: React.FC<{ ch: string; delay: number }> = ({ ch, delay }) => {
     </span>
   );
 };
-const BigWord: React.FC<{ b: Big }> = ({ b }) => {
+export const BigWord: React.FC<{ b: Big }> = ({ b }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = (b.end - b.start) * fps;
@@ -450,6 +468,46 @@ const BigWord: React.FC<{ b: Big }> = ({ b }) => {
   );
 };
 
+
+// Boshning orqasidagi katta so'z (referens: Bir Pas podkasti — "QANDAY", "BUZILIB")
+const BehindWord: React.FC<{ b: Big }> = ({ b }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = (b.end - b.start) * fps;
+  const words = b.text.toUpperCase().split(" ");
+  const out = interpolate(frame, [dur - 2, dur + 4], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const drift = interpolate(frame, [0, dur + 6], [1, 1.06], clamp);
+  let k = 0;
+  const n = b.text.replace(/ /g, "").length;
+  const step = Math.min(1.5, 8 / Math.max(n - 1, 1));
+  return (
+    <div style={{ position: "absolute", top: 330, width: W, textAlign: "center", opacity: out, transform: `scale(${drift})`, transformOrigin: "50% 40%" }}>
+      {words.map((w, wi) => {
+        const size = Math.min(wi === 0 ? 230 : 150, Math.floor((W * 0.9) / (0.86 * Math.max(w.length, 1))));
+        return (
+          <div
+            key={wi}
+            style={{
+              fontFamily: FONT,
+              fontWeight: 800,
+              fontSize: size,
+              lineHeight: 0.98,
+              letterSpacing: "-0.03em",
+              filter: "drop-shadow(0 6px 24px rgba(0,0,0,0.35))",
+            }}
+          >
+            {[...w].map((ch, i) => {
+              const r = ORDER.indexOf(k) >= 0 ? ORDER.indexOf(k) : k;
+              k++;
+              return <Letter key={i} ch={ch} delay={r * step} />;
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
 export const Reel: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
@@ -464,11 +522,6 @@ export const Reel: React.FC = () => {
       {data.chunks.map((c, i) => (
         <Sequence key={`c${i}`} name={`Subtitr: ${c.text}`} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} layout="none">
           {c.pill ? <PillLine c={c} /> : <SmallLine c={c} />}
-        </Sequence>
-      ))}
-      {data.bigs.map((b, i) => (
-        <Sequence key={`b${i}`} name={`Kalit: ${b.text}`} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round((b.end - b.start) * fps))} layout="none">
-          <BigWord b={b} />
         </Sequence>
       ))}
       <Sequence name="CTA logo" from={Math.round(data.cta * fps)} layout="none">

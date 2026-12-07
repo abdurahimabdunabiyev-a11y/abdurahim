@@ -105,3 +105,12 @@ Referenslar: instagram.com/reel/DgfVSK8S-Zh, DgpSfslyQyn, Dgcwpy3ye8A, DgaA1tNSj
   3115 swoosh (kalit so'z ostida, −22), 168 air sweep (B-roll kirish, −13), 164 sweep (chiqish, −20),
   175 short sweep (kadr almashuvi, −21), 2357 bubble pop (B-roll so'zlari −23, CTA −12),
   1481 cinematic swoosh (100%), 3120 tech slide (boshida). Kam va past — nutqdan baland emas.
+
+## v6 — "Bir Pas" podkasti usuli: so'z odamning ORQASIDA
+Referenslar: instagram.com/reel/DgqE3uCRI7a, DgXr1P5IUeC, DgIXB0eo05V, Df7Na9Co6BQ.
+- Kalit so'z (4–5 ta) — boshning orqasida, KATTA HARF, 800, ≤230 px, to'q sariq 3D, harflar o'sib chiqadi.
+  Shu payt fon oq-qora (grayscale 0.85), blur 3 px, qorong'iroq; odam rangli qoladi (0.3 s silliq o'tish).
+- Odamni ajratish: `shablon/mask.py` (mediapipe selfie_multiclass_256x256.tflite, storage.googleapis.com;
+  `apt-get install libegl1 libgles2` kerak) → `public/speaker_cut.webm` (VP9 alfa). Remotion'da
+  `OffthreadVideo transparent` bilan, spiker bilan bir xil transform ichida, faqat kalit so'z Sequence'larida.
+- Referenslarda butun video ostida kinematografik musiqa bor (−14 LUFS mix) — lekin musiqa faqat foydalanuvchi so'rasa.
