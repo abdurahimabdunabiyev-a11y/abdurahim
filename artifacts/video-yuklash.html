@@ -84,7 +84,7 @@ li { background: var(--surface); border: 1px solid var(--line); border-radius: 1
 
 <script>
 // Bo'laklar base64 matn (text/plain) sifatida yuboriladi: platforma video bo'lakni MP4 emas deb rad etadi, matnni esa tekshirmaydi.
-const CHUNK = 15000000; // 15 MB xom → ~20 MB base64 (chegara 20 MiB)
+const CHUNK = 6000000; // 6 MB xom → ~8 MB base64: mobil internetda ishonchliroq
 const $ = (id) => document.getElementById(id);
 let assets = null, db = null, busy = false, wake = null, current = null;
 
@@ -106,16 +106,18 @@ function toBase64(blob) {
 }
 
 async function uploadPart(blob) {
-  for (let attempt = 0; attempt < 4; attempt++) {
-    try { return await assets.upload(new Blob([await toBase64(blob)], { type: 'text/plain' }), { type: 'text/plain' }); }
+  let last = null;
+  for (let attempt = 0; attempt < 8; attempt++) {
+    try { return await withTimeout(assets.upload(new Blob([await toBase64(blob)], { type: 'text/plain' }), { type: 'text/plain' }), 180000); }
     catch (e) {
-      const c = e && e.code;
-      if (c === 'store_unavailable' || c === 'upstream_error') { await sleep(2000 * (attempt + 1)); continue; }
-      if (c === 'rate_limited') { await sleep(6000 * (attempt + 1)); continue; }
-      throw e;
+      last = e; const c = e && e.code;
+      if (c === 'quota_or_state' || c === 'not_granted' || c === 'read_error') throw e;
+      // Tarmoq uzilishi, timeout va boshqa vaqtinchalik xatolarda qayta urinamiz.
+      $('sDetail').textContent = `Internet uzildi, qayta urinish ${attempt + 1}/8…`;
+      await sleep(Math.min(3000 * (attempt + 1), 15000));
     }
   }
-  throw { code: 'upstream_error', message: 'Bir necha urinishdan keyin ham yuklanmadi' };
+  throw last || { code: 'upstream_error' };
 }
 
 async function refreshUsage() {
@@ -194,7 +196,7 @@ async function handle(files) {
     try { if (current) { if (!current.chunks.length) await current.ref.delete(); else await current.ref.update({ status: 'failed' }); } } catch (_) {}
     const text = c === 'quota_or_state' ? "Joy tugadi. Claude'ga \"to'xtadi\" deb yozing — u yuklangan qismni olib qo'yadi. Keyin shu videoni qayta tanlasangiz, to'xtagan joyidan davom etadi."
       : c === 'not_granted' ? "Yuklashga ruxsat berilmadi. Sahifani claude.ai'ga o'z akkauntingiz bilan kirgan holda oching."
-      : `Yuklash to'xtadi (${c || 'xato'}). Internetni tekshirib, shu videoni qayta tanlang — to'xtagan joyidan davom etadi.`;
+      : `Yuklash to'xtadi (${c || (e && (e.name || e.message)) || 'xato'}${e && e.message ? ': ' + String(e.message).slice(0, 80) : ''}). Shu videoni qayta tanlang — to'xtagan joyidan davom etadi.`;
     say(text, 'err');
   } finally {
     busy = false; $('pickBtn').disabled = false; $('drop').classList.remove('busy'); $('status').hidden = true;
