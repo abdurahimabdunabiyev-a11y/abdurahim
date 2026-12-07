@@ -144,7 +144,7 @@ async function sendFile(file, idx, total) {
   $('sDetail').textContent = 'Tayyorlanmoqda…';
   const old = findUnfinished(file);
   if (old) {
-    ref = old.ref; const v = old.data();
+    ref = db.collection('uploads').doc(old.id); const v = old.data();
     chunks = v.chunks || []; pos = v.uploaded || 0;
     const olingan = v.olingan || 0;
     $('sDetail').textContent = `${Math.round((pos / file.size) * 100)}% dan davom ettirilmoqda…`;
@@ -171,9 +171,9 @@ async function sendFile(file, idx, total) {
     pos = end;
     const pct = Math.round((pos / file.size) * 100);
     $('sBar').style.width = pct + '%'; $('sPct').textContent = pct + '%';
-    await withTimeout(ref.update({ chunks, uploaded: pos }), 20000);
+    try { await withTimeout(ref.update({ chunks, uploaded: pos }), 15000); } catch (_) {} // ro'yxat yozilmasa ham yuklash davom etadi
   }
-  await ref.update({ status: 'done', uploaded: file.size, finishedAt: new Date().toISOString() });
+  try { await withTimeout(ref.update({ chunks, status: 'done', uploaded: file.size, finishedAt: new Date().toISOString() }), 15000); } catch (_) {}
   refreshUsage();
 }
 
@@ -223,7 +223,7 @@ function render(snap) {
     del.addEventListener('click', async () => {
       if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Rostdan?'; setTimeout(() => { del.classList.remove('sure'); del.textContent = "O'chirish"; }, 4000); return; }
       del.disabled = true; del.textContent = "O'chirilmoqda…";
-      try { for (const c of v.chunks || []) { if (!c.freed) { try { await assets.delete(c.id); } catch (_) {} } } await d.ref.delete(); refreshUsage(); }
+      try { for (const c of v.chunks || []) { if (!c.freed) { try { await assets.delete(c.id); } catch (_) {} } } await db.collection('uploads').doc(d.id).delete(); refreshUsage(); }
       catch (e) { say("O'chirib bo'lmadi: " + ((e && e.code) || 'xato'), 'err'); del.disabled = false; del.textContent = "O'chirish"; }
     });
     li.append(nm, pill, meta, del); ul.append(li);
