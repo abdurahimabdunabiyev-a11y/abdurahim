@@ -133,3 +133,21 @@ Referenslar: instagram.com/reel/DgqE3uCRI7a, DgXr1P5IUeC, DgIXB0eo05V, Df7Na9Co6
 - Inter: Google Fonts'ning **latin** subsetini (latin-ext emas!) woff2→ttf qilib `loadFont` bilan yukla.
 - Referensdagi AI rasmlar ko'chirilmaydi — B-roll faqat haqiqiy.
 - Shablon: `shablon/ReelTabiiy2.tsx`, `shablon/prep_caps2.py`.
+
+## Valixonov "Ko'p sot" uslubi (DgpWM, DgkXe, DgXvE, DgXQN, DgSXq) — foydalanuvchiga 1000% yoqqan
+Kadrma-kadr o'lchangan (30 fps):
+- **Kamera:** har kesimda (spiker yoki B-roll) 1.14 → 1.0 zoom-out, 0.35 s easeOutCubic, x bo'yicha ±36 px surilish
+  (navbatma-navbat chap/o'ng). Keyin sekin 3% drift. Kesimlar qattiq (o'tish effektisiz).
+- **Hook:** qizil (#E11D2E) quti, tepada kichik oq qator, ostida katta qalin UPPERCASE; 1–1.5° qiyshiq, soya. Birinchi kadrdan bor.
+- **Pop animatsiya** (chip, yorliq, avatar): scale 0.35 → 1.1 → 1.0 (0–4–8 kadr), blur 6 → 0, opacity 3 kadrda.
+- **Shisha kartochka** (bayroq/brend ro'yxati): markazda pop bilan chiqadi, 0.4 s turadi, keyin yoy bo'ylab chap tepaga
+  uchib 0.5 o'lchamda ustma-ust yig'iladi; video oxirigacha turadi. Oq 2.5px chegara, backdrop-blur 14px, yarim shaffof.
+- **Rangli chiplar:** pastel binafsha #7C6CF2, pushti #EF476F, sariq #F59E0B; tepada ustma-ust; rangli glow soya.
+- **Qizil/oq yorliqlar** ("LAVOZIMINGIZ / OBRO'YINGIZ"): ikkinchisi oq fon + qizil matn, ±1.2° qiyshiq.
+- **Subtitr:** Inter 800, 1-qator katta (≤96px, uzunligiga qarab), 2-qator Inter 400 38px; so'z blur+8→0 va 10px pastdan.
+- **Oxiri:** dumaloq logo-avatar (oq ramka) + oq pill nom, pastdan pop bilan; katta CTA so'z.
+- **SFX (earshot):** har kartochka/chip/yorliqda "chat pop" (Mixkit 2356, −14 dB), hook boshida qisqa zarb
+  (Mixkit 772 "Quick zoom impact", onset 0.13 s, −14 dB), kartochka uchishida qisqa sweep (175, −24 dB).
+  Referenslarda ovoz ostida fon musiqa bor — foydalanuvchi so'ramaguncha qo'ymaymiz.
+- Referensdagi kino parchalari (Will Smith, DiCaprio) va AI kadrlar ko'chirilmaydi — faqat haqiqiy/litsenziyali B-roll.
+- Shablon: `shablon/ReelValixonov.tsx`, `shablon/prep_valixonov.py`, `sfx_real/772.mp3`.
