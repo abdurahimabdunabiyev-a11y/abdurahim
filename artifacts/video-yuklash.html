@@ -232,6 +232,26 @@ function render(snap) {
   }
 }
 
+// Claude to'liq olib bo'lgan videolarni (olingan >= size) va hech bir videoga tegishli bo'lmagan bo'laklarni o'chirib, joyni bo'shatadi.
+async function cleanup(docs) {
+  if (busy) return;
+  try {
+    const keep = new Set();
+    for (const d of docs) {
+      const v = d.data();
+      if ((v.olingan || 0) >= v.size) {
+        for (const c of v.chunks || []) { if (!c.freed) { try { await assets.delete(c.id); } catch (_) {} } }
+        try { await db.collection('uploads').doc(d.id).delete(); } catch (_) {}
+      } else if (v.status === 'uploading' || v.status === 'done' || v.status === 'failed') {
+        for (const c of v.chunks || []) keep.add(c.id);
+      }
+    }
+    const { assets: all } = await assets.list();
+    for (const a of all || []) { if (!keep.has(a.id) && !busy) { try { await assets.delete(a.id); } catch (_) {} } }
+  } catch (_) {}
+  refreshUsage();
+}
+
 $('pickBtn').addEventListener('click', () => $('file').click());
 $('file').addEventListener('change', (e) => handle([...e.target.files]));
 
@@ -245,7 +265,8 @@ $('file').addEventListener('change', (e) => handle([...e.target.files]));
   $('pickBtn').disabled = false;
   $('hint').textContent = 'Galereyadan bir yoki bir nechta videoni tanlang. Hajm cheklovi yo\'q.';
   const timer = setTimeout(() => { if ($('list').querySelector('.empty')) $('usage').textContent = 'Ro\'yxat hali yuklanmadi, internetni tekshiring.'; }, 10000);
-  db.collection('uploads').orderBy('createdAt', 'desc').onSnapshot((s) => { clearTimeout(timer); lastDocs = s.docs; render(s); },
+  let cleaned = false;
+  db.collection('uploads').orderBy('createdAt', 'desc').onSnapshot((s) => { clearTimeout(timer); lastDocs = s.docs; render(s); if (!cleaned) { cleaned = true; cleanup(s.docs); } },
     () => { clearTimeout(timer); $('usage').textContent = 'Ro\'yxatni o\'qib bo\'lmadi.'; });
   refreshUsage();
 })();
