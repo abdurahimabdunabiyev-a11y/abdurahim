@@ -114,3 +114,13 @@ Referenslar: instagram.com/reel/DgqE3uCRI7a, DgXr1P5IUeC, DgIXB0eo05V, Df7Na9Co6
   `apt-get install libegl1 libgles2` kerak) → `public/speaker_cut.webm` (VP9 alfa). Remotion'da
   `OffthreadVideo transparent` bilan, spiker bilan bir xil transform ichida, faqat kalit so'z Sequence'larida.
 - Referenslarda butun video ostida kinematografik musiqa bor (−14 LUFS mix) — lekin musiqa faqat foydalanuvchi so'rasa.
+
+## "Tabiiy" rejim — foydalanuvchi: "sun'iy intellekt qilgani bilinib qoldi" (yozuv, B-roll, effekt, SFX — hammasi)
+`shablon/ReelTabiiy.tsx`, `prep_tabiiy.py`, `sfx_tabiiy.py`. Qoidalar:
+- Subtitr: butun ibora (2–4 so'z) birdan, 3 kadr fade; har so'z alohida o'ynamaydi; bitta rang (oq, qora kontur);
+  faqat raqam (100%) katta sariq. Tasodifiy sariq so'zlar yo'q.
+- Kamera: har segmentda har xil tezlikda sekin dolly (2–6%), 1–2 joyda keskin punch-in (×1.16). Navbatma-navbat zoom yo'q.
+- B-roll: 50/50 panel emas — qisqa to'liq ekranli kesmalar (0.6–1.2 s, ovoz davom etadi). Iloji bo'lsa O'Z kadrlari
+  (showroom devori, ombor, fura) — xom videodan kesib/yaqinlashtirib olinadi. Stok faqat filmga olib bo'lmaydigan joyga (samolyot, shahar).
+- Effektlar yo'q: chiplar, hisoblagich, orqadagi so'z, oq-qora fon, logo puls — olib tashlangan.
+- SFX deyarli yo'q (1–2 ta juda past whoosh). Odamga o'xshatadigan eng katta narsa — musiqa (Instagram kutubxonasidan).
