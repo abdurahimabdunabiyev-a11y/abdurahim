@@ -1,22 +1,26 @@
 import json, subprocess
 ES="/root/earshot-venv/bin/earshot"; FPS=30
-d=json.load(open('xitoy-reel/src/data.json')); OUT='video/m4'; import os; os.makedirs(OUT,exist_ok=True)
+d=json.load(open('xitoy-reel/src/data.json')); OUT='video/m5'; import os; os.makedirs(OUT,exist_ok=True)
 CTX,KEY=3,4
 cues=[]  # (id, time, align, dB, pan)
-cues.append(("whoosh_big/thump_airy",0.0,"onset",-10,0))
-pops=["ui_pop/wide","pop/1","ui_pop/blip","pop/3"]; k=0
+cues.append(("cut_hit/sub",0.0,"onset",-6,0)); cues.append(("whoosh_big/thump_airy",0.0,"onset",-14,0))
+pops=["ui_pop/wide","ui_pop/soft","ui_pop/boop","ui_pop/step"]; k=0
 for c in d['caps']:
     s=c['start']
     if c['ctx']=="CHIPS":
         for i in range(3): cues.append(("knock/snap",s+i*6/FPS,"peak",-7,(-0.3,0,0.3)[i]))
-        continue
     if c['ctx']=="PERCENT":
-        cues.append(("riser/snatch",s,"peak",-13,0)); cues.append(("impact/punch",s,"peak",-7,0)); continue
+        cues.append(("riser/snatch",s,"peak",-13,0)); cues.append(("impact/punch",s,"peak",-7,0))
+# kalit so'z: yumaloq pop + yengil sub zarba, harflar ustida mayda tomchi
+for b in d['bigs']:
+    cues.append((pops[k%len(pops)],b['start'],"onset",-8,(-0.15,0.15)[k%2])); k+=1
+    cues.append(("cut_hit/sub",b['start'],"onset",-12,0))
+    cues.append(("drip/plink",b['start']+0.12,"onset",-17,0.25))
+# B-roll ustidagi so'zlar almashganda — juda yumshoq pufak pop (referensdagi "bubble pop")
+pc=0
+for c in d['chunks']:
     if c['pill']:
-        cues.append(("hover_tick/ping",s,"onset",-13,0.2)); continue
-    if c['key']:
-        kd=(len(c['ctx'].split())*CTX+2) if c['ctx'] and c['ctx']!="CTA" else 0
-        cues.append((pops[k%len(pops)],s+kd/FPS,"onset",-9,(-0.2,0.2)[k%2])); k+=1
+        cues.append((("drip/bubble","ui_pop/soft")[pc%2],c['start'],"onset",-18,(-0.2,0.2)[pc%2])); pc+=1
 for a,b in d['split']:
     cues.append(("whoosh_fast/whip",a+0.1,"peak",-8,-0.3))
     cues.append(("swipe/flick",b-0.1,"peak",-13,0.3))

@@ -73,3 +73,24 @@ shrift yomon, motion yo'q. Har doim shu skilldagi Remotion yo'lidan foydalan.
 - `shablon/prep.py` — Xitoy safari misolidagi tayyorlov skripti (SEGS/BR/CAPS ni almashtir)
 - `shablon/logo.png` — Premium Solar logo pufakchasi
 - Referenslar: instagram.com/reel/DgSSffotFPd, /Dgh0-RtoFDb (Akmal Abdullayev), /DgSYEpHoNaq
+
+## v4 — Yura Sergienko uslubi (foydalanuvchi eng yoqtirgan: shrift animatsiyasi + SFX)
+
+Referenslar: instagram.com/reel/DgfVSK8S-Zh, DgpSfslyQyn, Dgcwpy3ye8A, DgaA1tNSjAE, DgU5-npoH3J
+(25 fps da kadrma-kadr o'lchangan). Shu uslub endi standart (`shablon/Reel.tsx` — SmallLine, PillLine, BigWord).
+
+- **Kichik qator:** bir vaqtda 1–2 so'z, kichik harf, Montserrat 600, 60 px, letter-spacing −0.04em,
+  oq, yengil soya. Animatsiya YO'Q — so'z aytilgan kadrda qattiq almashadi (har ~0.3–0.5 s).
+  Joyi top 985 (kalit so'z bo'lsa 880). Vaqtlar whisper so'z vaqtidan (`shablon/words.py`, +0.35 s).
+- **Kalit so'z (videoda 4–5 marta, ko'p emas):** KATTA HARF, Montserrat 800 ≤150 px, to'q sariq gradient
+  (#FFD27A→#FFA436→#F26B1D), 3D qalinlik (3 qavat drop-shadow #C8500F/#A9410B/#8C3508 + soya).
+  Harflar aralash tartibda pastdan "o'sib" chiqadi: har harf 5 kadr, scale 0→1 + easeOutBack(1.7),
+  harflar orasi ≤1.5 kadr, butun so'z ~10 kadrda to'liq. Gradient har harf span'iga beriladi
+  (transform'li span'da ota elementning background-clip:text ishlamaydi).
+- **B-roll paytida:** so'z KATTA HARFDA, Montserrat 800 74 px oq, chiziq ustida (top HALF−118), qattiq almashadi.
+- **Tutuq belgisi:** o‘ g‘ uchun ‘, boshqasi ’ (ya’ni).
+- **SFX (earshot timeline):** referenslarda yumaloq "bubble/chat pop" (~450 Hz, nutqdan +7–10 dB),
+  boshida sub-bass zarba, o'tishlarda whip whoosh, ba'zan glockenspiel. `shablon/sfx.py`: boshida
+  cut_hit/sub; kalit so'zda ui_pop (wide/soft/boop/step) + cut_hit/sub −12 + drip/plink −17;
+  B-roll so'zlari almashganda drip/bubble yoki ui_pop/soft −18; B-roll whoosh/flick, chips, 100%, CTA — avvalgidek.
+  Har kichik so'zga tovush QO'YMA (referensda yo'q).

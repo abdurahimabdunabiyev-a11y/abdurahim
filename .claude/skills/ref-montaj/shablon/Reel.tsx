@@ -170,7 +170,7 @@ export const CTX_STEP = 3;
 export const KEY_STEP = 4;
 export const keyDelay = (ctx: string) => (ctx ? ctx.split(" ").length * CTX_STEP + 2 : 0);
 
-const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
+export const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const dur = (c.end - c.start) * fps;
@@ -211,7 +211,7 @@ const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
   );
 };
 
-const PillCaption: React.FC<{ c: Cap }> = ({ c }) => {
+export const PillCaption: React.FC<{ c: Cap }> = ({ c }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const sp = interpolate(frame, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -324,27 +324,128 @@ const Cta: React.FC = () => {
   );
 };
 
+
+// ===== v4: Yura Sergienko uslubi (referens 25 fps da o'lchangan) =====
+// Kichik qator: 1–2 so'z, kichik harf, animatsiyasiz qattiq almashadi (so'z aytilgan kadrda).
+type Chunk = (typeof data.chunks)[number];
+type Big = (typeof data.bigs)[number];
+const bigActive = (t: number) => data.bigs.some((b) => t >= b.start && t < b.end);
+
+const SmallLine: React.FC<{ c: Chunk }> = ({ c }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = c.start + frame / fps;
+  const up = bigActive(t);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: up ? 880 : 985,
+        width: W,
+        textAlign: "center",
+        fontFamily: FONT,
+        fontWeight: 600,
+        fontSize: 60,
+        letterSpacing: "-0.04em",
+        color: "white",
+        textShadow: "0 2px 12px rgba(0,0,0,0.45), 0 1px 2px rgba(0,0,0,0.5)",
+      }}
+    >
+      {c.text.toLowerCase()}
+    </div>
+  );
+};
+
+// B-roll paytida: KATTA HARFLI qalin so'z chiziq ustida (referensdagi grafika sahifalaridagidek), qattiq almashadi.
+const PillLine: React.FC<{ c: Chunk }> = ({ c }) => (
+  <div
+    style={{
+      position: "absolute",
+      top: HALF - 118,
+      width: W,
+      textAlign: "center",
+      fontFamily: FONT,
+      fontWeight: 800,
+      fontSize: 74,
+      letterSpacing: "-0.035em",
+      color: "white",
+      textTransform: "uppercase",
+      textShadow: "0 3px 16px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.6)",
+    }}
+  >
+    {c.text}
+  </div>
+);
+
+// Kalit so'z: to'q sariq gradient, 3D qalinlik, harflar pastdan birma-bir "o'sib" chiqadi
+// (referens: har harf ~5 kadrda 0→1, harflar orasida ~1.5 kadr, tartib aralash).
+const ORDER = [0, 3, 1, 5, 2, 7, 4, 9, 6, 11, 8, 13, 10, 15, 12, 17, 14, 16];
+const Letter: React.FC<{ ch: string; delay: number }> = ({ ch, delay }) => {
+  const frame = useCurrentFrame();
+  const p = interpolate(frame - delay, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.7)) });
+  const o = interpolate(frame - delay, [0, 2], [0, 1], clamp);
+  return (
+    <span style={{ display: "inline-block", transformOrigin: "50% 90%", transform: `translateY(${(1 - p) * 30}px) scale(${p})`, opacity: o, whiteSpace: "pre",
+      backgroundImage: "linear-gradient(180deg, #FFD27A 0%, #FFA436 45%, #F26B1D 100%)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+      {ch}
+    </span>
+  );
+};
+const BigWord: React.FC<{ b: Big }> = ({ b }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = (b.end - b.start) * fps;
+  const text = b.text.toUpperCase();
+  const chars = [...text];
+  const size = Math.min(150, Math.floor((W * 0.86) / (0.74 * Math.max(chars.length, 1))));
+  const out = interpolate(frame, [dur - 2, dur], [1, 0], clamp);
+  const rank = new Map<number, number>();
+  ORDER.filter((i) => i < chars.length).concat(chars.map((_, i) => i).filter((i) => !ORDER.includes(i))).forEach((idx, r) => rank.set(idx, r));
+  return (
+    <div style={{ position: "absolute", top: 960, width: W, textAlign: "center", opacity: out }}>
+      <div
+        style={{
+          display: "inline-block",
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: size,
+          lineHeight: 1.05,
+          letterSpacing: "-0.02em",
+          filter:
+            "drop-shadow(0 2px 0 #C8500F) drop-shadow(0 2px 0 #A9410B) drop-shadow(0 2px 0 #8C3508) drop-shadow(0 10px 18px rgba(0,0,0,0.55))",
+        }}
+      >
+        <span>
+          {chars.map((ch, i) => (
+            <Letter key={i} ch={ch} delay={(rank.get(i) ?? i) * Math.min(1.5, 8 / Math.max(chars.length - 1, 1))} />
+          ))}
+        </span>
+      </div>
+    </div>
+  );
+};
+
 export const Reel: React.FC = () => {
   const { fps } = useVideoConfig();
   return (
     <AbsoluteFill style={{ backgroundColor: "black" }}>
       <Speaker />
       <BrollPanel />
-      {data.caps.map((c, i) => {
-        const from = Math.round(c.start * fps);
-        const dur = Math.max(1, Math.round((c.end - c.start) * fps));
-        let el: React.ReactNode;
-        if (c.ctx === "CHIPS") el = <Chips />;
-        else if (c.ctx === "PERCENT") el = <Percent />;
-        else if (c.ctx === "CTA") el = <FullCaption c={{ ...c, ctx: "" }} />;
-        else if (c.pill) el = <PillCaption c={c} />;
-        else el = <FullCaption c={c} />;
-        return (
-          <Sequence key={i} name={`Subtitr: ${c.key || c.ctx}`} from={from} durationInFrames={dur} layout="none">
-            {el}
-          </Sequence>
-        );
-      })}
+      {data.caps.filter((c) => c.ctx === "CHIPS" || c.ctx === "PERCENT").map((c, i) => (
+        <Sequence key={`sp${i}`} name={c.ctx} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} layout="none">
+          {c.ctx === "CHIPS" ? <Chips /> : <Percent />}
+        </Sequence>
+      ))}
+      {data.chunks.map((c, i) => (
+        <Sequence key={`c${i}`} name={`Subtitr: ${c.text}`} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} layout="none">
+          {c.pill ? <PillLine c={c} /> : <SmallLine c={c} />}
+        </Sequence>
+      ))}
+      {data.bigs.map((b, i) => (
+        <Sequence key={`b${i}`} name={`Kalit: ${b.text}`} from={Math.round(b.start * fps)} durationInFrames={Math.max(1, Math.round((b.end - b.start) * fps))} layout="none">
+          <BigWord b={b} />
+        </Sequence>
+      ))}
       <Sequence name="CTA logo" from={Math.round(data.cta * fps)} layout="none">
         <Cta />
       </Sequence>
