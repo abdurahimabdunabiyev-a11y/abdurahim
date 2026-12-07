@@ -126,32 +126,35 @@ async function refreshUsage() {
 }
 
 // Chala qolgan yuklamani topadi (shu nom va hajm). Claude allaqachon olib qo'ygan bo'laklarni (olingan) joydan o'chiradi.
-async function findUnfinished(file) {
-  try {
-    const s = await db.collection('uploads').where('size', '==', file.size).get();
-    const d = s.docs.find((x) => { const v = x.data(); return v.name === (file.name || 'video.mp4') && v.status !== 'done'; });
-    return d || null;
-  } catch (_) { return null; }
+// Ro'yxat jonli obunadan keladi (lastDocs) — alohida so'rov yubormaymiz, u telefonda osilib qolishi mumkin.
+let lastDocs = [];
+function findUnfinished(file) {
+  const name = file.name || 'video.mp4';
+  return lastDocs.find((x) => { const v = x.data(); return v.size === file.size && v.status !== 'done'; })
+      || lastDocs.find((x) => { const v = x.data(); return v.name === name && v.status !== 'done'; })
+      || null;
 }
+function withTimeout(p, ms) { return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), ms))]); }
 
 async function sendFile(file, idx, total) {
   const name = file.name || 'video.mp4';
   $('sName').textContent = name;
   $('sAll').textContent = total > 1 ? `${idx + 1} / ${total} video` : '';
   let ref, pos = 0, chunks = [];
-  const old = await findUnfinished(file);
+  $('sDetail').textContent = 'Tayyorlanmoqda…';
+  const old = findUnfinished(file);
   if (old) {
     ref = old.ref; const v = old.data();
     chunks = v.chunks || []; pos = v.uploaded || 0;
     const olingan = v.olingan || 0;
-    $('sDetail').textContent = 'Davom ettirilmoqda, joy bo\'shatilmoqda…';
+    $('sDetail').textContent = `${Math.round((pos / file.size) * 100)}% dan davom ettirilmoqda…`;
     for (const c of chunks) {
       if (!c.freed && c.start + c.size <= olingan) {
-        try { await assets.delete(c.id); } catch (_) {}
+        try { await withTimeout(assets.delete(c.id), 8000); } catch (_) {}
         c.freed = true;
       }
     }
-    await ref.update({ chunks, status: 'uploading' });
+    try { await withTimeout(ref.update({ chunks, status: 'uploading' }), 10000); } catch (_) {}
   } else {
     ref = db.collection('uploads').doc();
     await ref.set({ name, size: file.size, mime: file.type || '', lastModified: file.lastModified || 0,
@@ -168,7 +171,7 @@ async function sendFile(file, idx, total) {
     pos = end;
     const pct = Math.round((pos / file.size) * 100);
     $('sBar').style.width = pct + '%'; $('sPct').textContent = pct + '%';
-    await ref.update({ chunks, uploaded: pos });
+    await withTimeout(ref.update({ chunks, uploaded: pos }), 20000);
   }
   await ref.update({ status: 'done', uploaded: file.size, finishedAt: new Date().toISOString() });
   refreshUsage();
@@ -240,7 +243,7 @@ $('file').addEventListener('change', (e) => handle([...e.target.files]));
   $('pickBtn').disabled = false;
   $('hint').textContent = 'Galereyadan bir yoki bir nechta videoni tanlang. Hajm cheklovi yo\'q.';
   const timer = setTimeout(() => { if ($('list').querySelector('.empty')) $('usage').textContent = 'Ro\'yxat hali yuklanmadi, internetni tekshiring.'; }, 10000);
-  db.collection('uploads').orderBy('createdAt', 'desc').onSnapshot((s) => { clearTimeout(timer); render(s); },
+  db.collection('uploads').orderBy('createdAt', 'desc').onSnapshot((s) => { clearTimeout(timer); lastDocs = s.docs; render(s); },
     () => { clearTimeout(timer); $('usage').textContent = 'Ro\'yxatni o\'qib bo\'lmadi.'; });
   refreshUsage();
 })();
