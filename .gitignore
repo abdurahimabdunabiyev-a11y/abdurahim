@@ -5,3 +5,8 @@ mashq/assets/frames/
 montaj/*.m4a
 montaj/*.png
 __pycache__/
+reels-montaj/input/**/*.mp4
+reels-montaj/input/**/*.mov
+reels-montaj/input/*.mp3
+reels-montaj/output/*
+!reels-montaj/output/.gitkeep
