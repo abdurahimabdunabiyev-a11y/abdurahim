@@ -206,6 +206,7 @@ Yechim — **"Montaj Yuklash" sahifasi**: https://claude.ai/artifact/6PzZRExTUf4
 - Sahifa videoni 15 MB bo'laklarga bo'lib, har birini **base64 matn (`text/plain`)** qilib `assets` ga yuklaydi. (Video bo'lakni `video/mp4` deb yuklab bo'lmaydi — platforma MP4 sarlavhasini tekshirib `unsupported_type` beradi; matnni tekshirmaydi.)
 - Har bir video uchun `uploads` kolleksiyasida hujjat: `{name, size, mime, encoding: "base64", status: "uploading"|"done"|"failed", uploaded, chunks: [{id, start, size}]}`.
 - **Yig'ish:** `ArtifactData list` (`collection: "uploads"`) → `status == "done"` hujjatni ol → har bir `chunks[i].id` ni `Artifact read` (`url` + `path: <id>`) bilan yuklab ol (`.txt` bo'lib tushadi) → `start` tartibida har birini `base64 -d` qilib birlashtir → hajm `size` ga tengligini va `ffprobe` ochishini tekshir.
+- **Joy 1 GB** (base64 bilan video ~1.33x bo'ladi → ~750 MB dan katta video bir urinishda sig'maydi). Joy tugasa: yuklangan bo'laklarni olib (`base64 -d` ketma-ket qo'sh), hujjatga `olingan: <bayt>` yoz. Foydalanuvchi shu videoni qayta tanlasa, sahifa `olingan` gacha bo'laklarni o'zi o'chiradi (`freed: true`) va `uploaded` dan davom etadi. Yig'ishda `start >= olingan` bo'laklarni olib qo'sh.
 - Ishlov berib bo'lgach, foydalanuvchi sahifadagi **"O'chirish"** tugmasi bilan tozalaydi (yoki so'rasa, Claude o'chiradi) — joy (quota) cheklangan.
 
 ## 10. Ish tartibi (xom video kelganda)

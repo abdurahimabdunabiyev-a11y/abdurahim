@@ -125,15 +125,41 @@ async function refreshUsage() {
   } catch (_) {}
 }
 
+// Chala qolgan yuklamani topadi (shu nom va hajm). Claude allaqachon olib qo'ygan bo'laklarni (olingan) joydan o'chiradi.
+async function findUnfinished(file) {
+  try {
+    const s = await db.collection('uploads').where('size', '==', file.size).get();
+    const d = s.docs.find((x) => { const v = x.data(); return v.name === (file.name || 'video.mp4') && v.status !== 'done'; });
+    return d || null;
+  } catch (_) { return null; }
+}
+
 async function sendFile(file, idx, total) {
-  const ref = db.collection('uploads').doc();
-  const meta = { name: file.name || 'video.mp4', size: file.size, mime: file.type || '', lastModified: file.lastModified || 0,
-                 createdAt: new Date().toISOString(), status: 'uploading', uploaded: 0, encoding: 'base64', chunks: [] };
-  await ref.set(meta);
-  current = { ref, chunks: meta.chunks };
-  $('sName').textContent = meta.name;
+  const name = file.name || 'video.mp4';
+  $('sName').textContent = name;
   $('sAll').textContent = total > 1 ? `${idx + 1} / ${total} video` : '';
-  let pos = 0; const chunks = [];
+  let ref, pos = 0, chunks = [];
+  const old = await findUnfinished(file);
+  if (old) {
+    ref = old.ref; const v = old.data();
+    chunks = v.chunks || []; pos = v.uploaded || 0;
+    const olingan = v.olingan || 0;
+    $('sDetail').textContent = 'Davom ettirilmoqda, joy bo\'shatilmoqda…';
+    for (const c of chunks) {
+      if (!c.freed && c.start + c.size <= olingan) {
+        try { await assets.delete(c.id); } catch (_) {}
+        c.freed = true;
+      }
+    }
+    await ref.update({ chunks, status: 'uploading' });
+  } else {
+    ref = db.collection('uploads').doc();
+    await ref.set({ name, size: file.size, mime: file.type || '', lastModified: file.lastModified || 0,
+                    createdAt: new Date().toISOString(), status: 'uploading', uploaded: 0, encoding: 'base64', chunks: [] });
+  }
+  current = { ref, chunks, resumed: !!old };
+  const pct0 = Math.round((pos / file.size) * 100);
+  $('sBar').style.width = pct0 + '%'; $('sPct').textContent = pct0 + '%';
   while (pos < file.size) {
     const end = Math.min(pos + CHUNK, file.size);
     $('sDetail').textContent = `${chunks.length + 1}-bo'lak · ${fmt(pos)} / ${fmt(file.size)}`;
@@ -163,9 +189,9 @@ async function handle(files) {
     const c = e && e.code;
     // Yarim qolgan yuklamani belgilaymiz (bo'sh bo'lsa — butunlay o'chiramiz).
     try { if (current) { if (!current.chunks.length) await current.ref.delete(); else await current.ref.update({ status: 'failed' }); } } catch (_) {}
-    const text = c === 'quota_or_state' ? "Joy tugadi. Pastdagi eski videolarni o'chiring yoki Claude'dan tozalashni so'rang, keyin qayta urinib ko'ring."
+    const text = c === 'quota_or_state' ? "Joy tugadi. Claude'ga \"to'xtadi\" deb yozing — u yuklangan qismni olib qo'yadi. Keyin shu videoni qayta tanlasangiz, to'xtagan joyidan davom etadi."
       : c === 'not_granted' ? "Yuklashga ruxsat berilmadi. Sahifani claude.ai'ga o'z akkauntingiz bilan kirgan holda oching."
-      : `Yuklash to'xtadi (${c || 'xato'}). Internetni tekshirib, videoni qayta tanlang.`;
+      : `Yuklash to'xtadi (${c || 'xato'}). Internetni tekshirib, shu videoni qayta tanlang — to'xtagan joyidan davom etadi.`;
     say(text, 'err');
   } finally {
     busy = false; $('pickBtn').disabled = false; $('drop').classList.remove('busy'); $('status').hidden = true;
@@ -186,14 +212,15 @@ function render(snap) {
     const pill = document.createElement('span');
     const done = v.status === 'done', failed = v.status === 'failed';
     pill.className = 'pill ' + (done ? 'done' : failed ? 'bad' : 'up');
-    pill.textContent = done ? 'Tayyor' : failed ? 'Chala qoldi' : `Yuklanmoqda ${Math.round((v.uploaded / v.size) * 100) || 0}%`;
+    const p = Math.round((v.uploaded / v.size) * 100) || 0;
+    pill.textContent = done ? 'Tayyor' : failed ? `To'xtadi ${p}% — qayta tanlang` : `Yuklanmoqda ${p}%`;
     const meta = document.createElement('div'); meta.className = 'meta';
     meta.textContent = `${fmt(v.size)} · ${(v.chunks || []).length} bo'lak`;
     const del = document.createElement('button'); del.className = 'del'; del.type = 'button'; del.textContent = "O'chirish";
     del.addEventListener('click', async () => {
       if (!del.classList.contains('sure')) { del.classList.add('sure'); del.textContent = 'Rostdan?'; setTimeout(() => { del.classList.remove('sure'); del.textContent = "O'chirish"; }, 4000); return; }
       del.disabled = true; del.textContent = "O'chirilmoqda…";
-      try { for (const c of v.chunks || []) { await assets.delete(c.id); } await d.ref.delete(); refreshUsage(); }
+      try { for (const c of v.chunks || []) { if (!c.freed) { try { await assets.delete(c.id); } catch (_) {} } } await d.ref.delete(); refreshUsage(); }
       catch (e) { say("O'chirib bo'lmadi: " + ((e && e.code) || 'xato'), 'err'); del.disabled = false; del.textContent = "O'chirish"; }
     });
     li.append(nm, pill, meta, del); ul.append(li);
