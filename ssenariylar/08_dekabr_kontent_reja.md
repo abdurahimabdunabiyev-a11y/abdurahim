@@ -27,3 +27,12 @@ Qoida: keng tarqaladigan → foydali (ekspertlik) → sotadigan (shaxsiy brend).
 ## Keyinga qoldirilgan
 - Birinchilarni eslaymiz (ssenariy tayyor, uslub topilgach olinadi)
 - Shior ("Sendachi, Zizi bormi?") — rad etildi, 28-noyabr
+
+## Olingan videolar (7-dekabr holati)
+- Bitta reklama, bitta gap (Coca-Cola)
+- Tanlov paradoksi (suv va murabbo)
+- 18 yoshda marketolog
+- "Telefonim gapimni eshityaptimi?" (retargeting)
+- Arzon mijoz eng qimmat mijoz
+- Sartarosh nega qaytarib chaqiradi (qayta sotish)
+- Do'stingiz maqtagan joyga nega borasiz (sharhlar)
