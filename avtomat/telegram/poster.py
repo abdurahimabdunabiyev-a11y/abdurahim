@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Premium Solar TG kanal avto-poster.
 
-Navbat: telegram/navbat/YYYY-MM-DD.json  ->  {"slots":[{"time":"09:00","type":"photo","text":"...","image":"kartalar/x.png"}, ...]}
+Navbat: avtomat/telegram/navbat/YYYY-MM-DD.json  ->  {"slots":[{"time":"09:00","type":"photo","text":"...","image":"kartalar/x.png"}, ...]}
 Slot turlari:
   text   - matn (HTML: <b>..</b>)
-  photo  - rasm + matn (image: telegram/ ga nisbatan yo'l)
+  photo  - rasm + matn (image: avtomat/telegram/ ga nisbatan yo'l)
   poll   - so'rovnoma (question, options)
   inbox  - foydalanuvchi botga yuborgan dumaloq video/audio/video'dan navbatdagisini kanalga ko'chirish (+ ixtiyoriy text keyin)
 Foydalanish:
