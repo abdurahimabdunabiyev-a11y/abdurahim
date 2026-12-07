@@ -41,6 +41,17 @@ Har video shuni isbotlaydi: men marketingni tushunaman va uni odamni tanitish uc
 2. Oxiri Instagram yoki shaxsiy brendga ulanadimi?
 3. 7 yoshli bola ham tushunadimi?
 
+## Noldan start (akkauntda hali video yo'q, ~636 obunachi)
+Natija KPI'lari — gipoteza, kafolat emas; 1-oy oxirida real raqamga qarab tuzatiladi:
+- 1-oy: o'rtacha ko'rish 500–2 000, +300–1 000 obunachi
+- 3-oy oxiri: jami 2 000–5 000 obunachi, o'rtacha ko'rish 3 000+
+Jarayon KPI'lari (to'liq nazoratda): 60 video, har hafta tahlil, oyiga 1–2 hamkorlik, izohlarga 1 soatda javob, oyiga 20–30$ eng yaxshi videoga reklama.
+
+Startdan oldin:
+- Profil tayyor: ism maydoni, bio, avatar.
+- Birinchi 3 ta video pin qilinadi: kim ekanim (18 yoshda marketolog), eng kuchli ko'rinmas marketing, eng kuchli razbor.
+- Birinchi hafta eng kuchli 5 ta video chiqadi (olinganlardan).
+
 ## Ochiq qarorlar
 - Shior (variantlar: "Ko'rinmas marketingni men ko'rsataman")
 - Maqsad raqami: 3 oyda nechta obunachi (hozir ~636)
