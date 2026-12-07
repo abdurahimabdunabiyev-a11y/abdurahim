@@ -124,3 +124,12 @@ Referenslar: instagram.com/reel/DgqE3uCRI7a, DgXr1P5IUeC, DgIXB0eo05V, Df7Na9Co6
   (showroom devori, ombor, fura) — xom videodan kesib/yaqinlashtirib olinadi. Stok faqat filmga olib bo'lmaydigan joyga (samolyot, shahar).
 - Effektlar yo'q: chiplar, hisoblagich, orqadagi so'z, oq-qora fon, logo puls — olib tashlangan.
 - SFX deyarli yo'q (1–2 ta juda past whoosh). Odamga o'xshatadigan eng katta narsa — musiqa (Instagram kutubxonasidan).
+
+## Agzamov 2 qatorli yozuv (DgpoCctKs5w referensi)
+- Yozuv ekran o'rtasidan pastroqda (top ≈1060px), markazda, 2 qator:
+  1-qator — Inter 700, 64px (raqam bo'lsa 76px), letter-spacing −0.035em;
+  2-qator — Inter 400, 44px, gapning davomi.
+- Har so'z aytilgan paytda blur 8→0 + opacity bilan 7 kadrda chiqadi; guruh 4 kadrda so'nadi.
+- Inter: Google Fonts'ning **latin** subsetini (latin-ext emas!) woff2→ttf qilib `loadFont` bilan yukla.
+- Referensdagi AI rasmlar ko'chirilmaydi — B-roll faqat haqiqiy.
+- Shablon: `shablon/ReelTabiiy2.tsx`, `shablon/prep_caps2.py`.
