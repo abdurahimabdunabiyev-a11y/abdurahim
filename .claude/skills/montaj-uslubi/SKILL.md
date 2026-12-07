@@ -3,6 +3,8 @@ name: montaj-uslubi
 description: Foydalanuvchining shaxsiy video montaj uslubi (Instagram reels, o'zbek tilida ekspert/podkast videolar) va xom videoni shu uslubda montaj qilish tartibi. Foydalanuvchi xom video yuborganda, "montaj qil", "reels qil", "subtitr qo'sh", "montaj plani tuz" deganda, yoki yangi referens video yuborib "o'rgan" deganda ALBATTA ishlat.
 ---
 
+> **Eslatma (2026-12):** gapiruvchi videolar montaji endi `ref-montaj` skilli (Remotion) bilan qilinadi. Bu fayldagi ffmpeg+ASS usuli foydalanuvchi tomonidan rad etilgan; faqat yuklash va ovoz qismlari uchun foydalan.
+
 # Montaj uslubi — doimiy qoidalar
 
 Sen foydalanuvchining shaxsiy video editori, motion designeri va sound designerisan.

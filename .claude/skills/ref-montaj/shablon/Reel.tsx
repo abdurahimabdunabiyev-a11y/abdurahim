@@ -1,0 +1,347 @@
+import { Audio, Video } from "@remotion/media";
+import { loadFont } from "@remotion/fonts";
+import React from "react";
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import data from "./data.json";
+
+const FONT = "Montserrat";
+loadFont({ family: FONT, url: staticFile("MontserratSemiBold.ttf"), weight: "600" });
+loadFont({ family: FONT, url: staticFile("MontserratBold.ttf"), weight: "700" });
+loadFont({ family: FONT, url: staticFile("MontserratExtraBold.ttf"), weight: "800" });
+
+const SUN = "#F6B52F";
+const INK = "#141414";
+const W = 1080;
+const H = 1920;
+const HALF = H / 2;
+const ease = Easing.bezier(0.33, 1, 0.68, 1);
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+
+type Cap = (typeof data.caps)[number];
+
+// 50/50 bo'linish darajasi (0..1) — kirish/chiqish silliq
+const splitAmount = (t: number) => {
+  for (const [a, b] of data.split) {
+    if (t >= a - 0.01 && t <= b) {
+      const inn = interpolate(t, [a, a + 0.27], [0, 1], { ...clamp, easing: ease });
+      const out = interpolate(t, [b - 0.23, b], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+      return Math.min(inn, out);
+    }
+  }
+  return 0;
+};
+
+// Virtual kamera: har gapda zoom navbatma-navbat, kesishda silliq o'tadi
+const zoomAt = (t: number) => {
+  const cuts = data.cuts;
+  let i = 0;
+  while (i + 1 < cuts.length && t >= cuts[i + 1]) i++;
+  const segEnd = i + 1 < cuts.length ? cuts[i + 1] : data.total;
+  const base = (k: number) => (k % 2 === 0 ? 1.0 : 1.12);
+  const endZoom = (k: number) => base(k) + 0.03;
+  const p = (t - cuts[i]) / Math.max(segEnd - cuts[i], 0.01);
+  const drift = base(i) + 0.03 * p; // sekin yaqinlashish
+  const from = i === 0 ? 1.18 : endZoom(i - 1);
+  const blend = interpolate(t - cuts[i], [0, i === 0 ? 0.5 : 0.3], [0, 1], { ...clamp, easing: ease });
+  return from + (drift - from) * blend;
+};
+
+const Speaker: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const z = zoomAt(t);
+  const s = splitAmount(t);
+  return (
+    <AbsoluteFill style={{ overflow: "hidden", backgroundColor: "black" }}>
+      <AbsoluteFill
+        style={{
+          transform: `translateY(${-110 * s}px) scale(${z})`,
+          transformOrigin: "50% 30%",
+        }}
+      >
+        <Video name="Spiker" src={staticFile("speaker.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const BrollClip: React.FC<{ src: string; trim: number; dur: number }> = ({ src, trim, dur }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const op = 1;
+  const sc = interpolate(frame, [0, dur * fps], [1.1, 1.0], { ...clamp, easing: Easing.out(Easing.quad) });
+  return (
+    <AbsoluteFill style={{ opacity: op, overflow: "hidden" }}>
+      <Video
+        src={staticFile(src)}
+        trimBefore={Math.round(trim * fps)}
+        muted
+        objectFit="cover"
+        style={{ width: W, height: HALF, transform: `scale(${sc})` }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+const BrollPanel: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const s = splitAmount(t);
+  if (s <= 0) return null;
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: HALF,
+          width: W,
+          height: HALF,
+          overflow: "hidden",
+          backgroundColor: "#0d0d0d",
+          clipPath: `inset(${(1 - s) * 100}% 0 0 0)`,
+        }}
+      >
+        {data.brolls.map((b, i) => (
+          <Sequence
+            key={i}
+            name={`B-roll ${b.src}`}
+            from={Math.round(b.start * fps)}
+            durationInFrames={Math.max(1, Math.round((b.end - b.start) * fps))}
+            layout="none"
+          >
+            <div style={{ position: "absolute", inset: 0 }}>
+              <BrollClip src={b.src} trim={b.trim} dur={b.end - b.start} />
+            </div>
+          </Sequence>
+        ))}
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: HALF - 3,
+          left: (W * (1 - s)) / 2,
+          width: W * s,
+          height: 6,
+          backgroundColor: SUN,
+        }}
+      />
+    </>
+  );
+};
+
+const Word: React.FC<{ text: string; delay: number; big?: boolean; color: string }> = ({ text, delay, big, color }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame: frame - delay, fps, config: { damping: 16, stiffness: 220, mass: 0.6 } });
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        opacity: interpolate(sp, [0, 0.5], [0, 1], clamp),
+        transform: `translateY(${(1 - sp) * (big ? 34 : 18)}px) scale(${big ? 0.86 + 0.14 * sp : 1})`,
+        color,
+        marginRight: big ? "0.22em" : "0.28em",
+      }}
+    >
+      {text}
+    </span>
+  );
+};
+
+const shadow = "0 4px 22px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.6)";
+
+const FullCaption: React.FC<{ c: Cap }> = ({ c }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const dur = (c.end - c.start) * fps;
+  const ctxW = c.ctx ? c.ctx.split(" ") : [];
+  const keyW = c.key ? c.key.split(" ") : [];
+  const stepCtx = Math.min(4, Math.max(2, Math.floor((dur * 0.45) / Math.max(ctxW.length, 1))));
+  const keyStart = ctxW.length * stepCtx;
+  const stepKey = Math.min(5, Math.max(2, Math.floor((dur - keyStart) * 0.4 / Math.max(keyW.length, 1))));
+  const len = c.key.length;
+  const keySize = Math.min(124, Math.floor((W * 0.86) / (0.66 * Math.max(len, 1))));
+  const out = interpolate(frame, [dur - 3, dur], [1, 0], clamp);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        top: 1120,
+        left: 0,
+        width: W,
+        textAlign: "center",
+        fontFamily: FONT,
+        textShadow: shadow,
+        opacity: out,
+      }}
+    >
+      {c.ctx ? (
+        <div style={{ fontWeight: 600, fontSize: c.key ? 46 : 80, color: "white", marginBottom: 6 }}>
+          {ctxW.map((w, i) => (
+            <Word key={i} text={w} delay={i * stepCtx} color="white" />
+          ))}
+        </div>
+      ) : null}
+      {c.key ? (
+        <div style={{ fontWeight: 800, fontSize: keySize, lineHeight: 1.05, letterSpacing: -1 }}>
+          {keyW.map((w, i) => (
+            <Word key={i} text={w} big delay={keyStart + i * stepKey} color={c.sun ? SUN : "white"} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+};
+
+const PillCaption: React.FC<{ c: Cap }> = ({ c }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame, fps, config: { damping: 14, stiffness: 240, mass: 0.6 } });
+  const text = `${c.ctx} ${c.key}`.trim();
+  return (
+    <div style={{ position: "absolute", top: HALF - 40, left: 0, width: W, display: "flex", justifyContent: "center" }}>
+      <div
+        style={{
+          fontFamily: FONT,
+          fontWeight: 800,
+          fontSize: 44,
+          color: INK,
+          backgroundColor: SUN,
+          padding: "12px 28px",
+          borderRadius: 16,
+          transform: `scale(${0.6 + 0.4 * sp})`,
+          opacity: interpolate(sp, [0, 0.4], [0, 1], clamp),
+          boxShadow: "0 8px 30px rgba(0,0,0,0.35)",
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+};
+
+const Chips: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const names = ["LONGi", "ERA", "Deye"];
+  return (
+    <div style={{ position: "absolute", top: 1140, width: W, textAlign: "center", fontFamily: FONT }}>
+      <div style={{ display: "flex", justifyContent: "center", gap: 22 }}>
+        {names.map((n, i) => {
+          const sp = spring({ frame: frame - i * 6, fps, config: { damping: 12, stiffness: 200, mass: 0.6 } });
+          return (
+            <div
+              key={n}
+              style={{
+                fontWeight: 800,
+                fontSize: 64,
+                color: INK,
+                backgroundColor: i === 1 ? SUN : "white",
+                padding: "14px 34px",
+                borderRadius: 22,
+                transform: `translateY(${(1 - sp) * 60}px) scale(${0.7 + 0.3 * sp})`,
+                opacity: interpolate(sp, [0, 0.4], [0, 1], clamp),
+                boxShadow: "0 10px 34px rgba(0,0,0,0.4)",
+              }}
+            >
+              {n}
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 26, fontWeight: 600, fontSize: 46, color: "white", textShadow: shadow }}>
+        <Word text="zavodlari" delay={18} color="white" />
+      </div>
+    </div>
+  );
+};
+
+const Percent: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const n = Math.round(interpolate(frame, [0, 14], [0, 100], { ...clamp, easing: ease }));
+  const sp = spring({ frame, fps, config: { damping: 11, stiffness: 180, mass: 0.7 } });
+  return (
+    <div style={{ position: "absolute", top: 1020, width: W, textAlign: "center", fontFamily: FONT, textShadow: shadow }}>
+      <div style={{ fontWeight: 600, fontSize: 48, color: "white" }}>
+        <Word text="hammasi" delay={0} color="white" />
+      </div>
+      <div style={{ fontWeight: 800, fontSize: 290, lineHeight: 1, color: SUN, transform: `scale(${0.75 + 0.25 * sp})` }}>
+        {n}%
+      </div>
+      <div style={{ fontWeight: 600, fontSize: 46, color: "white", marginTop: 8 }}>
+        {"Premium Solar hisobidan".split(" ").map((w, i) => (
+          <Word key={i} text={w} delay={14 + i * 3} color="white" />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const Cta: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const sp = spring({ frame, fps, config: { damping: 12, stiffness: 160, mass: 0.7 } });
+  const pulse = 1 + 0.04 * Math.sin((frame / fps) * Math.PI * 2 * 1.4);
+  const ring = (frame % 36) / 36;
+  return (
+    <div style={{ position: "absolute", top: 1470, left: (W - 230) / 2, width: 230, height: 230 }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          borderRadius: "50%",
+          border: `4px solid ${SUN}`,
+          transform: `scale(${1 + ring * 0.45})`,
+          opacity: (1 - ring) * 0.8 * sp,
+        }}
+      />
+      <Img
+        src={staticFile("logo.png")}
+        style={{ width: 230, height: 230, transform: `scale(${sp * pulse})`, filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.5))" }}
+      />
+    </div>
+  );
+};
+
+export const Reel: React.FC = () => {
+  const { fps } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ backgroundColor: "black" }}>
+      <Speaker />
+      <BrollPanel />
+      {data.caps.map((c, i) => {
+        const from = Math.round(c.start * fps);
+        const dur = Math.max(1, Math.round((c.end - c.start) * fps));
+        let el: React.ReactNode;
+        if (c.ctx === "CHIPS") el = <Chips />;
+        else if (c.ctx === "PERCENT") el = <Percent />;
+        else if (c.ctx === "CTA") el = <FullCaption c={{ ...c, ctx: "" }} />;
+        else if (c.pill) el = <PillCaption c={c} />;
+        else el = <FullCaption c={c} />;
+        return (
+          <Sequence key={i} name={`Subtitr: ${c.key || c.ctx}`} from={from} durationInFrames={dur} layout="none">
+            {el}
+          </Sequence>
+        );
+      })}
+      <Sequence name="CTA logo" from={Math.round(data.cta * fps)} layout="none">
+        <Cta />
+      </Sequence>
+      <Audio name="Ovoz" src={staticFile("audio.wav")} />
+    </AbsoluteFill>
+  );
+};
