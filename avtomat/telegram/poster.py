@@ -169,6 +169,20 @@ def wait_next(max_min=75):
             time.sleep(d)
 
 
+IZOH_GAP = "💬 Savolingiz bo'lsa — izohda yozing, javob beramiz 👇"
+FUTER = "Premium Solar — quyosh paneli ulgurji ombori"
+
+
+def izoh_chaqiruv(slot):
+    """Matnli postga (oxirgi qator oldidan) izohga chorlov qo'shadi. Izohlarga lid avtomati javob beradi."""
+    if slot.get("type") not in ("text", "photo") or not slot.get("text") or "izoh" in slot["text"].lower():
+        return slot
+    s = dict(slot)
+    t = s["text"]
+    s["text"] = t.replace(FUTER, IZOH_GAP + "\n\n" + FUTER, 1) if FUTER in t else t + "\n\n" + IZOH_GAP
+    return s
+
+
 def cmd_due():
     if "--wait" in sys.argv:
         wait_next()
@@ -185,7 +199,7 @@ def cmd_due():
         if (now.hour, now.minute) >= (hh, mm) or "--all" in sys.argv:
             if page is None:
                 page = channel_html()
-            ks = slot_yoz(s)  # kanal yozuvidagi nusxa (lotin yoki kirill)
+            ks = slot_yoz(izoh_chaqiruv(s))  # izohga chorlov + kanal yozuvi (lotin yoki kirill)
             if s["type"] != "inbox" and (already_posted(ks, page) or already_posted(s, page)):
                 print(s["time"], "kanalda allaqachon bor — o'tkazildi"); s["done"] = "kanalda bor"; continue
             ok = post(ks)
