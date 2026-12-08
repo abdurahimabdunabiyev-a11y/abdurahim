@@ -141,6 +141,8 @@ def post(slot):
     else:
         print("noma'lum tur", t); return False
     print(slot["time"], t, "->", "OK" if r.get("ok") else r)
+    if r.get("ok") and isinstance(r.get("result"), dict):  # keyin tahrirlash uchun (taxmin qilib id qidirilmaydi)
+        slot["mid"] = r["result"].get("message_id")
     return bool(r.get("ok"))
 
 
