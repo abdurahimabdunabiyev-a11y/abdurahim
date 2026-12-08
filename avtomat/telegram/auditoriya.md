@@ -27,3 +27,15 @@ Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika`
 5. Yozuv: 6-dekabr so'rovnomasi oraliq natijasi — kirill 57%, lotin 43% (40 ovoz). Yakuniy natija 8-dekabr 21:15 dan keyin.
 
 **Ochiq savollar (so'rovnomada so'ralyapti):** qaysi viloyat (9-dek), Xitoy zavodida nima ko'rish (10-dek), kanalda nimani ko'proq ko'rish (11-dek), qishda ish (12-dek), keyingi hafta mavzusi (13-dek).
+
+## 2026-12-08 — Yozuv so'rovnomasi yakuni (msg 206, 48 soat)
+
+**Natija:** 48 ovoz (1 832 obunachidan 2,6%). Kirill 29 (60%), lotin 19 (40%). Oraliq natija (40 ovoz: 57/43) bilan bir xil yo'nalish.
+
+**Instagram yosh taqsimoti bilan:** 25–34: 34%, 35–44: 34%, 45+: 15%. 35+ (≈49%) maktabni kirillda o'qigan avlod — kirill ustunligi shu bilan mos keladi; 25–34 asosan lotinda o'qigan.
+
+**Xulosa (ehtiyotkor, ovoz kam):**
+- Telegram kanal: kirill asosiy yoki kirill + lotin (muhim postlar ikkala yozuvda).
+- Lid forma: ikkala yozuvda (yoki kirill asosiy) — xato yozuvda forma tashlab ketiladi.
+- Reels ekran yozuvlari: lotin qoladi (Instagram auditoriyasi yoshroq, kalit so'z qisqa), lekin Instagram storis so'rovnomasi bilan tekshirish kerak.
+- Instagram storis so'rovnomasi natijasi so'ralsin.

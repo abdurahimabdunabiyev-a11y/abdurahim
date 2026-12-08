@@ -4,7 +4,14 @@
    "message_id": 206,
    "question": "Сизга қайси ёзувда ўқиш қулай? / Sizga qaysi yozuvda o'qish qulay?",
    "sana": "2026-12-06T21:08+05:00",
-   "natija": null
+   "natija": {
+    "jami": 48,
+    "obunachi": 1832,
+    "variantlar": {
+     "Кирилл — Қуёш панели": 29,
+     "Lotin — Quyosh paneli": 19
+    }
+   }
   },
   {
    "message_id": 208,
