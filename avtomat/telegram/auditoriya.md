@@ -2,6 +2,12 @@
 
 Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika` va `poster.py natija` natijalaridan). Yangi xulosa — tepaga, sana bilan.
 
+## 2026-12-08 (yozuv qarori)
+
+**Yozuv so'rovnomasi** (6-dek, 47 ovoz, obunachining 2,6%): kirill 60%, lotin 40% → kanal **kirillga** o'tdi (`navbat/yozuv.txt` = `kiril`). Postlar navbatda lotinda yoziladi, `poster.py` kanalga chiqarishda `kiril.py` bilan o'giradi (brendlar, MPPT kabi qisqartmalar lotinda qoladi). Lotinga qaytarish: `yozuv.txt` ga `lotin` yozish.
+
+**Ko'rishlar pasaydi:** 5–6-dek 550–700 → 7–8-dek 180–420 (7-dekabr 5 ta post chiqqan). Eng ko'p faollik — so'rovnomalar (50, 47, 31 ovoz) va Xitoy safari postlari (716, 696). Qaror: kuniga 2 post + kechki progrev, matn qisqaroq (400–700 belgi), har kuni bittadan so'rovnoma yoki Xitoy mavzusi.
+
 ## 2026-12-07 (boshlang'ich tahlil, 80 post)
 
 **Kim o'qiydi** (so'rovnoma, 26-sentabr, 42 ovoz): o'rnatuvchi usta 33%, solar kompaniya xodimi 21%, qayta sotuvchi 12%, shunchaki qiziquvchi 19%, boshqa 21%. Obunachi: 1 828.

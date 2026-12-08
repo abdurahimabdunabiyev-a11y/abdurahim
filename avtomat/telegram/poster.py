@@ -15,6 +15,7 @@ Foydalanish:
 Muhit: TG_BOT_TOKEN, TG_CHANNEL (default @premiumsolaruz), TG_OWNER_IDS (vergul bilan, inbox'ga faqat shulardan qabul qilinadi)
 """
 import json, os, sys, datetime, urllib.request, urllib.parse, uuid, pathlib
+from kiril import yoz, slot_yoz  # navbat/yozuv.txt = "kiril" bo'lsa kanalga kirillda chiqadi
 
 BASE = pathlib.Path(__file__).resolve().parent
 TOKEN = os.environ.get("TG_BOT_TOKEN", "")
@@ -184,9 +185,12 @@ def cmd_due():
         if (now.hour, now.minute) >= (hh, mm) or "--all" in sys.argv:
             if page is None:
                 page = channel_html()
-            if s["type"] != "inbox" and already_posted(s, page):
+            ks = slot_yoz(s)  # kanal yozuvidagi nusxa (lotin yoki kirill)
+            if s["type"] != "inbox" and (already_posted(ks, page) or already_posted(s, page)):
                 print(s["time"], "kanalda allaqachon bor — o'tkazildi"); s["done"] = "kanalda bor"; continue
-            ok = post(s)
+            ok = post(ks)
+            if ks is not s and ks.get("mid"):
+                s["mid"] = ks["mid"]
             if ok and not DRY:
                 s["done"] = now.isoformat(timespec="minutes")
     if not DRY:
@@ -267,7 +271,8 @@ def cmd_progrev():
         pool = [1, 3, 4] if today.weekday() == 6 else range(len(PROGREV))
         pool = list(pool)
         body = PROGREV[pool[today.toordinal() % len(pool)]].format(n=n)
-    text = f"{body}\n\n{TEL}\n\nPremium Solar — quyosh paneli ulgurji ombori"
+
+    text = yoz(f"{body}\n\n{TEL}\n\nPremium Solar — quyosh paneli ulgurji ombori")
     if DRY:
         print(text); return
     r = api("sendMessage", {"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"})
