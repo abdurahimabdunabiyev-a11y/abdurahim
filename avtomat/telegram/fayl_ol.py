@@ -21,8 +21,56 @@ Ishga tushirish:
 """
 import argparse, asyncio, json, os, pathlib, subprocess, sys, time, datetime
 
+import ssl
+
+import websockets
 from telethon import TelegramClient
+from telethon.network.connection.tcpobfuscated import ConnectionTcpObfuscated
 from telethon.tl.types import DocumentAttributeFilename, DocumentAttributeVideo
+
+# Muhit to'g'ridan-to'g'ri TCP ni yopgan, shuning uchun Telegram Web kabi WebSocket (wss) orqali ulanamiz.
+DC_HOST = {1: "pluto", 2: "venus", 3: "aurora", 4: "vesta", 5: "flora"}
+
+
+class _WSWriter:
+    def __init__(self, ws):
+        self.ws, self.buf = ws, bytearray()
+
+    def write(self, data):
+        self.buf += data
+
+    async def drain(self):
+        if self.buf:
+            data, self.buf = bytes(self.buf), bytearray()
+            await self.ws.send(data)
+
+    def close(self):
+        asyncio.ensure_future(self.ws.close())
+
+    async def wait_closed(self):
+        await self.ws.wait_closed()
+
+
+class ConnectionWS(ConnectionTcpObfuscated):
+    async def _connect(self, timeout=None, **_):
+        uri = f"wss://{DC_HOST[abs(self._dc_id)]}{os.environ.get('TG_WS_SUFFIX', '')}.web.telegram.org/apiws"
+        ctx = ssl.create_default_context(cafile=os.environ.get("SSL_CERT_FILE"))
+        self._ws = await websockets.connect(uri, subprotocols=["binary"], max_size=None, compression=None,
+                                            open_timeout=timeout or 20, ssl=ctx, ping_interval=None)
+        self._reader = asyncio.StreamReader(limit=2 ** 26)
+        self._writer = _WSWriter(self._ws)
+        self._pump = asyncio.ensure_future(self._pump_loop())
+        self._codec = self.packet_codec(self)
+        self._init_conn()
+        await self._writer.drain()
+
+    async def _pump_loop(self):
+        try:
+            async for msg in self._ws:
+                self._reader.feed_data(msg if isinstance(msg, bytes) else msg.encode())
+        except Exception:
+            pass
+        self._reader.feed_eof()
 
 HOME = pathlib.Path.home() / ".premiumsolar"
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -44,7 +92,7 @@ def creds():
 
 async def client():
     tok, aid, ah = creds()
-    c = TelegramClient(str(HOME / "bot"), aid, ah)
+    c = TelegramClient(str(HOME / "bot"), aid, ah, connection=ConnectionWS)
     await c.start(bot_token=tok)
     return c
 
@@ -132,6 +180,80 @@ def transcribe(p):
         return []
 
 
+PART = 1024 * 1024
+
+
+async def fast_download(c, m, dst, workers, prog):
+    """Faylni 1 MB lik bo'laklarga bo'lib, bir nechta ulanish orqali parallel yuklaydi."""
+    from telethon.tl.functions.upload import GetFileRequest
+    from telethon.tl.types import InputDocumentFileLocation
+    from telethon.network import MTProtoSender
+    from telethon.tl.functions.auth import ExportAuthorizationRequest, ImportAuthorizationRequest
+    from telethon.tl.functions import InvokeWithLayerRequest
+    from telethon.tl.alltlobjects import LAYER
+
+    d = m.document
+    loc = InputDocumentFileLocation(id=d.id, access_hash=d.access_hash, file_reference=d.file_reference, thumb_size="")
+    size, n = d.size, -(-d.size // PART)
+    tmp = pathlib.Path(str(dst) + ".part")
+    log = pathlib.Path(str(dst) + ".done")  # tayyor bo'laklar: uzilsa, qolgan joyidan davom etadi
+    got = set(map(int, log.read_text().split())) if (tmp.exists() and log.exists()) else set()
+    if not got:
+        with open(tmp, "wb") as f:
+            f.truncate(size)
+        log.write_text("")
+
+    async def new_sender():
+        dc = await c._get_dc(d.dc_id)
+        s = MTProtoSender(None, loggers=c._log)
+        await s.connect(c._connection(dc.ip_address, dc.port, dc.id, loggers=c._log, proxy=c._proxy))
+        if d.dc_id != c.session.dc_id:
+            auth = await c(ExportAuthorizationRequest(d.dc_id))
+            c._init_request.query = ImportAuthorizationRequest(id=auth.id, bytes=auth.bytes)
+            await s.send(InvokeWithLayerRequest(LAYER, c._init_request))
+        else:
+            # Xuddi shu DC: asosiy sessiya kalitidan foydalanamiz
+            await s.disconnect()
+            s = MTProtoSender(c.session.auth_key, loggers=c._log)
+            await s.connect(c._connection(dc.ip_address, dc.port, dc.id, loggers=c._log, proxy=c._proxy))
+        return s
+
+    q = asyncio.Queue()
+    for i in range(n):
+        if i not in got:
+            q.put_nowait(i)
+    done = [min(len(got) * PART, size)]
+    if got:
+        print(f"  davom: {len(got)}/{n} bo'lak oldin yuklangan", flush=True)
+
+    async def worker(s):
+        with open(tmp, "r+b") as f:
+            while not q.empty():
+                i = q.get_nowait()
+                for attempt in range(6):
+                    try:
+                        r = await s.send(GetFileRequest(loc, offset=i * PART, limit=PART))
+                        break
+                    except Exception as e:
+                        if attempt == 5:
+                            raise
+                        await asyncio.sleep(2 + attempt * 2)
+                f.seek(i * PART); f.write(r.bytes); f.flush()
+                with open(log, "a") as lf:
+                    lf.write(f"{i}\n")
+                done[0] += len(r.bytes)
+                prog(done[0], size)
+
+    senders = [await new_sender() for _ in range(workers)]
+    try:
+        await asyncio.gather(*(worker(s) for s in senders))
+    finally:
+        for s in senders:
+            await s.disconnect()
+    tmp.rename(dst)
+    log.unlink(missing_ok=True)
+
+
 async def cmd_ol(a):
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
     idx = json.loads(INDEX.read_text()) if INDEX.exists() else {}
@@ -151,7 +273,7 @@ async def cmd_ol(a):
                     last[0] = time.time()
                     print(f"  {name}: {done * 100 // total}%  {done / 1e6 / (time.time() - t0 + 1e-9):.1f} MB/s", flush=True)
             print(f"{name} ({human(size)}) yuklanmoqda…", flush=True)
-            await c.download_media(m, file=str(dst), progress_callback=prog)
+            await fast_download(c, m, dst, a.workers, prog)
             print(f"  tayyor: {time.time() - t0:.0f} s")
         meta = ffprobe(dst)
         tr = [] if a.no_text else transcribe(dst)
@@ -174,6 +296,7 @@ def main():
     o = sub.add_parser("ol"); o.add_argument("ids", type=int, nargs="+")
     o.add_argument("--out", default=str(pathlib.Path.home() / "xom"))
     o.add_argument("--no-text", action="store_true")
+    o.add_argument("--workers", type=int, default=4)
     a = ap.parse_args()
     asyncio.run({"royxat": cmd_royxat, "ol": cmd_ol}[a.cmd](a))
 
