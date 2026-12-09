@@ -92,7 +92,7 @@ def creds():
 
 async def client():
     tok, aid, ah = creds()
-    c = TelegramClient(str(HOME / "bot"), aid, ah, connection=ConnectionWS)
+    c = TelegramClient(str(HOME / os.environ.get("TG_SESSION", "bot")), aid, ah, connection=ConnectionWS)
     await c.start(bot_token=tok)
     return c
 
