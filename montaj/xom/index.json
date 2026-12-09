@@ -47,5 +47,78 @@
    ]
   ],
   "izoh": ""
+ },
+ "A0173.MP4": {
+  "msg_id": 1315,
+  "link": "https://t.me/c/3977481616/1315",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-09T22:06+05:00",
+  "hajm": "604 MB",
+  "duration": 22.02,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "Qubqilim ujauzdan amiz bizdi fakat kuyoshpanelar sa oda asmolan shorlan adete boy laxada. Asli da biz na fakat kuyoshpanelar balki inverter lankhan muzbiqsutanda qe rasmi delilirq soplan amiz. Bizda da optumnaklar da deya inverter landa bozar boyu qe urgujunaklar da kharitkhli shiz mumikun. Ay 5 kilovatna, brizi girma 5 kilovatna qe chye kuyoshpanelar efff. Masha jawin, masha jawin.",
+  "segmentlar": [
+   [
+    0.3,
+    11.3,
+    "Qubqilim ujauzdan amiz bizdi fakat kuyoshpanelar sa oda asmolan shorlan adete boy laxada. Asli da biz na fakat kuyoshpanelar balki inverter lankhan muzbiqsutanda qe rasmi delilirq soplan amiz."
+   ],
+   [
+    11.3,
+    16.3,
+    "Bizda da optumnaklar da deya inverter landa bozar boyu qe urgujunaklar da kharitkhli shiz mumikun."
+   ],
+   [
+    16.3,
+    20.3,
+    "Ay 5 kilovatna, brizi girma 5 kilovatna qe chye kuyoshpanelar efff."
+   ],
+   [
+    20.3,
+    22.3,
+    "Masha jawin, masha jawin."
+   ]
+  ],
+  "izoh": ""
+ },
+ "A0171.MP4": {
+  "msg_id": 1324,
+  "link": "https://t.me/c/3977481616/1324",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-09T22:06+05:00",
+  "hajm": "201 MB",
+  "duration": 7.51,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
+ },
+ "A0170.MP4": {
+  "msg_id": 1323,
+  "link": "https://t.me/c/3977481616/1323",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-09T22:06+05:00",
+  "hajm": "269 MB",
+  "duration": 8.51,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
+ },
+ "A0169.MP4": {
+  "msg_id": 1322,
+  "link": "https://t.me/c/3977481616/1322",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-09T22:06+05:00",
+  "hajm": "201 MB",
+  "duration": 6.01,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
  }
 }
