@@ -1,0 +1,82 @@
+[
+ {
+  "src": "br_A0168.mp4",
+  "start": 3.3,
+  "end": 6.1,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": false
+ },
+ {
+  "src": "br_A0169.mp4",
+  "start": 5.8,
+  "end": 8.9,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": true
+ },
+ {
+  "src": "br_A0170.mp4",
+  "start": 9.0,
+  "end": 11.3,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": false
+ },
+ {
+  "src": "br_A0166.mp4",
+  "start": 11.0,
+  "end": 12.95,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": true
+ },
+ {
+  "src": "br_A0164.mp4",
+  "start": 19.9,
+  "end": 22.4,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": true
+ },
+ {
+  "src": "br_A0171.mp4",
+  "start": 31.8,
+  "end": 33.9,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": false
+ },
+ {
+  "src": "br_A0167.mp4",
+  "start": 33.6,
+  "end": 36.0,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": true
+ },
+ {
+  "src": "br_A0165.mp4",
+  "start": 36.2,
+  "end": 38.9,
+  "trim": 0,
+  "from": 1.0,
+  "to": 1.06,
+  "ox": "50% 50%",
+  "out": true
+ }
+]

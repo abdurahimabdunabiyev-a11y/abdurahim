@@ -63,9 +63,13 @@ json.dump({"total": TOTAL, "zoom": zoom, "broll": broll, "caps": caps, "hook": h
           open(f"{D}/src/data_p.json", "w"), ensure_ascii=False, indent=1)
 
 # Ovoz: nutq + juda kam, past, yumshoq SFX
-cues = [("3115", lists[0]["start"], 0.25, -30), ("3115", lists[1]["start"], 0.25, -30),
-        ("2357", tags[0]["start"], 0.03, -27), ("2357", tags[1]["start"], 0.03, -27), ("2357", cta["start"], 0.03, -25)]
-for b in broll: cues.append(("168", b["start"], 0.336, -30))
+# eng yumshoqlari: 3115 (havo swoosh) — B-roll ketma-ketligi boshida, 175 (qisqa sweep) — kadrlar orasida,
+# 2357 (yumshoq bubble) — urg'u yorlig'i va CTA. Hammasi nutqdan ancha past.
+cues = [("2357", tags[0]["start"], 0.03, -30), ("2357", tags[1]["start"], 0.03, -30), ("2357", cta["start"], 0.03, -28)]
+prev_end = -9
+for b in broll:
+    cues.append(("175", b["start"], 0.3, -33) if b["start"] < prev_end else ("3115", b["start"], 0.25, -29))
+    prev_end = b["end"]
 ins = ["-ss", str(A), "-to", str(B), "-i", SRC]
 fc = ("[0:a]pan=mono|c0=0.5*c0+0.5*c1,highpass=f=80,acompressor=threshold=-20dB:ratio=2.2:attack=10:release=150,"
       f"loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,afade=t=out:st={TOTAL-0.5}:d=0.5,pan=stereo|c0=c0|c1=c0[voice];")

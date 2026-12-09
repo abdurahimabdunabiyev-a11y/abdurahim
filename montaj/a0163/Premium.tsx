@@ -23,7 +23,7 @@ type Item = { t: string; sub?: string; at: number };
 type D = {
   total: number;
   zoom: [number, number][];
-  broll: { src: string; start: number; end: number; trim: number; from: number; to: number; ox: string }[];
+  broll: { src: string; start: number; end: number; trim: number; from: number; to: number; ox: string; out?: boolean }[];
   caps: Cap[];
   hook: { small: string; big: string; start: number; end: number };
   lists: { title: string; start: number; end: number; items: Item[] }[];
@@ -60,7 +60,7 @@ const BRoll: React.FC<{ b: D["broll"][number] }> = ({ b }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const dur = (b.end - b.start) * fps;
   const inP = interpolate(frame, [0, 0.45 * fps], [0, 1], { ...clamp, easing: quint });
-  const outP = interpolate(frame, [dur - 0.4 * fps, dur], [1, 0], { ...clamp, easing: sine });
+  const outP = b.out === false ? 1 : interpolate(frame, [dur - 0.4 * fps, dur], [1, 0], { ...clamp, easing: sine });
   const p = frame / dur;
   const s = interpolate(p, [0, 1], [b.from, b.to]) * interpolate(inP, [0, 1], [1.06, 1]);
   return (
@@ -74,7 +74,7 @@ const BRoll: React.FC<{ b: D["broll"][number] }> = ({ b }) => {
 
 // Pastki qismda yumshoq qoraytirish — matn o'qiladi, yuz tegilmaydi
 const Shade: React.FC = () => (
-  <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 75%, rgba(0,0,0,0.62) 100%)" }} />
+  <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.35) 65%, rgba(0,0,0,0.55) 100%)" }} />
 );
 
 const reveal = (f: number, len = 12) => {
@@ -96,7 +96,7 @@ const Caption: React.FC<{ c: Cap }> = ({ c }) => {
   const len = c.l1.map((w) => w.t).join(" ").length;
   const fs = Math.min(84, Math.round(940 / (len * 0.56)));
   return (
-    <div style={{ position: "absolute", top: 1440, left: 50, width: W - 100, textAlign: "center", fontFamily: INTER, color: "white",
+    <div style={{ position: "absolute", top: 1180, left: 50, width: W - 100, textAlign: "center", fontFamily: INTER, color: "white",
       opacity: out, filter: `blur(${outBlur}px)`, textShadow: "0 2px 18px rgba(0,0,0,0.55)" }}>
       <div style={{ fontWeight: 800, fontSize: fs, letterSpacing: "-0.04em", lineHeight: 1.08 }}>
         {c.l1.map((w, i) => <WordIn key={i} w={w} base={0} />)}
@@ -117,7 +117,7 @@ const Hook: React.FC = () => {
   const out = interpolate(frame, [dur - 10, dur], [1, 0], { ...clamp, easing: sine });
   const line = interpolate(frame, [8, 30], [0, 1], { ...clamp, easing: quint });
   return (
-    <div style={{ position: "absolute", top: 1380, width: W, textAlign: "center", fontFamily: INTER, color: "white", opacity: out,
+    <div style={{ position: "absolute", top: 1130, width: W, textAlign: "center", fontFamily: INTER, color: "white", opacity: out,
       filter: `blur(${(1 - out) * 8}px)`, textShadow: "0 2px 18px rgba(0,0,0,0.55)" }}>
       <div style={{ fontWeight: 700, fontSize: 34, letterSpacing: "0.18em", opacity: a.o, transform: `translateY(${a.y}px)`, filter: `blur(${a.b}px)` }}>{d.hook.small}</div>
       <div style={{ margin: "16px auto 14px", height: 3, width: 220 * line, background: GOLD, borderRadius: 2 }} />
@@ -133,7 +133,7 @@ const List: React.FC<{ l: D["lists"][number] }> = ({ l }) => {
   const out = interpolate(frame, [dur - 12, dur], [1, 0], { ...clamp, easing: sine });
   const t = reveal(frame, 14);
   const rowH = 86, n = l.items.length;
-  const top = 1820 - 70 - n * rowH;
+  const top = 1640 - n * rowH;
   return (
     <div style={{ position: "absolute", left: 70, top, width: 640, fontFamily: INTER, opacity: out, filter: `blur(${(1 - out) * 8}px)` }}>
       <div style={{ color: GOLD, fontWeight: 700, fontSize: 30, letterSpacing: "0.16em", marginBottom: 14, opacity: t.o, transform: `translateY(${t.y}px)` }}>{l.title}</div>
@@ -159,7 +159,7 @@ const Tags: React.FC<{ g: D["tags"][number] }> = ({ g }) => {
   const dur = (g.end - g.start) * fps;
   const out = interpolate(frame, [dur - 10, dur], [1, 0], { ...clamp, easing: sine });
   return (
-    <div style={{ position: "absolute", top: 1400, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
+    <div style={{ position: "absolute", top: 1170, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 16,
       fontFamily: INTER, opacity: out, filter: `blur(${(1 - out) * 8}px)` }}>
       {g.items.map((it, i) => {
         const r = reveal(frame - (it.at - g.start) * fps, 16);
@@ -182,7 +182,7 @@ const CTA: React.FC = () => {
   const a = reveal(frame, 16), b = reveal(frame - 8, 16), c = reveal(frame - 14, 18);
   const pulse = 1 + 0.015 * Math.sin(frame / 9);
   return (
-    <div style={{ position: "absolute", top: 1330, width: W, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: INTER,
+    <div style={{ position: "absolute", top: 1100, width: W, display: "flex", flexDirection: "column", alignItems: "center", fontFamily: INTER,
       color: "white", textShadow: "0 2px 18px rgba(0,0,0,0.55)" }}>
       <Img src={staticFile("logo.png")} style={{ width: 132, height: 132, borderRadius: "50%", border: "3px solid rgba(255,255,255,0.9)",
         boxShadow: "0 12px 34px rgba(0,0,0,0.45)", opacity: a.o, transform: `translateY(${a.y}px) scale(${pulse})`, filter: `blur(${a.b}px)` }} />
