@@ -1,0 +1,721 @@
+{
+ "total": 49.7,
+ "shots": [
+  {
+   "k": "W",
+   "start": 0.0,
+   "end": 3.45
+  },
+  {
+   "k": "C",
+   "start": 6.9,
+   "end": 10.0
+  },
+  {
+   "k": "W",
+   "start": 11.55,
+   "end": 15.05
+  },
+  {
+   "k": "C",
+   "start": 18.15,
+   "end": 20.65
+  },
+  {
+   "k": "W",
+   "start": 22.95,
+   "end": 25.25
+  },
+  {
+   "k": "C",
+   "start": 28.15,
+   "end": 30.06
+  },
+  {
+   "k": "W",
+   "start": 32.35,
+   "end": 34.41
+  },
+  {
+   "k": "W",
+   "start": 36.4,
+   "end": 38.36
+  },
+  {
+   "k": "C",
+   "start": 41.75,
+   "end": 43.85
+  },
+  {
+   "k": "W",
+   "start": 43.85,
+   "end": 49.7
+  }
+ ],
+ "broll": [
+  {
+   "src": "bb_A0168.mp4",
+   "start": 3.45,
+   "end": 5.35,
+   "out": false
+  },
+  {
+   "src": "bb_A0169.mp4",
+   "start": 5.2,
+   "end": 6.9,
+   "out": true
+  },
+  {
+   "src": "bb_A0170.mp4",
+   "start": 10.0,
+   "end": 11.55,
+   "out": true
+  },
+  {
+   "src": "bb_A0164.mp4",
+   "start": 15.05,
+   "end": 18.15,
+   "out": true
+  },
+  {
+   "src": "bb_A0171.mp4",
+   "start": 20.65,
+   "end": 22.95,
+   "out": true
+  },
+  {
+   "src": "bb_A0166.mp4",
+   "start": 25.25,
+   "end": 28.15,
+   "out": true
+  },
+  {
+   "src": "bb_A0167.mp4",
+   "start": 30.06,
+   "end": 32.35,
+   "out": true
+  },
+  {
+   "src": "bb_A0165.mp4",
+   "start": 34.41,
+   "end": 36.4,
+   "out": true
+  },
+  {
+   "src": "cn_plane.mp4",
+   "start": 38.36,
+   "end": 40.05,
+   "out": false
+  },
+  {
+   "src": "cn_shanghai.mp4",
+   "start": 39.9,
+   "end": 41.75,
+   "out": true
+  }
+ ],
+ "hook": {
+  "l1": "SKLADIMIZ TO‘LDI!",
+  "l2": "Hurmatli ustanovkachilar",
+  "up": 1.6,
+  "end": 3.42
+ },
+ "caps": [
+  {
+   "start": 1.55,
+   "end": 2.37,
+   "w": [
+    {
+     "t": "Siz",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "uchun",
+     "at": 0.34,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 2.37,
+   "end": 3.4,
+   "w": [
+    {
+     "t": "skladimizni",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 3.47,
+   "end": 4.03,
+   "w": [
+    {
+     "t": "quyosh",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "paneli",
+     "at": 0.28,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 4.03,
+   "end": 4.78,
+   "w": [
+    {
+     "t": "mahsulotlari",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "bilan",
+     "at": 0.49,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 4.78,
+   "end": 5.35,
+   "w": [
+    {
+     "t": "to‘ldirdik",
+     "at": 0.0,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 5.43,
+   "end": 6.07,
+   "w": [
+    {
+     "t": "Hozirgi",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "kunda",
+     "at": 0.36,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 6.07,
+   "end": 6.71,
+   "w": [
+    {
+     "t": "quyosh",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "paneli",
+     "at": 0.32,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 6.71,
+   "end": 7.25,
+   "w": [
+    {
+     "t": "bozorida",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 7.29,
+   "end": 7.85,
+   "w": [
+    {
+     "t": "LONGi",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "Hi-MO",
+     "at": 0.21,
+     "g": false
+    },
+    {
+     "t": "X10",
+     "at": 0.42,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 7.85,
+   "end": 8.16,
+   "w": [
+    {
+     "t": "paneli",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 25.25,
+   "end": 26.25,
+   "w": [
+    {
+     "t": "Invertorlarimizdan",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 26.29,
+   "end": 27.32,
+   "w": [
+    {
+     "t": "Deye",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "hamda",
+     "at": 0.29,
+     "g": false
+    },
+    {
+     "t": "FoxESS",
+     "at": 0.64,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 27.32,
+   "end": 28.15,
+   "w": [
+    {
+     "t": "invertorlari",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 28.2,
+   "end": 29.01,
+   "w": [
+    {
+     "t": "LEADER",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "avtomat,",
+     "at": 0.36,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 29.01,
+   "end": 30.02,
+   "w": [
+    {
+     "t": "kabellarimiz",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "bor",
+     "at": 0.63,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 30.06,
+   "end": 30.48,
+   "w": [
+    {
+     "t": "Bularning",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 30.48,
+   "end": 31.29,
+   "w": [
+    {
+     "t": "barchasini",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "Premium",
+     "at": 0.46,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 31.29,
+   "end": 31.55,
+   "w": [
+    {
+     "t": "Solar",
+     "at": 0.0,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 31.55,
+   "end": 32.35,
+   "w": [
+    {
+     "t": "kompaniyasidan",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 34.41,
+   "end": 35.07,
+   "w": [
+    {
+     "t": "Bundan",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "tashqari",
+     "at": 0.29,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 35.07,
+   "end": 35.65,
+   "w": [
+    {
+     "t": "quyosh",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "paneli",
+     "at": 0.29,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 35.65,
+   "end": 36.4,
+   "w": [
+    {
+     "t": "mahsulotlarini",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 36.45,
+   "end": 37.02,
+   "w": [
+    {
+     "t": "xarid",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "qilgan",
+     "at": 0.27,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 37.02,
+   "end": 37.79,
+   "w": [
+    {
+     "t": "mijozlarimizdan",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "5",
+     "at": 0.65,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 37.79,
+   "end": 38.32,
+   "w": [
+    {
+     "t": "nafarini",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 41.78,
+   "end": 42.37,
+   "w": [
+    {
+     "t": "Bular",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "haqida",
+     "at": 0.28,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 42.37,
+   "end": 43.16,
+   "w": [
+    {
+     "t": "batafsil",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "ma’lumot",
+     "at": 0.39,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 43.16,
+   "end": 43.88,
+   "w": [
+    {
+     "t": "olish",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "uchun",
+     "at": 0.28,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 43.93,
+   "end": 44.65,
+   "w": [
+    {
+     "t": "pastdagi",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "havola",
+     "at": 0.4,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 44.65,
+   "end": 45.44,
+   "w": [
+    {
+     "t": "orqali",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "ro‘yxatdan",
+     "at": 0.32,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 45.44,
+   "end": 45.92,
+   "w": [
+    {
+     "t": "o‘ting",
+     "at": 0.0,
+     "g": true
+    }
+   ]
+  },
+  {
+   "start": 45.97,
+   "end": 46.84,
+   "w": [
+    {
+     "t": "Menejerlarimiz",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "siz",
+     "at": 0.66,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 46.84,
+   "end": 47.51,
+   "w": [
+    {
+     "t": "bilan",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "aloqaga",
+     "at": 0.29,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 47.51,
+   "end": 48.0,
+   "w": [
+    {
+     "t": "chiqib",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 48.03,
+   "end": 48.73,
+   "w": [
+    {
+     "t": "to‘liq",
+     "at": 0.0,
+     "g": false
+    },
+    {
+     "t": "ma’lumot",
+     "at": 0.31,
+     "g": false
+    }
+   ]
+  },
+  {
+   "start": 48.73,
+   "end": 49.25,
+   "w": [
+    {
+     "t": "berishadi",
+     "at": 0.0,
+     "g": false
+    }
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "start": 8.2,
+   "end": 10.0,
+   "t": "TAQCHIL",
+   "sub": "bo‘lib turgan bir vaqtda",
+   "strike": 1.2
+  },
+  {
+   "start": 10.06,
+   "end": 11.5,
+   "t": "SKLADDA MAVJUD",
+   "sub": "bizning"
+  },
+  {
+   "start": 11.6,
+   "end": 15.02,
+   "t": "LONGi HI-MO X10",
+   "sub": "640–645 W"
+  },
+  {
+   "start": 15.1,
+   "end": 18.12,
+   "t": "LONGi HI-MO X7",
+   "sub": "620 W"
+  },
+  {
+   "start": 18.2,
+   "end": 20.6,
+   "t": "JINKO SOLAR",
+   "sub": "635 W"
+  },
+  {
+   "start": 20.68,
+   "end": 22.92,
+   "t": "TRINA SOLAR",
+   "sub": "620 W"
+  },
+  {
+   "start": 23.0,
+   "end": 25.2,
+   "t": "RONMA SOLAR",
+   "sub": "625 W"
+  },
+  {
+   "start": 32.4,
+   "end": 34.38,
+   "t": "ULGURJI NARXLARDA",
+   "sub": "xarid qilishingiz mumkin"
+  }
+ ],
+ "behind": [
+  {
+   "start": 11.6,
+   "end": 15.05,
+   "t": "645W",
+   "cut": "cut_1.webm"
+  },
+  {
+   "start": 37.55,
+   "end": 38.36,
+   "t": "5",
+   "cut": "cut_2.webm"
+  }
+ ],
+ "china": {
+  "start": 38.36,
+  "end": 41.75,
+  "l2at": 0.56,
+  "l3at": 1.4,
+  "l4at": 2.24
+ },
+ "button": {
+  "start": 43.93,
+  "tap": 44.92,
+  "end": 45.92
+ },
+ "outro": {
+  "start": 45.97
+ }
+}
