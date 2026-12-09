@@ -1,0 +1,371 @@
+{
+ "total": 49.7,
+ "zoom": [
+  [
+   0,
+   1.0
+  ],
+  [
+   3.2,
+   1.04
+  ],
+  [
+   8.1,
+   1.04
+  ],
+  [
+   9.7,
+   1.1
+  ],
+  [
+   11.4,
+   1.03
+  ],
+  [
+   15.0,
+   1.07
+  ],
+  [
+   24.9,
+   1.03
+  ],
+  [
+   32.3,
+   1.03
+  ],
+  [
+   33.7,
+   1.1
+  ],
+  [
+   34.9,
+   1.03
+  ],
+  [
+   37.4,
+   1.03
+  ],
+  [
+   38.9,
+   1.12
+  ],
+  [
+   41.1,
+   1.04
+  ],
+  [
+   43.7,
+   1.0
+  ],
+  [
+   49.7,
+   1.03
+  ]
+ ],
+ "broll": [
+  {
+   "src": "ba_A0168.mp4",
+   "start": 1.6,
+   "end": 4.4,
+   "out": false
+  },
+  {
+   "src": "ba_A0169.mp4",
+   "start": 4.1,
+   "end": 7.25,
+   "out": true
+  },
+  {
+   "src": "ba_A0170.mp4",
+   "start": 7.3,
+   "end": 9.25,
+   "out": true
+  },
+  {
+   "src": "ba_A0164.mp4",
+   "start": 15.1,
+   "end": 18.1,
+   "out": true
+  },
+  {
+   "src": "ba_A0171.mp4",
+   "start": 20.68,
+   "end": 22.95,
+   "out": true
+  },
+  {
+   "src": "ba_A0167.mp4",
+   "start": 30.1,
+   "end": 32.35,
+   "out": true
+  },
+  {
+   "src": "ba_A0165.mp4",
+   "start": 34.45,
+   "end": 37.5,
+   "out": true
+  }
+ ],
+ "hook": {
+  "l1": "SKLADIMIZ TO‘LDI!",
+  "l2": "HURMATLI USTANOVKACHILAR",
+  "up": 1.6,
+  "end": 3.42
+ },
+ "caps": [
+  {
+   "start": 3.47,
+   "end": 5.35,
+   "top": "quyosh paneli mahsulotlari bilan",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "to‘ldirdik",
+     "at": 0.08
+    }
+   ]
+  },
+  {
+   "start": 5.43,
+   "end": 7.25,
+   "top": "hozirgi kunda",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "quyosh",
+     "at": 0.08
+    },
+    {
+     "t": "paneli",
+     "at": 0.21
+    },
+    {
+     "t": "bozorida",
+     "at": 0.34
+    }
+   ]
+  },
+  {
+   "start": 7.29,
+   "end": 8.18,
+   "top": "bozorda",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "LONGi",
+     "at": 0.08
+    },
+    {
+     "t": "Hi-MO",
+     "at": 0.21
+    },
+    {
+     "t": "X10",
+     "at": 0.34
+    }
+   ]
+  },
+  {
+   "start": 25.25,
+   "end": 28.15,
+   "top": "invertorlarimizdan",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "Deye",
+     "at": 1.07
+    },
+    {
+     "t": "·",
+     "at": 1.55
+    },
+    {
+     "t": "FoxESS",
+     "at": 2.0
+    }
+   ]
+  },
+  {
+   "start": 28.2,
+   "end": 30.02,
+   "top": "LEADER",
+   "bottom": "bizda bor",
+   "gold": false,
+   "big": [
+    {
+     "t": "avtomat",
+     "at": 0.08
+    },
+    {
+     "t": "va",
+     "at": 0.21
+    },
+    {
+     "t": "kabellar",
+     "at": 0.34
+    }
+   ]
+  },
+  {
+   "start": 30.06,
+   "end": 32.35,
+   "top": "bularning barchasini",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "Premium",
+     "at": 0.08
+    },
+    {
+     "t": "Solar’dan",
+     "at": 0.21
+    }
+   ]
+  },
+  {
+   "start": 34.41,
+   "end": 37.52,
+   "top": "bundan tashqari",
+   "bottom": "quyosh paneli mahsulotlarini",
+   "gold": false,
+   "big": [
+    {
+     "t": "xarid",
+     "at": 0.08
+    },
+    {
+     "t": "qilgan",
+     "at": 0.21
+    },
+    {
+     "t": "mijozlardan",
+     "at": 0.34
+    }
+   ]
+  },
+  {
+   "start": 37.55,
+   "end": 38.32,
+   "top": "mijozlarimizdan",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "5",
+     "at": 0.08
+    },
+    {
+     "t": "nafarini",
+     "at": 0.21
+    }
+   ]
+  },
+  {
+   "start": 38.36,
+   "end": 41.72,
+   "top": "o‘zimiz bilan",
+   "bottom": "olib ketamiz",
+   "gold": true,
+   "big": [
+    {
+     "t": "Xitoyga",
+     "at": 0.08
+    },
+    {
+     "t": "sayohat",
+     "at": 0.21
+    }
+   ]
+  },
+  {
+   "start": 41.78,
+   "end": 43.88,
+   "top": "batafsil ma’lumot",
+   "bottom": "",
+   "gold": false,
+   "big": [
+    {
+     "t": "olish",
+     "at": 0.08
+    },
+    {
+     "t": "uchun",
+     "at": 0.21
+    }
+   ]
+  }
+ ],
+ "keys": [
+  {
+   "start": 8.2,
+   "end": 10.4,
+   "t": "TAQCHIL",
+   "sub": "bo‘lib turgan bir vaqtda",
+   "strike": 1.86
+  },
+  {
+   "start": 10.4,
+   "end": 11.5,
+   "t": "SKLADDA MAVJUD",
+   "sub": "bizning"
+  },
+  {
+   "start": 11.6,
+   "end": 15.05,
+   "t": "LONGi HI-MO X10",
+   "sub": "640–645 W"
+  },
+  {
+   "start": 15.1,
+   "end": 18.15,
+   "t": "LONGi HI-MO X7",
+   "sub": "620 W"
+  },
+  {
+   "start": 18.2,
+   "end": 20.63,
+   "t": "JINKO SOLAR",
+   "sub": "635 W"
+  },
+  {
+   "start": 20.68,
+   "end": 22.95,
+   "t": "TRINA SOLAR",
+   "sub": "620 W"
+  },
+  {
+   "start": 23.0,
+   "end": 25.2,
+   "t": "RONMA SOLAR",
+   "sub": "625 W"
+  },
+  {
+   "start": 32.4,
+   "end": 34.38,
+   "t": "ULGURJI NARXLARDA",
+   "sub": "xarid qilishingiz mumkin"
+  }
+ ],
+ "behind": [
+  {
+   "start": 11.6,
+   "end": 15.05,
+   "t": "645W",
+   "cut": "cut_1.webm"
+  },
+  {
+   "start": 37.55,
+   "end": 41.72,
+   "t": "5",
+   "cut": "cut_2.webm"
+  }
+ ],
+ "cta": {
+  "start": 43.93
+ }
+}
