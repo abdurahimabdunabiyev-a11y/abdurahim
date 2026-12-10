@@ -186,13 +186,26 @@
   "segmentlar": [],
   "izoh": ""
  },
- "A0226.MP4": {
-  "msg_id": 1354,
-  "link": "https://t.me/c/3977481616/1354",
+ "A0225.MP4": {
+  "msg_id": 1353,
+  "link": "https://t.me/c/3977481616/1353",
   "kim": "Abdunabiyev",
   "sana": "2026-12-10T23:12+05:00",
-  "hajm": "470 MB",
-  "duration": 16.52,
+  "hajm": "403 MB",
+  "duration": 13.51,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
+ },
+ "A0229.MP4": {
+  "msg_id": 1356,
+  "link": "https://t.me/c/3977481616/1356",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-10T23:12+05:00",
+  "hajm": "537 MB",
+  "duration": 19.52,
   "size": "3840x2160",
   "fps": "60000/1001",
   "matn": "",
