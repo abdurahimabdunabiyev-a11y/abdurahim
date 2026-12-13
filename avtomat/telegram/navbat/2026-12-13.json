@@ -16,11 +16,6 @@
   },
   {
    "time": "16:00",
-   "type": "text",
-   "text": "<b>⏳ 3 soat qoldi…</b>\n\nAkalar, izohdagi taxminlaringizni o'qiyapmiz 😄 Ba'zilaringiz yaqin keldingiz!\n\nYana bitta ishora: yangilik barabanga bog'liq. Ismi barabanda borlar uchun imkoniyat <b>kattalashdi</b> 🎲\n\nSoat <b>19:00</b> da hammasini aytaman 🔔\n\nSizningcha nima? Izohda yozing 👇\n\nPremium Solar — quyosh paneli ulgurji ombori"
-  },
-  {
-   "time": "17:45",
    "type": "poll",
    "question": "Akalar, 19:00 dagi zo'r yangilik nima deb o'ylaysiz? 🤔",
    "options": [
@@ -32,9 +27,9 @@
    ]
   },
   {
-   "time": "18:45",
+   "time": "18:00",
    "type": "text",
-   "text": "<b>🔥 15 daqiqa qoldi!</b>\n\nSo'rovnomada ko'pchilik bir variantni tanladi — to'g'ri topdingizmi, yo'qmi, hozir bilamiz 😉\n\nSoat <b>19:00</b> da — shu yerda. Telefonni yaqin qo'ying 🔔\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "text": "<b>⏳ 1 soat qoldi!</b>\n\nAkalar, so'rovnomaga ovoz berdingizmi? Kim to'g'ri topganini soat <b>19:00</b> da bilamiz 😉\n\nBarabanda ismi borlar — albatta kiring. Kanal ovozini yoqib qo'ying 🔔\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "19:00",
