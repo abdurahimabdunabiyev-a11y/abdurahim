@@ -22,9 +22,22 @@
    "done": "2026-12-13T14:16+05:00"
   },
   {
+   "time": "16:17",
+   "type": "poll",
+   "question": "Izoh yozish qiyin bo'lsa — bir bosing 👇 Zo'r yangilik nima deb o'ylaysiz?",
+   "options": [
+    "Xitoyga ko'proq odam boradi",
+    "Safar kunlari ko'payadi",
+    "Yana bir zavodga boramiz",
+    "Baraban muddati uzaydi"
+   ],
+   "mid": 230,
+   "done": "2026-12-13T16:17+05:00"
+  },
+  {
    "time": "18:00",
    "type": "text",
-   "text": "<b>⏳ 1 soat qoldi!</b>\n\nAkalar, taxminingizni izohga yozdingizmi? Kim to'g'ri topganini soat <b>19:00</b> da bilamiz 😉\n\nBarabanda ismi borlar — albatta kiring. Kanal ovozini yoqib qo'ying 🔔\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "text": "<b>⏳ 1 soat qoldi!</b>\n\nAkalar, so'rovnomada ovoz berdingizmi? Kim to'g'ri topganini soat <b>19:00</b> da bilamiz 😉\n\nBarabanda ismi borlar — albatta kiring. Kanal ovozini yoqib qo'ying 🔔\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "19:00",
