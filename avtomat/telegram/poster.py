@@ -256,7 +256,7 @@ BARABAN_OXIRI = datetime.date(2026, 12, 31)
 TEL = "📞 +998 78 113 88 33"
 PROGREV = [
     "<b>⏳ Dekabr tugashiga {n} kun qoldi</b>\n\nBaraban kun sayin to'lib boryapti 🎲 Bugun ham panel olgan mijozlarimizning ismini tashladik.\n\nBitta panel olsangiz ham — ismingiz barabanda. Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz ✈️",
-    "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\nEndi 5 emas, <b>10 kishi</b> boradi! Eng ko'p panel olganlar va barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
+    "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\nEndi 5 emas, <b>10 kishi</b> boradi: 5 tasi — eng ko'p panel olganlar, 5 tasi — barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
     "<b>🎲 Bugun ham barabanga yangi ismlar tushdi</b>\n\nSizning ismingiz bormi? 👆\n\nYo'q bo'lsa — hali ulgurasiz. Bitta panel = barabanda bitta ism.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Keyin \"eh, ulgurmadim\" demang ❗️",
     "<b>Chamadoningiz tayyormi? 🧳</b>\n\nYanvarda 10 nafar mijozimiz biz bilan Xitoyga uchadi.\n\nKim bo'ladi — dekabr oxirida aniqlanadi. Ungacha <b>{n} kun</b> bor, baraban esa har kuni to'lyapti.\n\nPanel olgan har bir mijoz — ishtirokchi.",
     "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — panel oling, ismingiz barabanga tushadi 🎲",
