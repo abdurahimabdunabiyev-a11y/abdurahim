@@ -16,15 +16,8 @@
   },
   {
    "time": "16:00",
-   "type": "poll",
-   "question": "Akalar, 19:00 dagi zo'r yangilik nima deb o'ylaysiz? 🤔",
-   "options": [
-    "Xitoyga ko'proq odam boradi",
-    "Safar kunlari ko'payadi",
-    "Yana bir zavodga boramiz",
-    "Baraban muddati uzaydi",
-    "Izohda o'zim yozaman 👇"
-   ]
+   "type": "text",
+   "text": "<b>🤔 Akalar, bu yangilik nima deb o'ylaysiz?</b>\n\nIzohga yozing — fikringiz biz uchun juda qiziq 👇\n\nKim to'g'ri topganini soat <b>19:00</b> da bilamiz 😉\n\nPremium Solar — quyosh paneli ulgurji ombori"
   },
   {
    "time": "18:00",
