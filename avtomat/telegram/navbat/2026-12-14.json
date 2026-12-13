@@ -7,8 +7,14 @@
   },
   {
    "time": "17:45",
-   "type": "text",
-   "text": "<b>🇨🇳 Xitoy safari: zo'r xabar — endi 10 kishi boradi!</b>\n\nAkalar, avval 5 kishi deb aytgandik. Endi Premium Solar Xitoyga <b>10 nafar</b> mijozni olib boradi — ikki baravar ko'p!\n\nLONGi, Ronma, Deye zavodlari, 7 kun. Yo'l, mehmonxona, ovqat — hammasi Premium Solar hisobidan.\n\nG'oliblar dekabr oxirida aniqlanadi, safar — yanvarda. Bitta panel olsangiz ham — ismingiz barabanda 🎲 Dekabr tugashiga <b>17 kun</b> qoldi.\n\nXitoyga borishni xohlaysizmi? Izohda yozing 👇\n\n📞 +998 78 113 88 33\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "type": "poll",
+   "question": "Akalar, Javohirning o'yinlarini kuzatdingizmi?",
+   "options": [
+    "Ha, har bir o'yinini kuzatdim",
+    "Faqat natijasini eshitdim",
+    "Shaxmatga unchalik qiziqmayman",
+    "Izohda o'zim yozaman 👇"
+   ]
   }
  ]
 }
