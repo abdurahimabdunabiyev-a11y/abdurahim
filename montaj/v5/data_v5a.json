@@ -1,0 +1,176 @@
+{
+ "total": 24.4,
+ "speaker": "sp_v5a.mp4",
+ "audio": "au_v5a.wav",
+ "origin": "50% 24%",
+ "zw": 1.15,
+ "zc": 1.45,
+ "hook": {
+  "red": "HURMATLI",
+  "l1": "USTANOVKACHILAR!",
+  "band": "SKLADGA LONGi Hi-MO 7 KELDI",
+  "end": 2.3
+ },
+ "shots": [
+  {
+   "k": "W",
+   "start": 0.0,
+   "end": 2.3
+  },
+  {
+   "k": "C",
+   "start": 2.3,
+   "end": 4.55
+  },
+  {
+   "k": "W",
+   "start": 4.55,
+   "end": 6.08
+  },
+  {
+   "k": "C",
+   "start": 9.85,
+   "end": 13.06
+  },
+  {
+   "k": "W",
+   "start": 15.2,
+   "end": 16.12
+  },
+  {
+   "k": "C",
+   "start": 18.0,
+   "end": 19.58
+  },
+  {
+   "k": "W",
+   "start": 19.58,
+   "end": 24.4
+  }
+ ],
+ "broll": [
+  {
+   "src": "br_v5a_0.mp4",
+   "start": 6.08,
+   "end": 7.52
+  },
+  {
+   "src": "br_v5a_1.mp4",
+   "start": 9.88,
+   "end": 11.68
+  },
+  {
+   "src": "br_v5a_2.mp4",
+   "start": 13.06,
+   "end": 15.2
+  },
+  {
+   "src": "br_v5a_3.mp4",
+   "start": 16.12,
+   "end": 18.0
+  }
+ ],
+ "items": [
+  {
+   "start": 2.34,
+   "end": 4.52,
+   "top": "hozirgi kunda",
+   "big": "Jinko panellar",
+   "at": 0.35,
+   "sub": "kamligi sababli"
+  },
+  {
+   "start": 4.56,
+   "end": 6.04,
+   "top": "bizning",
+   "big": "Premium Solar",
+   "at": 0.2,
+   "sub": "kompaniyasi",
+   "lime": true
+  },
+  {
+   "start": 6.08,
+   "end": 7.5,
+   "top": "o‘zimizning",
+   "big": "skladimizga",
+   "at": 0.5
+  },
+  {
+   "start": 9.88,
+   "end": 11.68,
+   "top": "LONGi",
+   "big": "Hi-MO 7",
+   "at": 0.35,
+   "sub": "panellarimiz",
+   "lime": true
+  },
+  {
+   "start": 13.06,
+   "end": 15.2,
+   "top": "sifatlari ham",
+   "big": "yaxshi",
+   "at": 1.4,
+   "lime": true
+  },
+  {
+   "start": 15.24,
+   "end": 16.1,
+   "top": "narxlari ham",
+   "big": "arzon",
+   "at": 0.45
+  },
+  {
+   "start": 16.12,
+   "end": 18.02,
+   "top": "agar sizga ham",
+   "big": "katta miqdorda",
+   "at": 0.9,
+   "lime": true
+  },
+  {
+   "start": 18.06,
+   "end": 19.55,
+   "top": "quyosh panellari",
+   "big": "kerak bo‘lsa",
+   "at": 0.6
+  }
+ ],
+ "chips": [],
+ "nums": [
+  {
+   "start": 11.72,
+   "end": 13.04,
+   "n": "620",
+   "l1": "vattli",
+   "l2": "bo‘ladi"
+  }
+ ],
+ "split": {
+  "start": 7.54,
+  "end": 9.86,
+  "big": "Hi-MO 7",
+  "l2": "LONGi panellarini",
+  "l2at": 0.25,
+  "l3": "olib keldik",
+  "l3at": 1.6,
+  "clips": [
+   {
+    "src": "sp_v5a_c0.mp4",
+    "start": 0.0,
+    "end": 1.21
+   },
+   {
+    "src": "sp_v5a_c1.mp4",
+    "start": 1.21,
+    "end": 2.3199999999999994
+   }
+  ]
+ },
+ "button": {
+  "start": 19.58,
+  "tap": 20.9,
+  "outro": 21.66,
+  "top": "pastdagi havola orqali",
+  "big": "raqam qoldiring"
+ }
+}

@@ -61,7 +61,7 @@ const items: Item[] = [
   { start: 7.29, end: 8.18, top: "bozorda", big: "Hi-MO X10", at: 0.06, sub: "LONGi" },
   { start: 8.2, end: 10.0, big: "taqchil", at: 0.05, sub: "bo‘lib turgan bir vaqtda", strike: 1.2 },
   { start: 11.6, end: 13.25, top: "LONGi", big: "Hi-MO X10", at: 0.05, lime: true },
-  { start: 15.1, end: 18.12, top: "LONGi", big: "Hi-MO X7", at: 0.05, sub: "620 W" },
+  { start: 15.1, end: 18.12, top: "LONGi", big: "Hi-MO 7", at: 0.05, sub: "620 W" },
   { start: 18.2, end: 20.6, top: "Jinko", big: "Jinko Solar", at: 0.05, sub: "635 W" },
   { start: 20.68, end: 22.92, big: "Trina Solar", at: 0.05, sub: "620 W", lime: true },
   { start: 23.0, end: 25.2, big: "Ronma Solar", at: 0.05, sub: "625 W" },
