@@ -92,7 +92,7 @@ def _token(w):
 
 
 QORIQ = re.compile(r"(<[^>]+>|https?://\S+|t\.me/\S+|@\w+|&\w+;)")
-SOZ = re.compile(r"[A-Za-z][A-Za-z" + APOS + r"\-]*[A-Za-z]|[A-Za-z]")
+SOZ = re.compile(r"[A-Za-z][A-Za-z" + APOS + r"\-]*(?:[OoGg][" + APOS + r"]|[A-Za-z])|[A-Za-z]")
 
 
 def kiril(text):

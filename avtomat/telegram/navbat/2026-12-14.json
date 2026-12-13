@@ -1,0 +1,20 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🏆 Javohir Sindarov — jahon chempioni!</b>\n\nAkalar, tarixiy voqea! 10-dekabr kuni Jenevada vatandoshimiz Javohir Sindarov shaxmat bo'yicha jahon chempionatida amaldagi chempion Gukeshni 7,5 : 5,5 hisobida yutdi.\n\nJavohir — O'zbekistondan chiqqan birinchi jahon chempioni. Bor-yo'g'i 21 yoshda!\n\nJavohir, O'zbekistonning yuzini yorug' qildingiz! 🇺🇿 Butun Premium Solar jamoasi nomidan chin yurakdan tabriklaymiz. Sizdan faxrlanamiz!\n\nIzohda Javohirga tabrigingizni yozib qoldiring 👇\n\n<i>Manba: Kun.uz, Daryo</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, Javohirning o'yinlarini kuzatdingizmi?",
+   "options": [
+    "Ha, har bir o'yinini kuzatdim",
+    "Faqat natijasini eshitdim",
+    "Shaxmatga unchalik qiziqmayman",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}
