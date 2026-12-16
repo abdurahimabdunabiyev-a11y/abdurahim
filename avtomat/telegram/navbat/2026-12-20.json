@@ -1,0 +1,27 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🇨🇳 Xitoy safari: kim boradi?</b>\n\nAkalar, eslatib qo'yamiz — yanvarda 10 kishini Xitoyga olib boramiz. 7 kun, LONGi, Ronma va Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar hisobidan.\n\n<b>Kim boradi:</b>\n• 5 kishi — dekabrda eng ko'p panel olganlar\n• 5 kishi — barabandan. Bitta panel olgan odam ham barabanga tushadi.\n\nG'oliblar dekabr oxirida aniqlanadi. Dekabr tugashiga 11 kun qoldi.\n\nSavol bo'lsa — izohga yozing 👇\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, Xitoy zavodida birinchi navbatda nimani so'ragan bo'lardingiz?",
+   "options": [
+    "Panel qanday sinovdan o'tadi",
+    "Original va soxtani qanday ajratish",
+    "Kafolat qanday ishlaydi",
+    "Yangi texnologiyalar",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

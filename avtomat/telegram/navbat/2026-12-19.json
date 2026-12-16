@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📰 Soha yangiliklari: Xitoyda panel narxi biroz bo'shashdi</b>\n\nAkalar, haftaning asosiy yangiligi — narx.\n\n• Xitoyda yil oxiri bo'lgani uchun talab kamaydi. Panel narxi bir haftada ozgina tushdi — juda kam, sezilarli emas.\n• Panel ichidagi \"yacheyka\" (quyoshni tokka aylantiradigan qismi) bir haftada 5 foizga arzonlashdi.\n• Lekin zavodlar aprelda Xitoyda yangi soliq kirishini kutyapti. Shuning uchun ko'pchilik oldindan xarid qilishi mumkin — bu narxni yana ko'tarishi mumkin.\n\nUstaga xulosa: hozir narx tinch. Obyektingiz tayyor bo'lsa — kutmang.\n\n<i>Manba: InfoLink, OPIS (pv magazine)</i>\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, panel narxi keyingi 3 oyda qanday bo'ladi deb o'ylaysiz?",
+   "options": [
+    "Qimmatlaydi",
+    "Shunday qoladi",
+    "Arzonlashadi",
+    "Bilmayman, kuzatib turaman"
+   ]
+  }
+ ]
+}
