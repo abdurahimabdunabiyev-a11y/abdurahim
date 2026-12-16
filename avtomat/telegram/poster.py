@@ -344,6 +344,14 @@ def _bugun_dumaloq_bor(today):
     return False
 
 
+def _ovoz(chat, nom):
+    """ovoz/<nom>.ogg ni ovozli xabar qilib yuboradi (fayl bo'lmasa jim o'tadi)."""
+    f = BASE / "ovoz" / f"{nom}.ogg"
+    if f.exists():
+        r = api("sendVoice", {"chat_id": chat}, {"voice": f})
+        print("ovoz", nom, "OK" if r.get("ok") else r)
+
+
 def cmd_videoeslat():
     """poster.py videoeslat 1|2 — dumaloq video kelmagan bo'lsa eslatadi.
     1: guruhda qisqa eslatma. 2: har biriga lichkada (bot bilan /start qilgan bo'lsa), bo'lmasa guruhda yana bir marta."""
@@ -374,6 +382,7 @@ def cmd_videoeslat():
                 r = api("sendMessage", {"chat_id": ids[un], "text": f"{nom}, assalomu alaykum 🙂 Bugungi dumaloq video kerak edi. Guruhga tashlab bera olasizmi? 20 soniyalik bo'lsa ham yetadi 🙏"})
                 if r.get("ok"):
                     ok_dm.append(un)
+                    _ovoz(ids[un], f"lichka_{un}")
         print("lichka:", ok_dm or "hech kimga (bot bilan /start qilinmagan)")
     if bosqich == "1":
         text = "@bro_umka @ashirov0414 akalar, bugungi video hali yo'q 🙂 Iloji bo'lsa tashlab yuboringlar, kanalga qo'yamiz 🙏"
@@ -383,6 +392,7 @@ def cmd_videoeslat():
     if text:
         r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text})
         print("guruh:", "OK" if r.get("ok") else r)
+        _ovoz(TEAM_CHAT, "eslatma1" if bosqich == "1" else "eslatma2")
     done.append(bosqich); save(st_p, st); save(ids_p, ids)
 
 def cmd_natija():
