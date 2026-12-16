@@ -614,5 +614,24 @@
    ]
   ],
   "izoh": ""
+ },
+ "A0585.MP4": {
+  "msg_id": 1610,
+  "link": "https://t.me/c/3977481616/1610",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-17T00:25+05:00",
+  "hajm": "201 MB",
+  "duration": 6.51,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "Ike meyigir meyetit cilne, bashtayo, xam malik aşirub, xam xxtoy dedam aksin istasizm'a.",
+  "segmentlar": [
+   [
+    1.1,
+    5.74,
+    "Ike meyigir meyetit cilne, bashtayo, xam malik aşirub, xam xxtoy dedam aksin istasizm'a."
+   ]
+  ],
+  "izoh": ""
  }
 }
