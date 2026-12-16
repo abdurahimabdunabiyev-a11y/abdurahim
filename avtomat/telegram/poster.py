@@ -262,6 +262,23 @@ PROGREV = [
     "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — panel oling, ismingiz barabanga tushadi 🎲",
 ]
 
+# Har kuni boshqa matn: "tasavvur qiling" — safarni his qildirish. Faqat tasdiqlangan faktlar:
+# yanvar, 7 kun, 10 kishi (5 top + 5 baraban), LONGi/Ronma/Deye zavodlari, yo'l/mehmonxona/ovqat — Premium Solar'dan.
+XITOY_KUN = {
+    "12-17": "<b>✈️ Tasavvur qiling: yanvar, aeroport</b>\n\nQo'lingizda chamadon, yoningizda turli viloyatdan 9 ta usta va diler. Chipta, mehmonxona, ovqat — hammasi to'langan. Siz faqat pasportni olasiz.\n\nShu 10 kishidan biri siz bo'lasizmi?\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Bitta panel olsangiz ham — ismingiz barabanda 🎲",
+    "12-18": "<b>🏭 Panel qanday tug'iladi?</b>\n\nHar kuni qo'lingizdan o'nlab panel o'tadi. Lekin uning qanday yasalishini o'z ko'zingiz bilan ko'rganmisiz?\n\nYanvarda — LONGi zavodida. Keyin mijozga \"buni zavodda o'zim ko'rganman\" deysiz. Bu gapning kuchini o'zingiz bilasiz 😉\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
+    "12-19": "<b>🥢 Xitoyda birinchi kechki ovqat</b>\n\nKun bo'yi zavodda yurdingiz. Kechqurun katta aylanma stol, stol aylanadi — har kim xohlagan taomini oladi. Atrofda boshqa viloyatlardan kelgan ustalar, gap — panel, mijoz, obyekt.\n\nHisobni so'ramaysiz — Premium Solar'dan 🙂\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Barabanda ismingiz bormi?",
+    "12-21": "<b>🌃 Kechki Xitoy</b>\n\nIsh tugadi. Shahar chiroqlari yonadi, osmono'par binolar, tunda ham qaynab turgan ko'chalar.\n\nOilangizga video yuborasiz: \"Qaranglar, qayerdaman!\" 📱\n\nShunday yanvar sizni kutyaptimi? Dekabr tugashiga <b>{n} kun</b> qoldi.",
+    "12-22": "<b>❓ Savolingizni zavodga o'zingiz berasiz</b>\n\nNega bir panel 25 yil yuradi, boshqasi 3 yilda xiralashadi? Original qanday ajraladi? Yangi texnologiyalar qachon keladi?\n\nYanvarda bu savollarni Xitoyda, zavodning o'zida berasiz — Ronma, LONGi, Deye.\n\nQaysi savolni birinchi berardingiz? Izohga yozing 👇 Dekabr tugashiga <b>{n} kun</b>.",
+    "12-23": "<b>📸 \"LONGi zavodida\"</b>\n\nShu yozuv bilan Instagram'ga bitta rasm qo'yasiz. Mijozlaringiz sizga boshqacha qaraydi: bu usta zavodning o'zida bo'lgan.\n\nBunday reklamani pulga ham sotib ololmaysiz.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Bitta panel = barabanda bitta ism 🎲",
+    "12-24": "<b>🗓 7 kun — bir umrga esdalik</b>\n\nZavodlar, katta shaharlar, yangi do'stlar. Bu ish safari emas — mukofot sayohati. Yil bo'yi ishlagan ustaga yaxshi dam.\n\nYo'l, mehmonxona, ovqat — Premium Solar'dan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
+    "12-25": "<b>🧳 Chamadonga nima solasiz?</b>\n\n• Issiq kurtka — yanvar 🧥\n• Qulay oyoq kiyim — zavodda ko'p yurasiz 👟\n• Powerbank — rasm ko'p bo'ladi 😄\n\nPul-chi? Yo'l, mehmonxona, ovqat — Premium Solar'dan.\n\nSiz birinchi nima solardingiz? Izohga yozing 👇 Dekabr tugashiga <b>{n} kun</b>.",
+    "12-26": "<b>👥 Kimlar bilan borasiz?</b>\n\n10 kishi: dekabrda eng ko'p panel olgan 5 nafar va barabandan 5 nafar omadli. Turli viloyatlardan — bir hafta birga.\n\nBu tanishuvlar keyin hamkorlik va buyurtma bo'lib qaytadi 🤝\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
+    "12-28": "<b>📞 Tasavvur qiling, telefon jiringladi</b>\n\n— Assalomu alaykum, Premium Solar'dan. Tabriklaymiz, siz Xitoyga ketyapsiz!\n\nShu qo'ng'iroqni olish uchun <b>{n} kun</b> qoldi. Barabanda ismingiz bo'lsin 🎲",
+    "12-29": "<b>✈️ Bulutlar ustida</b>\n\nSamolyot oynasidan bulutlarga qarab ketyapsiz. Bir necha soatdan keyin — Xitoy, zavodlar, yangi taassurotlar.\n\nShu o'rindiq kimniki bo'ladi — dekabr oxirida aniq bo'ladi. <b>{n} kun</b> qoldi. Bugun panel olsangiz — siz ham barabandasiz.",
+    "12-30": "<b>⏳ Ertaga — oxirgi kun</b>\n\nYanvarda 10 kishi Xitoyda bo'ladi, qolganlar kanaldan kuzatadi.\n\nSiz qaysi tomonda bo'lasiz? Barabanga ism tushishi uchun bugun va ertaga bor 🎲",
+}
+
 
 def cmd_progrev():
     """poster.py progrev — kanalga kunlik qisqa Xitoy/baraban progrevi (31-dekabrgacha, kuniga bir marta)."""
@@ -276,11 +293,10 @@ def cmd_progrev():
     q = load(BASE / "navbat" / f"{today:%Y-%m-%d}.json", {"slots": []})
     if any("Xitoy safari" in (s.get("text") or "") for s in q["slots"]):
         print("bugun navbatda Xitoy safari posti bor — progrev o'tkazildi"); return
-    # Auditoriya tahlili (16-dek): har kuni bir xil progrev ko'rishni 830 -> 160 ga tushirdi.
-    # Oxirgi 3 kungacha — kun ora chiqadi.
-    if n > 3 and today.toordinal() % 2 == 1 and "--majburiy" not in sys.argv:
-        print("bugun progrev yo'q (kun ora)"); return
-    if n == 0:
+    # Egasi (16-dek): Xitoyni HAR KUNI qizdirish — lekin har kuni boshqa matn, safarni his qildiradigan.
+    if f"{today:%m-%d}" in XITOY_KUN:
+        body = XITOY_KUN[f"{today:%m-%d}"].format(n=n)
+    elif n == 0:
         body = "<b>❗️ Bugun dekabrning oxirgi kuni</b>\n\nBarabanga ism tushishi uchun oxirgi imkoniyat. Bugun panel olgan mijoz ham ishtirokchi.\n\nTez orada g'oliblarni aniqlaymiz — kanalni kuzatib boring 🎲"
     elif n <= 3:
         body = f"<b>🔥 Oxirgi {n} kun!</b>\n\nDekabr tugayapti. Ulgurib qolganlar — yanvarda biz bilan Xitoyda ✈️\n\nBitta panel olsangiz ham — ismingiz barabanda."
