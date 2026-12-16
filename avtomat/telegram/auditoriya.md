@@ -2,6 +2,26 @@
 
 Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika` va `poster.py natija` natijalaridan). Yangi xulosa — tepaga, sana bilan.
 
+## 2026-12-16 — 120 post tahlili (may–dekabr)
+
+**Ko'rish keskin tushdi:** 2-noyabr haftasi o'rtacha 4 560 → 30-noyabr 837 → 7-dekabr 484 → 14-dekabr 322 (bugungi progrev 161).
+
+| Hafta | Post soni | O'rtacha ko'rish |
+|---|---|---|
+| 26-okt | 6 | 3 151 |
+| 2-noy | 3 | 4 560 |
+| 30-noy | 18 | 837 |
+| 7-dek | 26 | 484 |
+| 14-dek | 8 | 322 |
+
+**Format (dekabr, o'rtacha ko'rish):** dumaloq video 856, rasm 557, so'rovnoma 547, matn 489. Eng ko'p ko'rilgan 3 ta dekabr posti — dumaloq videolar (2 200, 1 980, 991). Keyin: "ismingizni kapsulaga yozdik" (961, 8 reaksiya), Xitoy qoidalari (813–831), "Brak panel chiqdi — kafolat qanday ishlaydi" (774).
+**Eng kami:** har kungi bir xil "⏳ N kun" progrevi (161–365) va havola posti (297).
+
+**Qarorlar:**
+1. Kuniga ko'pi bilan 2 post + kun ora progrev (progrev endi kun ora chiqadi, oxirgi 3 kunda har kuni). Post kam bo'lsa — har biri ko'proq ko'riladi (noyabr: haftasiga 3 post → 4 500).
+2. Dumaloq video — eng kuchli format. 12:00 slotga jamoadan video kelishi muhim; 09:00 postlarning birini haftada 2 marta dumaloq video yoki real rasm (ombor, kapsula, fura) bilan almashtirish.
+3. Matn: sir/savol bilan boshlash ("Brak panel chiqdi…", "Akalar, bir joyga ketyapmiz…"), real voqea va odam haqida. Umumiy bilim postlari va bir xil shablon — kam ko'riladi.
+
 ## 2026-12-08 (yozuv qarori)
 
 **Yozuv so'rovnomasi** (6-dek, 47 ovoz, obunachining 2,6%): kirill 60%, lotin 40% → kanal **kirillga** o'tdi (`navbat/yozuv.txt` = `kiril`). Postlar navbatda lotinda yoziladi, `poster.py` kanalga chiqarishda `kiril.py` bilan o'giradi (brendlar, MPPT kabi qisqartmalar lotinda qoladi). Lotinga qaytarish: `yozuv.txt` ga `lotin` yozish.

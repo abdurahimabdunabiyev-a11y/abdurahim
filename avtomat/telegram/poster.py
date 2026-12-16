@@ -276,6 +276,10 @@ def cmd_progrev():
     q = load(BASE / "navbat" / f"{today:%Y-%m-%d}.json", {"slots": []})
     if any("Xitoy safari" in (s.get("text") or "") for s in q["slots"]):
         print("bugun navbatda Xitoy safari posti bor — progrev o'tkazildi"); return
+    # Auditoriya tahlili (16-dek): har kuni bir xil progrev ko'rishni 830 -> 160 ga tushirdi.
+    # Oxirgi 3 kungacha — kun ora chiqadi.
+    if n > 3 and today.toordinal() % 2 == 1 and "--majburiy" not in sys.argv:
+        print("bugun progrev yo'q (kun ora)"); return
     if n == 0:
         body = "<b>❗️ Bugun dekabrning oxirgi kuni</b>\n\nBarabanga ism tushishi uchun oxirgi imkoniyat. Bugun panel olgan mijoz ham ishtirokchi.\n\nTez orada g'oliblarni aniqlaymiz — kanalni kuzatib boring 🎲"
     elif n <= 3:
