@@ -313,14 +313,12 @@ def cmd_videosoroq():
     mavzu, gaplar, qanday = VIDEO_TZ[tur]
     if tur == "baraban":
         qanday += "\n\n🚛 Bugun yuk kelsa yoki ketsa — alohida qisqa video ham oling: fura fonida bitta gap (qaysi brend keldi / qaysi viloyatga ketdi)."
-    kun = "Bugungi" if "--bugun" in sys.argv else "Ertangi"
-    gap = "\n".join(f"• {g}" for g in gaplar)
-    text = (f"🎥 <b>{kun} dumaloq video — {day.day}-{OYLAR[day.month]}</b>\n\n"
-            f"@bro_umka Umid aka, @ashirov0414 G'olib aka, assalomu alaykum 👋\n\n"
-            f"<b>Mavzu:</b> {mavzu}\n\n<b>G'olib aka aytadi:</b>\n{gap}\n\n"
-            f"<b>Qanday olinadi:</b> {qanday}\n\n"
-            f"⏱ 20–40 soniya, Telegram'da dumaloq video bilan.\n"
-            f"✅ Tayyor bo'lsa, 12:00 gacha shu chatga tashlang.")
+    kun = "Bugun" if "--bugun" in sys.argv else "Ertaga"
+    gap = gaplar[0].strip('"')
+    text = (f"Umid aka, G'olib aka, assalomu alaykum 👋 @bro_umka @ashirov0414\n\n"
+            f"{kun} kanalga dumaloq video kerak: <b>{mavzu}</b>\n\n"
+            f"G'olib aka shunaqa bir-ikki gap aytsa bo'ldi: \"{gap}\"\n\n"
+            f"20–40 soniya yetadi. 12:00 gacha shu yerga tashlab yuborsangiz 🙏")
     if DRY:
         print(text); return
     r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text, "parse_mode": "HTML"})
@@ -328,6 +326,64 @@ def cmd_videosoroq():
     if r.get("ok"):
         sent.append(str(day)); save(sent_p, sent)
 
+
+
+JAMOA = {"bro_umka": "Umid aka", "ashirov0414": "G'olib aka"}
+
+
+def _bugun_dumaloq_bor(today):
+    """Kanalda bugun dumaloq video chiqqanmi (t.me/s sahifasidan)."""
+    import re
+    page = channel_html()
+    for blk in page.split("tgme_widget_message_wrap")[1:]:
+        t = re.search(r'datetime="([^"]+)"', blk)
+        if t and ("video_note" in blk or "roundvideo" in blk):
+            d = datetime.datetime.fromisoformat(t.group(1)).astimezone(TZ).date()
+            if d == today:
+                return True
+    return False
+
+
+def cmd_videoeslat():
+    """poster.py videoeslat 1|2 — dumaloq video kelmagan bo'lsa eslatadi.
+    1: guruhda qisqa eslatma. 2: har biriga lichkada (bot bilan /start qilgan bo'lsa), bo'lmasa guruhda yana bir marta."""
+    bosqich = sys.argv[2] if len(sys.argv) > 2 else "1"
+    today = datetime.datetime.now(TZ).date()
+    if today.weekday() == 6:
+        print("yakshanba — eslatma yo'q"); return
+    st_p = BASE / "navbat" / "videoeslat.json"
+    st = load(st_p, {})
+    done = st.setdefault(str(today), [])
+    if bosqich in done:
+        print("bu bosqich bugun bo'lgan"); return
+    if _bugun_dumaloq_bor(today):
+        print("bugun kanalda dumaloq video bor — eslatma kerak emas"); return
+    ids_p = BASE / "navbat" / "jamoa_id.json"
+    ids = load(ids_p, {})
+    up = api("getUpdates", {"timeout": 0, "limit": 100})  # offset'siz — hech narsani tasdiqlamaydi
+    for u in up.get("result", []):
+        f = ((u.get("message") or u.get("edited_message") or {}).get("from") or {})
+        if f.get("username") in JAMOA:
+            ids[f["username"]] = f["id"]
+    if DRY:
+        print("[DRY] eslatma", bosqich, ids); return
+    ok_dm = []
+    if bosqich == "2":
+        for un, nom in JAMOA.items():
+            if un in ids:
+                r = api("sendMessage", {"chat_id": ids[un], "text": f"{nom}, assalomu alaykum 🙂 Bugungi dumaloq video kerak edi. Guruhga tashlab bera olasizmi? 20 soniyalik bo'lsa ham yetadi 🙏"})
+                if r.get("ok"):
+                    ok_dm.append(un)
+        print("lichka:", ok_dm or "hech kimga (bot bilan /start qilinmagan)")
+    if bosqich == "1":
+        text = "@bro_umka @ashirov0414 akalar, bugungi video hali yo'q 🙂 Iloji bo'lsa tashlab yuboringlar, kanalga qo'yamiz 🙏"
+    else:
+        qolgan = [un for un in JAMOA if un not in ok_dm]
+        text = None if not qolgan else " ".join("@" + u for u in qolgan) + " akalar, video kutyapmiz 🙏 Qisqa bo'lsa ham bo'ladi."
+    if text:
+        r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text})
+        print("guruh:", "OK" if r.get("ok") else r)
+    done.append(bosqich); save(st_p, st); save(ids_p, ids)
 
 def cmd_natija():
     """poster.py natija [message_id] — so'rovnomani yopadi (stopPoll) va ovozlarni chiqaradi.
@@ -415,5 +471,5 @@ if __name__ == "__main__":
     if not TOKEN and not DRY:
         sys.exit("TG_BOT_TOKEN o'rnatilmagan")
     {"due": cmd_due, "inbox": cmd_inbox, "check": cmd_check, "desc": cmd_desc, "del": cmd_del,
-     "videosoroq": cmd_videosoroq, "progrev": cmd_progrev, "natija": cmd_natija,
+     "videosoroq": cmd_videosoroq, "videoeslat": cmd_videoeslat, "progrev": cmd_progrev, "natija": cmd_natija,
      "statistika": cmd_statistika}[c]()
