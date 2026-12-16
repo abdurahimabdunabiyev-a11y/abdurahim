@@ -2,6 +2,14 @@
 
 Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika` va `poster.py natija` natijalaridan). Yangi xulosa — tepaga, sana bilan.
 
+> **DOIMIY FAOLLIK QOIDALARI (egasi 16-dekabrda kanalni auditoriyaga qarab mustaqil yuritish va faollikni oshirishni topshirdi — haftalik yozuvchi shunga amal qiladi):**
+> 1. Kuniga ko'pi bilan 2 post. Xitoy progrevi kun ora (poster.py o'zi hal qiladi).
+> 2. Birinchi qator — savol yoki real voqea ("Akalar, kecha brak panel olib kelishdi…"), umumiy "bilim" sarlavhasi emas. Mijoz voqeasini o'ylab topma — "ko'p uchraydigan holat" deb yoz.
+> 3. Har post oxirida bitta oson harakat: izohga 1 so'z, reaksiya yoki so'rovnoma.
+> 4. Bir xil shablonni ketma-ket ishlatma. Haftada 3–4 poll, 1 tasi auditoriyani o'rganish uchun.
+> 5. Real rasm (foto_baza/, rasmlar/) bo'lsa — haftada 2 post rasm bilan. Dumaloq video eng kuchli format — 12:00 slot jamoa videosi uchun.
+> 6. Har shanba: o'tgan haftadagi qarorlar ishladimi — raqam bilan tekshir, ishlamasa o'zgartir va sababini shu faylga yoz.
+
 ## 2026-12-16 — 120 post tahlili (may–dekabr)
 
 **Ko'rish keskin tushdi:** 2-noyabr haftasi o'rtacha 4 560 → 30-noyabr 837 → 7-dekabr 484 → 14-dekabr 322 (bugungi progrev 161).
