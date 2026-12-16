@@ -2,8 +2,9 @@
  "slots": [
   {
    "time": "09:00",
-   "type": "text",
-   "text": "<b>🛠 Montaj maktabi: MC4 ulagichdagi 3 ta xato</b>\n\nAkalar, stansiya yonib ketsa, ko'pincha sabab panel emas — kichkina MC4 ulagich.\n\n<b>1. Ombir bilan siqish.</b> Kontaktni oddiy ombir bilan ezsangiz, sim bo'sh qoladi, qiziydi. Faqat maxsus MC4 siqgich (krimper) bilan.\n\n<b>2. Har xil brend ulagich.</b> Bir tomoni bir firma, ikkinchisi boshqa — tashqaridan mos keladi, ichi mos emas. Ikki tomon bir xil bo'lsin.\n\n<b>3. Chiq etmaguncha.</b> Ulagich \"chiq\" etib qulflanmasa, shamolda bo'shab qoladi.\n\nXulosa: arzon ulagich va ombir uchun butun tomni xavfga qo'ymang.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+   "type": "photo",
+   "text": "<b>🛠 Montaj maktabi: MC4 ulagichdagi 3 ta xato</b>\n\nAkalar, stansiya yonib ketsa, ko'pincha sabab panel emas — kichkina MC4 ulagich.\n\n<b>1. Ombir bilan siqish.</b> Kontaktni oddiy ombir bilan ezsangiz, sim bo'sh qoladi, qiziydi. Faqat maxsus MC4 siqgich (krimper) bilan.\n\n<b>2. Har xil brend ulagich.</b> Bir tomoni bir firma, ikkinchisi boshqa — tashqaridan mos keladi, ichi mos emas. Ikki tomon bir xil bo'lsin.\n\n<b>3. Chiq etmaguncha.</b> Ulagich \"chiq\" etib qulflanmasa, shamolda bo'shab qoladi.\n\nXulosa: arzon ulagich va ombir uchun butun tomni xavfga qo'ymang.\n\nPremium Solar — quyosh paneli ulgurji ombori",
+   "image": "rasmlar/2026-12-17_mc4.jpg"
   },
   {
    "time": "12:00",

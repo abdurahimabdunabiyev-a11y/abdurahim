@@ -1,0 +1,16 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-22_qish_montaj.jpg",
+   "text": "<b>❄️ Qishda montaj: 4 ta qoida</b>\n\nAkalar, o'tgan hafta so'radik — ko'pchilik qishda ham ishlayapti. Mana sovuqda e'tibor beradigan joylar:\n\n<b>1. Tom muzlagan bo'lsa — chiqmang.</b> Ertalab qirov eriguncha kuting. Strahovka (kamar) shart.\n<b>2. Kabel sovuqda qattiq bo'ladi.</b> Keskin bukmang, ulagichni shoshmasdan, \"chiq\" etguncha ulang.\n<b>3. Kun qisqa.</b> Ishni ertalab boshlang, kabel ulashni qorong'ida qoldirmang.\n<b>4. Qor yuki.</b> Konstruksiya mahkam bo'lsin — qor panel ustida og'irlik qiladi.\n\nPanel qishda ham ishlaydi — u issiqdan emas, yorug'likdan tok oladi.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  }
+ ]
+}

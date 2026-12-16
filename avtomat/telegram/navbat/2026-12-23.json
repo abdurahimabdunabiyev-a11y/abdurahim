@@ -1,0 +1,27 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-23_invertor.jpg",
+   "text": "<b>⚡️ Qaysi invertor: on-grid, off-grid yoki gibrid?</b>\n\nAkalar, mijoz \"invertor kerak\" deydi — lekin qaysi biri? Oddiy qilib:\n\n<b>On-grid</b> — tarmoqqa ulanadi. Akkumulyatorsiz. Tok o'chsa, stansiya ham to'xtaydi. Eng arzon yo'l.\n\n<b>Off-grid</b> — tarmoq yo'q joy uchun (dala, uzoq hovli). Akkumulyator bilan ishlaydi.\n\n<b>Gibrid</b> — ikkalasini qiladi: tarmoqdan ham, akkumulyatordan ham. Tok tez-tez o'chadigan joyga eng qulayi.\n\nMijozdan bitta savol so'rang: \"Sizda tok ko'p o'chadimi?\" Javobiga qarab tanlash osonlashadi.\n\nOmborda: Deye, FoxESS, SolaX.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, mijozlaringiz ko'proq qaysi invertorni so'raydi?",
+   "options": [
+    "On-grid",
+    "Gibrid",
+    "Off-grid",
+    "Mijoz farqini bilmaydi 🙂"
+   ]
+  }
+ ]
+}

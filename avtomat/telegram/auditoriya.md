@@ -2,6 +2,8 @@
 
 Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika` va `poster.py natija` natijalaridan). Yangi xulosa — tepaga, sana bilan.
 
+> **DIQQAT (16-dek):** 22–31-dekabr navbati egasining topshirig'i bilan oldindan yozilgan (har kuni 09:00 rasmli post, rasmlar/2026-12-XX_*.jpg). Haftalik yozuvchi bu fayllarni QAYTA YOZMASIN — faqat rasm yo'q bo'lsa qo'shsin. Keyingi yozish — 2027-yil 1-yanvardan.
+
 > **DOIMIY FAOLLIK QOIDALARI (egasi 16-dekabrda kanalni auditoriyaga qarab mustaqil yuritish va faollikni oshirishni topshirdi — haftalik yozuvchi shunga amal qiladi):**
 > 1. Kuniga ko'pi bilan 2 post. Xitoy progrevi kun ora (poster.py o'zi hal qiladi).
 > 2. Birinchi qator — savol yoki real voqea ("Akalar, kecha brak panel olib kelishdi…"), umumiy "bilim" sarlavhasi emas. Mijoz voqeasini o'ylab topma — "ko'p uchraydigan holat" deb yoz.

@@ -1,0 +1,28 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-25_mijoz.jpg",
+   "text": "<b>💬 Mijoz \"qimmat ekan\" desa nima deysiz?</b>\n\nAkalar, bu gapni har bir usta eshitgan. Ko'p uchraydigan holat: usta narxni aytadi, mijoz \"o'ylab ko'raman\" deydi va qaytmaydi.\n\nShunday qilib ko'ring:\n\n<b>1. Avval hisobni so'rang.</b> \"Oyiga tokka qancha to'laysiz?\" — raqamni o'zi aytsin.\n<b>2. Solishtiring.</b> Stansiya shu to'lovning qancha qismini yopishini ko'rsating.\n<b>3. Arzon variantning farqini ayting.</b> Kafolati yo'q panel arzon, lekin buzilsa — almashtirib beradigan odam yo'q.\n\nMijoz narxni emas, foydani ko'rsa — qaror tezroq bo'ladi.\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, mijoz eng ko'p nima deydi?",
+   "options": [
+    "Qimmat ekan",
+    "O'ylab ko'raman",
+    "Qishda ishlaydimi?",
+    "Necha yilda o'zini oqlaydi?",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

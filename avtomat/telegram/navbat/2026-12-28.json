@@ -1,0 +1,22 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "image": "rasmlar/2026-12-28_hafta.jpg",
+   "text": "<b>📌 Hafta xulosasi</b>\n\nAkalar, bu hafta kanalda:\n\n• <b>Qishda montaj</b> — muzlagan tomga chiqmang, kabelni keskin bukmang.\n• <b>Invertor</b> — on-grid arzon, gibrid tok o'chadigan joyga, off-grid tarmoq yo'q joyga.\n• <b>Akkumulyator</b> — tok o'chmasa shart emas.\n• <b>Mijoz \"qimmat\" desa</b> — avval uning oylik tok hisobini so'rang.\n• <b>Original panel</b> — etiketka, seriya raqami, hujjat.\n\nBugun yakshanba, omborimiz dam oladi. Dushanbadan kutamiz!\n\nPremium Solar — quyosh paneli ulgurji ombori"
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, 2027-yilda kanalda nimani ko'proq ko'rmoqchisiz?",
+   "options": [
+    "Narx yangiliklari",
+    "Montaj darslari",
+    "Dumaloq videolar: ombor, yuk",
+    "Xitoy zavodlaridan videolar",
+    "Mijoz topish bo'yicha maslahat"
+   ]
+  }
+ ]
+}
