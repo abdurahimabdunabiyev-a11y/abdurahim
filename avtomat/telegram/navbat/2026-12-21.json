@@ -1,0 +1,22 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "text": "<b>📌 Hafta xulosasi</b>\n\nAkalar, bu hafta kanalda:\n\n• <b>MC4 ulagich</b> — ombir bilan siqmang, ikki tomon bir xil brend bo'lsin.\n• <b>Ombor</b> — Jinko, LONGi, ERA, Trina, Ronma panellari; Deye, FoxESS, SolaX invertorlari.\n• <b>Narx</b> — Xitoyda biroz bo'shashdi, lekin aprelgacha yana ko'tarilishi mumkin.\n• <b>Xitoy safari</b> — 10 kishi, g'oliblar dekabr oxirida.\n\nBugun yakshanba, omborimiz dam oladi. Dushanbadan yana kutamiz!\n\nPremium Solar — quyosh paneli ulgurji ombori",
+   "image": "rasmlar/2026-12-21_hafta.jpg"
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, keyingi hafta kanalda nima haqida gaplashamiz?",
+   "options": [
+    "Invertorni to'g'ri tanlash",
+    "Akkumulyator: kerakmi, kerakmasmi",
+    "Mijozga narxni qanday tushuntirish",
+    "Qishda montaj qilish",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

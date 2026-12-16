@@ -1,0 +1,29 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "photo",
+   "text": "<b>🛠 Montaj maktabi: MC4 ulagichdagi 3 ta xato</b>\n\nAkalar, stansiya yonib ketsa, ko'pincha sabab panel emas — kichkina MC4 ulagich.\n\n<b>1. Ombir bilan siqish.</b> Kontaktni oddiy ombir bilan ezsangiz, sim bo'sh qoladi, qiziydi. Faqat maxsus MC4 siqgich (krimper) bilan.\n\n<b>2. Har xil brend ulagich.</b> Bir tomoni bir firma, ikkinchisi boshqa — tashqaridan mos keladi, ichi mos emas. Ikki tomon bir xil bo'lsin.\n\n<b>3. Chiq etmaguncha.</b> Ulagich \"chiq\" etib qulflanmasa, shamolda bo'shab qoladi.\n\nXulosa: arzon ulagich va ombir uchun butun tomni xavfga qo'ymang.\n\nPremium Solar — quyosh paneli ulgurji ombori",
+   "image": "rasmlar/2026-12-17_mc4.jpg"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, montajda eng ko'p qaysi joyda muammo chiqadi?",
+   "options": [
+    "MC4 ulagich va kabel",
+    "Invertor sozlash",
+    "Metall konstruksiya, mahkamlash",
+    "Yerga ulash (zazemleniye)",
+    "Mijoz bilan kelishuv",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}
