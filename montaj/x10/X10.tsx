@@ -21,19 +21,20 @@ const seq = (s: number, e: number) => ({ from: f(s), durationInFrames: Math.max(
 // 50/50: pastda B-roll, tepada spiker
 const SPLITS: { s: number; e: number; clips: { src: string; s: number; e: number; trim?: number }[] }[] = [
   { s: 7.73, e: 11.26, clips: [{ src: "b28000.mp4", s: 7.73, e: 11.26, trim: 0.5 }] },
-  { s: 13.3, e: 18.42, clips: [{ src: "own68.mp4", s: 13.3, e: 15.95, trim: 2.5 }, { src: "own69.mp4", s: 15.95, e: 18.42, trim: 1.0 }] },
-  { s: 31.3, e: 35.7, clips: [{ src: "b4204.mp4", s: 31.3, e: 33.5 }, { src: "b20806.mp4", s: 33.5, e: 35.7, trim: 1 }] },
+  { s: 13.3, e: 19.5, clips: [{ src: "own68.mp4", s: 13.3, e: 15.95, trim: 2.5 }, { src: "own69.mp4", s: 15.95, e: 19.5, trim: 0.5 }] },
+  { s: 32.5, e: 36.84, clips: [{ src: "b4204.mp4", s: 32.5, e: 34.6 }, { src: "b20806.mp4", s: 34.6, e: 36.84, trim: 1 }] },
 ];
 // To'liq ekran B-roll
-const FULL: { src: string; s: number; e: number; trim?: number; dim?: number }[] = [
+const FULL: { src: string; s: number; e: number; trim?: number; dim?: number; top?: boolean }[] = [
   { src: "b20107.mp4", s: 3.27, e: 4.62, trim: 1, dim: 0.15 },
-  { src: "b47257.mp4", s: 38.54, e: 42.7, dim: 0.25 },
-  { src: "b46623.mp4", s: 42.7, e: 45.52, trim: 2, dim: 0.25 },
-  { src: "b31089.mp4", s: 45.52, e: 46.75, trim: 2, dim: 0.2 },
-  { src: "b4108.mp4", s: 46.75, e: 48.0, trim: 1, dim: 0.25 },
+  { src: "bar1.mp4", s: 25.25, e: 29.72, top: true },
+  { src: "b47257.mp4", s: 37.92, e: 42.3, dim: 0.25 },
+  { src: "b46623.mp4", s: 42.3, e: 45.0, trim: 2, dim: 0.25 },
+  { src: "b31089.mp4", s: 45.0, e: 46.2, trim: 2, dim: 0.2 },
+  { src: "b4108.mp4", s: 46.2, e: 47.43, trim: 1, dim: 0.25 },
 ];
 // Kamera zoom nuqtalari (kesishlar + uzun gaplar ichidagi urg'u)
-const SHOTS = [...cutsData.cuts, 20.8, 24.9, 28.6, 50.4].sort((a, b) => a - b);
+const SHOTS = [...cutsData.cuts, 21.9, 23.4, 29.75, 48.75, 54.1].sort((a, b) => a - b);
 
 const splitAmt = (t: number) => {
   for (const sp of SPLITS) {
@@ -106,7 +107,7 @@ const FullBroll: React.FC<{ c: (typeof FULL)[number] }> = ({ c }) => {
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <Video src={staticFile(c.src)} muted trimBefore={f(c.trim ?? 0)} objectFit="cover" style={{ width: W, height: H, transform: `scale(${sc})` }} />
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,${c.dim ?? 0.2}) 50%, rgba(0,0,0,0) 75%)` }} />
+      <AbsoluteFill style={{ background: c.top ? "linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.25) 30%, rgba(0,0,0,0) 45%)" : `linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,${c.dim ?? 0.2}) 50%, rgba(0,0,0,0) 75%)` }} />
       <AbsoluteFill style={{ background: "#fff", opacity: flash }} />
     </AbsoluteFill>
   );
@@ -194,10 +195,11 @@ export const SEAMS: [number, number, string][] = [
   [7.95, 9.95, "avval va’da qilganimizdek"],
   [9.97, 11.2, "5 kishini Xitoyga"],
   [13.55, 15.93, "5 tasi — eng ko‘p panel olgan mijoz"],
-  [15.97, 18.35, "5 tasi — 1 dona olgan mijoz"],
-  [31.4, 32.72, "yanvar boshida"],
-  [32.74, 34.3, "Premium Solar bilan birga"],
-  [34.32, 35.62, "Xitoyga yo‘l olasiz"],
+  [15.97, 18.5, "5 tasi — 1 dona olgan mijoz"],
+  [18.52, 19.45, "o‘yinda ishtirok etadi"],
+  [32.55, 33.7, "yanvar boshida"],
+  [33.72, 35.35, "Premium Solar bilan birga"],
+  [35.37, 36.8, "Xitoyga yo‘l olasiz"],
 ];
 
 export const BLOCKS: Block[] = [
@@ -212,24 +214,24 @@ export const BLOCKS: Block[] = [
   { s: 11.28, e: 12.45, line: [["Hozir", 11.56], ["bu", 11.92], ["imkoniyat", 12.02]] },
   { s: 12.45, e: 13.3, big: ["10 kishiga", 12.5], after: ["yetdi", 13.12] },
   // buning uchun
-  { s: 18.44, e: 20.8, line: [["Buning", 18.68], ["uchun", 18.88], ["Premium", 19.14], ["Solar’ga", 19.38], ["murojaat", 20.2], ["qilib", 20.52]] },
-  { s: 20.8, e: 22.3, big: ["1 dona", 20.82], sub: [["bo‘lsa", 21.14], ["ham", 21.3], ["panel", 21.52], ["olsangiz", 21.92]] },
-  { s: 22.3, e: 24.9, line: [["ismingiz", 22.6], ["va", 23.12], ["telefon", 23.28], ["raqamingiz", 23.46], ["yozilib", 24.2]] },
-  { s: 24.9, e: 26.18, big: ["baraban", 25.1], sub: [["ichiga", 25.64], ["solinadi", 25.96]] },
-  { s: 26.2, e: 28.58, tag: ["dekabr oxirida", 26.5], big: ["o‘yin o‘ynaladi", 27.86] },
-  { s: 28.6, e: 31.3, line: [["Sizning", 29.5], ["ismingiz", 29.98], ["va", 30.22], ["raqamingiz", 30.5], ["chiqsa", 31.04]] },
+  { s: 19.56, e: 21.9, line: [["Buning", 19.8], ["uchun", 20.04], ["Premium", 20.28], ["Solar’ga", 20.5], ["murojaat", 21.32], ["qilib", 21.64]] },
+  { s: 21.9, e: 23.4, big: ["1 dona", 21.94], sub: [["bo‘lsa", 22.26], ["ham", 22.4], ["panel", 22.66], ["olsangiz", 23.1]] },
+  { s: 23.4, e: 25.25, line: [["ismingiz,", 23.68], ["telefon", 24.26], ["raqamingiz", 24.48], ["yozilib", 25.1]] },
+  { s: 25.25, e: 27.32, top: 300, big: ["baraban", 26.2], sub: [["ichiga", 26.74], ["solinadi", 27.06]] },
+  { s: 27.32, e: 29.72, top: 300, tag: ["dekabr oxirida", 27.54], big: ["o‘yin o‘ynaladi", 28.96] },
+  { s: 29.75, e: 32.5, line: [["Sizning", 30.84], ["ismingiz", 31.08], ["va", 31.32], ["raqamingiz", 31.62], ["chiqsa", 32.14]] },
   // Xitoyda nima qilamiz
-  { s: 35.77, e: 37.6, line: [["Biz", 36.02], ["o‘z", 36.2], ["mijozlarimiz", 36.6], ["bilan", 37.34]] },
-  { s: 37.6, e: 38.52, big: ["Xitoyda", 37.72], sub: [["nima", 38.12], ["qilamiz?", 38.32]] },
-  { s: 38.56, e: 42.7, top: 800, line: [["Xitoyning", 38.78], ["gigant", 39.14], ["kompaniyalari", 39.54]], pills: [["LONGi", 40.36], ["Deye", 40.9], ["Ronma", 41.32]], sub: [["zavodlariga", 41.56], ["tashrif", 42.26], ["buyuramiz", 42.5]] },
-  { s: 42.72, e: 45.5, top: 820, line: [["qanday", 43.08], ["ishlab", 43.42], ["chiqarishini", 43.82]], big: ["noldan yuzgacha", 44.26], after: ["ko‘ramiz", 45.2] },
-  { s: 45.54, e: 47.98, top: 820, line: [["Undan", 45.9], ["tashqari", 46.18], ["Xitoyda", 46.66]], big: ["maroqli dam olamiz", 47.1] },
+  { s: 36.88, e: 37.92, big: ["Xitoyda", 36.98], sub: [["nima", 37.36], ["qilamiz?", 37.6]] },
+  { s: 37.94, e: 42.3, top: 800, line: [["Xitoyning", 38.02], ["gigant", 38.38], ["kompaniyalari", 38.8]], pills: [["LONGi", 39.6], ["Deye", 40.14], ["Ronma", 40.58]], sub: [["zavodlariga", 40.8], ["tashrif", 41.5], ["buyuramiz", 41.94]] },
+  { s: 42.32, e: 45.0, top: 820, line: [["qanday", 42.32], ["ishlab", 42.72], ["chiqarishini", 43.08]], big: ["0 dan 100 gacha", 43.42], after: ["ko‘ramiz", 44.36] },
+  { s: 45.0, e: 47.43, top: 820, line: [["Undan", 45.16], ["tashqari", 45.44], ["Xitoyda", 45.82]], big: ["maroqli dam olamiz", 46.34] },
   // xarajat
-  { s: 48.0, e: 50.4, line: [["Va", 48.22], ["bu", 48.38], ["barcha", 48.48], ["xarajatlarni", 48.88]] },
-  { s: 50.4, e: 52.88, line: [["Premium", 50.48], ["Solar", 50.78]], big: ["o‘z yonidan", 51.68], after: ["qoplab beradi", 52.4] },
+  { s: 47.45, e: 48.75, line: [["Va", 47.46], ["bu", 47.64], ["barcha", 47.74], ["xarajatlarni", 48.1]] },
+  { s: 48.75, e: 51.25, line: [["Premium", 48.8], ["Solar", 49.14]], big: ["o‘z yonidan", 50.06], after: ["qoplab beradi", 50.88] },
   // yakun
-  { s: 52.9, e: 55.66, big: ["Vaqt oz qoldi", 53.2], sub: [["imkoniyatni", 54.4], ["qo‘ldan", 55.04], ["boy", 55.4], ["bermang", 55.56]] },
-  { s: 55.7, e: TOTAL, line: [["Menejerlarimiz", 55.98], ["bog‘lanib,", 56.6], ["batafsil", 57.32], ["ma’lumot", 57.88], ["berishadi", 58.3]], after: ["@premiumsolar.uz", 56.9] },
+  { s: 51.3, e: 54.1, big: ["Vaqt oz qoldi", 51.56], sub: [["imkoniyatni", 52.78], ["qo‘ldan", 53.44], ["boy", 53.8], ["bermang", 53.9]] },
+  { s: 54.12, e: 56.4, line: [["pastdagi", 54.36], ["tugma", 54.76], ["orqali", 55.1]], after: ["raqamingizni qoldiring ↓", 55.45] },
+  { s: 56.42, e: TOTAL, line: [["Menejerlarimiz", 56.68], ["siz", 57.2], ["bilan", 57.32], ["bog‘lanib,", 57.54], ["batafsil", 57.92], ["ma’lumot", 58.5], ["berishadi", 59.0]], after: ["@premiumsolar.uz", 57.6] },
 ];
 
 export const X10: React.FC = () => {

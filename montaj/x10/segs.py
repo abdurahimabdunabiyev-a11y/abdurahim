@@ -1,6 +1,6 @@
 import subprocess,re,json,sys
 # (fayl, boshi, oxiri)
-RAW=[("hook",0.95,5.60),("main",5.12,8.20),("main",16.06,27.12),("main",28.62,46.12),("main",46.55,60.26),("main",61.10,65.16),("main",71.10,73.88),("main",76.10,79.0)]
+RAW=[("hook",0.95,5.60),("main",5.12,8.20),("main",16.06,28.40),("main",28.62,46.12),("main",48.42,59.20),("main",61.10,65.16),("main",71.10,79.0)]
 def sil(wav):
     o=subprocess.run(["ffmpeg","-i",wav,"-af","silencedetect=n=-35dB:d=0.28","-f","null","-"],capture_output=True,text=True).stderr
     s=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",o)];e=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",o)]
