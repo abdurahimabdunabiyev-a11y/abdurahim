@@ -170,7 +170,7 @@ def wait_next(max_min=75):
 
 
 IZOH_GAP = "💬 Savolingiz bo'lsa — izohda yozing, javob beramiz 👇"
-FUTER = "Premium Solar — quyosh paneli ulgurji ombori"
+FUTER = "Premium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
 
 
 def izoh_chaqiruv(slot):
@@ -247,13 +247,13 @@ VIDEO_TZ = {
     "yuk": ("Yuk keldi / yuk ketdi 🚛",
             ["Keldi bo'lsa: \"Fura keldi — [brend], [nechta panel yoki palet].\"",
              "Ketdi bo'lsa: \"Yuk [qaysi viloyatga] ketdi.\" (mijoz ismi — faqat roziligi bilan)",
-             "\"Nalichie bor — 📞 +998 78 113 88 33\""],
+             "\"Nalichie bor — 📞 +998 78-113-88-33\""],
             "Fura eshigi ochilayotganda yoki yuklash jarayoni fonida, G'olib aka old planda. Bugun yuk bo'lmasa — bu videoni o'tkazib yuboring."),
 }
 
 
 BARABAN_OXIRI = datetime.date(2026, 12, 31)
-TEL = "📞 +998 78 113 88 33"
+TEL = "📞 +998 78-113-88-33"
 PROGREV = [
     "<b>⏳ Dekabr tugashiga {n} kun qoldi</b>\n\nBaraban kun sayin to'lib boryapti 🎲 Bugun ham panel olgan mijozlarimizning ismini tashladik.\n\nBitta panel olsangiz ham — ismingiz barabanda. Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz ✈️",
     "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\nEndi 5 emas, <b>10 kishi</b> boradi: 5 tasi — eng ko'p panel olganlar, 5 tasi — barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
@@ -306,7 +306,7 @@ def cmd_progrev():
         pool = list(pool)
         body = PROGREV[pool[today.toordinal() % len(pool)]].format(n=n)
 
-    text = yoz(f"{body}\n\n{TEL}\n\nPremium Solar — quyosh paneli ulgurji ombori")
+    text = yoz(f"{body}\n\n{FUTER}")
     if DRY:
         print(text); return
     r = api("sendMessage", {"chat_id": CHANNEL, "text": text, "parse_mode": "HTML"})
