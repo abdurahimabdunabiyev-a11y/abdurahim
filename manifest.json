@@ -1,5 +1,5 @@
 {
- "yangilangan": "2026-12-17T14:13+05:00",
+ "yangilangan": "2026-12-17T14:14+05:00",
  "hafta": "2026-12-18 — 2026-12-24",
  "videolar": [
   {
@@ -61,6 +61,21 @@
    "vaqt": "20:00",
    "tavsif": "Yigit omborda: 'Siz so'radingiz — biz 3 fura olib keldik', LONGi Hi-MO 7 panellari bilan to'la ombor ko'rsatiladi; pastdagi tugmaga chaqiriq.",
    "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-19-pm.mp4"
+  },
+  {
+   "sana": "2026-12-20",
+   "slot": "am",
+   "fayl": "2026-12-20-am.mp4",
+   "papka": "KONTENT",
+   "asl_nom": "1_3.mp4",
+   "msg_id": 1603,
+   "davomiylik_s": 28.9,
+   "hajm_mb": 55.1,
+   "olcham": "1080x1920",
+   "vertikal": true,
+   "vaqt": "09:00",
+   "tavsif": "Qum mavzusidagi qisqa versiya: neftdan keyin eng ko'p ishlatiladigan resurs qum, Hindiston va Dubay misollari, oxirida quyosh paneli shishasi va @premiumsolar.uz.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-20-am.mp4"
   }
  ]
 }
