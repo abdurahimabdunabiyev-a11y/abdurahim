@@ -1,5 +1,21 @@
 {
  "yangilangan": "2026-12-17T14:13+05:00",
  "hafta": "2026-12-18 — 2026-12-24",
- "videolar": []
+ "videolar": [
+  {
+   "sana": "2026-12-18",
+   "slot": "am",
+   "fayl": "2026-12-18-am.mp4",
+   "papka": "KONTENT",
+   "asl_nom": "1 11.mp4",
+   "msg_id": 431,
+   "davomiylik_s": 53.2,
+   "hajm_mb": 88.3,
+   "olcham": "1080x1920",
+   "vertikal": true,
+   "vaqt": "09:00",
+   "tavsif": "Spiker ofisda: korxona yiliga elektrga qancha pul sarflashi va tomga quyosh paneli o'rnatilsa kunduzgi elektrni panel berishi haqida; panel montaji kadrlari bilan.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-18-am.mp4"
+  }
+ ]
 }
