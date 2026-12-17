@@ -1,5 +1,5 @@
 {
- "yangilangan": "2026-12-17T14:14+05:00",
+ "yangilangan": "2026-12-17T14:15+05:00",
  "hafta": "2026-12-18 — 2026-12-24",
  "videolar": [
   {
@@ -151,6 +151,21 @@
    "vaqt": "20:00",
    "tavsif": "'Ustanovkachilar diqqatiga': ombordagi LONGi Hi-MO 7 panellari ko'rsatiladi, har bir panel hujjati bilan berilishi haqida.",
    "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-22-pm.mp4"
+  },
+  {
+   "sana": "2026-12-23",
+   "slot": "am",
+   "fayl": "2026-12-23-am.mp4",
+   "papka": "KONTENT",
+   "asl_nom": "IMG_8103.MP4",
+   "msg_id": 1036,
+   "davomiylik_s": 74.5,
+   "hajm_mb": 3.7,
+   "olcham": "720x1280",
+   "vertikal": true,
+   "vaqt": "09:00",
+   "tavsif": "Animatsion rolik: Nikola Tesla va Niagara (1896) orqali tekin elektr g'oyasi, bugun quyosh panellari biznesga beradigan foyda va O'zbekiston quyoshga o'tayotgani haqida.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-23-am.mp4"
   }
  ]
 }
