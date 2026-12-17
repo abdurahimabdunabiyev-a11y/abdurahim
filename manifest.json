@@ -136,6 +136,21 @@
    "vaqt": "09:00",
    "tavsif": "Ofisdagi hazil sahna: jamoa a'zolari bir-biridan avtomobil raqami harflarini so'rab, raqamni topishga urinadi.",
    "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-22-am.mp4"
+  },
+  {
+   "sana": "2026-12-22",
+   "slot": "pm",
+   "fayl": "2026-12-22-pm.mp4",
+   "papka": "TARGET KR",
+   "asl_nom": "IMG_8729.MOV",
+   "msg_id": 1392,
+   "davomiylik_s": 39.1,
+   "hajm_mb": 59.8,
+   "olcham": "1080x1920",
+   "vertikal": true,
+   "vaqt": "20:00",
+   "tavsif": "'Ustanovkachilar diqqatiga': ombordagi LONGi Hi-MO 7 panellari ko'rsatiladi, har bir panel hujjati bilan berilishi haqida.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-22-pm.mp4"
   }
  ]
 }
