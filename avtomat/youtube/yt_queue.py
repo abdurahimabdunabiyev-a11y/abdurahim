@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""YouTube navbati: har kuni KONTENT (am) va TARGET KR (pm) topiklaridan bittadan ishlatilmagan video.
+"""YouTube navbati: har hafta KONTENT (am) va TARGET KR (pm) topiklaridan bittadan ishlatilmagan video.
 
   tanla --slot am|pm [--sana YYYY-MM-DD]   video tanlab yuklaydi, kerak bo'lsa ~90 MB gacha siqadi,
                                             kontakt-varaq va transkript chiqaradi (tavsif yozish uchun)
-  push --tavsif-am "..." --tavsif-pm "..."  yt-queue orphan shoxchasiga push, manifest.json, 2 kundan
-                                            eski videolarni o'chiradi, ishlatilgan.json ni yangilaydi
+  push --hafta YYYY-MM-DD --tavsif t.json   haftaning (dushanba–yakshanba) videolarini yt-queue orphan
+                                            shoxchasiga push qiladi, manifest.json yozadi, o'tgan kunlarni o'chiradi
 
 TG faqat o'qiladi (xabar yuborilmaydi). Sessiya: TG_SESSION=yt.
 """
@@ -18,6 +18,7 @@ import fayl_ol as F  # noqa: E402
 USED = REPO / "avtomat" / "youtube" / "ishlatilgan.json"
 WORK = pathlib.Path(os.environ.get("YT_WORK", "/tmp/ytq"))
 TOPIC = {"am": (15, "KONTENT"), "pm": (14, "TARGET KR")}
+VAQT = {"am": "09:00", "pm": "20:00"}
 RAW = "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/"
 MAX_TRY, MAX_DL = 3, 800e6        # har slotga 3 urinish; 800 MB dan katta fayl yuklanmaydi
 LIMIT, TARGET_MB = 100e6, 90
@@ -59,7 +60,7 @@ async def candidates(c, topic, u):
     if out:
         u["oxirgi_id"] = max(u.get("oxirgi_id", 0), max(m.id for m in out))
     known = {int(k) for k in u.get("vertikal_malum", [])}
-    out.sort(key=lambda m: (m.id not in known, -m.id))
+    out.sort(key=lambda m: (m.id not in known, F.info(m)[1] > LIMIT, -m.id))  # siqish shart bo'lmaganlari oldin
     return out
 
 
@@ -81,6 +82,8 @@ def sheet(src, dst, dur):
 async def cmd_tanla(a):
     sana, (topic, papka) = a.sana or today(), TOPIC[a.slot]
     WORK.mkdir(parents=True, exist_ok=True)
+    if (WORK / f"{sana}-{a.slot}.json").exists():
+        print(f"{sana}-{a.slot}: oldin tayyorlangan"); return
     u = load_used()
     c = await F.client()
     tried, best = 0, None
@@ -113,7 +116,8 @@ async def cmd_tanla(a):
     if not best:
         save_used(u); sys.exit(f"{papka}: mos video topilmadi")
     u["rad"].pop(best["key"], None)
-    save_used(u)
+    u["ishlatilgan"][best["key"]] = {"sana": sana, "slot": a.slot, "fayl": f"{sana}-{a.slot}.mp4", "asl_nom": best["name"]}
+    save_used(u)  # darhol band qilamiz: keyingi kun shu videoni qayta tanlamasin
     out = WORK / f"{sana}-{a.slot}.mp4"
     if best["size"] > LIMIT:
         print(f"  siqilmoqda ({F.human(best['size'])} → ~{TARGET_MB} MB)…", flush=True)
@@ -140,59 +144,71 @@ def git(*args, cwd, check=True):
     return r
 
 
+def push(q, msg, force=False):
+    git("add", "-A", cwd=q)
+    git("-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "--allow-empty", "-m", msg, cwd=q)
+    for attempt in range(4):
+        if git("push", "-q", *(["--force"] if force else []), "origin", "HEAD:yt-queue", cwd=q, check=False).returncode == 0:
+            return
+        subprocess.run(["sleep", str(2 ** (attempt + 1))])
+    sys.exit("yt-queue push bo'lmadi")
+
+
 def cmd_push(a):
-    sana = a.sana or today()
-    keep_from = (datetime.date.fromisoformat(sana) - datetime.timedelta(days=1)).isoformat()
+    """--hafta DUSHANBA: shu haftaning 14 ta videosini qo'shadi. O'tgan kunlar fayllari o'chiriladi.
+    Avval yangi orphan commit (force) — tarixda eski videolar to'planmaydi, keyin har video alohida push."""
+    d0 = datetime.date.fromisoformat(a.hafta)
+    kunlar = [(d0 + datetime.timedelta(days=k)).isoformat() for k in range(7)]
+    tav = json.loads(pathlib.Path(a.tavsif).read_text()) if a.tavsif else {}
+    keep_from = today()
     q = WORK / "queue"
     shutil.rmtree(q, ignore_errors=True); q.mkdir(parents=True)
     git("init", "-q", "-b", "yt-queue", cwd=q)
-    url = git("remote", "get-url", "origin", cwd=REPO).stdout.strip()
-    git("remote", "add", "origin", url, cwd=q)
+    git("remote", "add", "origin", git("remote", "get-url", "origin", cwd=REPO).stdout.strip(), cwd=q)
     old = {"videolar": []}
     if git("fetch", "-q", "--depth", "1", "origin", "yt-queue", cwd=q, check=False).returncode == 0:
         git("checkout", "-q", "FETCH_HEAD", "--", ".", cwd=q)
         if (q / "manifest.json").exists():
             old = json.loads((q / "manifest.json").read_text())
-    vids = [v for v in old.get("videolar", []) if v["sana"] >= keep_from and v["sana"] != sana]
-    u = load_used()
-    for slot, tav in (("am", a.tavsif_am), ("pm", a.tavsif_pm)):
-        mp = WORK / f"{sana}-{slot}.json"
-        if not mp.exists():
-            print(f"{sana}-{slot}: tayyor emas, o'tkazildi"); continue
-        m = json.loads(mp.read_text())
-        shutil.copy(WORK / m["fayl"], q / m["fayl"])
-        v = {k: m[k] for k in ("sana", "slot", "fayl", "papka", "asl_nom", "msg_id", "davomiylik_s", "hajm_mb", "olcham", "vertikal")}
-        v["tavsif"] = tav or ""
-        v["raw"] = RAW + m["fayl"]
-        vids.append(v)
-        u["ishlatilgan"][m["kalit"]] = {"sana": sana, "slot": slot, "fayl": m["fayl"], "asl_nom": m["asl_nom"]}
-    keepnames = {v["fayl"] for v in vids}
+    vids = old.get("videolar", [])
+    new = []
+    for sana in kunlar:
+        for slot in ("am", "pm"):
+            mp = WORK / f"{sana}-{slot}.json"
+            if not mp.exists():
+                print(f"{sana}-{slot}: tayyor emas"); continue
+            m = json.loads(mp.read_text())
+            v = {k: m[k] for k in ("sana", "slot", "fayl", "papka", "asl_nom", "msg_id", "davomiylik_s", "hajm_mb", "olcham", "vertikal")}
+            v["vaqt"] = VAQT[slot]
+            v["tavsif"] = tav.get(m["fayl"], "")
+            v["raw"] = RAW + m["fayl"]
+            new.append(v)
+    newf = {v["fayl"] for v in new}
+    vids = [v for v in vids if v["sana"] >= keep_from and v["fayl"] not in newf]
+    keep = {v["fayl"] for v in vids}
     for f in q.glob("*.mp4"):
-        if f.name not in keepnames:
+        if f.name not in keep:
             f.unlink()
-    vids.sort(key=lambda v: (v["sana"], v["slot"]))
-    man = {"yangilangan": datetime.datetime.now(F.TZ).isoformat(timespec="minutes"), "sana": sana, "videolar": vids}
-    (q / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
-    git("add", "-A", cwd=q)
-    git("-c", "user.name=Claude", "-c", "user.email=noreply@anthropic.com", "commit", "-q", "-m", f"YouTube navbati {sana}", cwd=q)
-    # Har safar bitta yangi orphan commit: shoxcha tarixida eski videolar to'planib qolmasin
-    for attempt in range(4):
-        if git("push", "-q", "--force", "origin", "yt-queue", cwd=q, check=False).returncode == 0:
-            break
-        subprocess.run(["sleep", str(2 ** (attempt + 1))])
-    else:
-        sys.exit("yt-queue push bo'lmadi")
-    save_used(u)
+
+    def manifest(lst):
+        lst = sorted(lst, key=lambda v: (v["sana"], v["slot"]))
+        (q / "manifest.json").write_text(json.dumps({"yangilangan": datetime.datetime.now(F.TZ).isoformat(timespec="minutes"),
+                                                     "hafta": f"{kunlar[0]} — {kunlar[-1]}", "videolar": lst}, ensure_ascii=False, indent=1))
+    manifest(vids)
+    push(q, f"YouTube navbati {kunlar[0]}", force=True)
+    for v in new:
+        shutil.copy(WORK / v["fayl"], q / v["fayl"])
+        vids.append(v); manifest(vids)
+        push(q, v["fayl"])
+        print("  push:", v["fayl"], flush=True)
     print(RAW + "manifest.json")
-    for v in vids:
-        print(f"  {v['fayl']}  {v['papka']} #{v['msg_id']}  {v['davomiylik_s']} s  {v['hajm_mb']} MB  {v['olcham']}")
 
 
 def main():
     p = argparse.ArgumentParser()
     s = p.add_subparsers(dest="cmd", required=True)
     t = s.add_parser("tanla"); t.add_argument("--slot", choices=["am", "pm"], required=True); t.add_argument("--sana")
-    u = s.add_parser("push"); u.add_argument("--sana"); u.add_argument("--tavsif-am"); u.add_argument("--tavsif-pm")
+    u = s.add_parser("push"); u.add_argument("--hafta", required=True); u.add_argument("--tavsif", help="JSON: {fayl: izoh}")
     a = p.parse_args()
     if a.cmd == "tanla":
         asyncio.run(cmd_tanla(a))

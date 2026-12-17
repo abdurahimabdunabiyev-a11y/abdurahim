@@ -232,7 +232,7 @@ async def fast_download(c, m, dst, workers, prog):
                 i = q.get_nowait()
                 for attempt in range(6):
                     try:
-                        r = await s.send(GetFileRequest(loc, offset=i * PART, limit=PART))
+                        r = await asyncio.wait_for(s.send(GetFileRequest(loc, offset=i * PART, limit=PART)), 60)
                         break
                     except Exception as e:
                         if attempt == 5:

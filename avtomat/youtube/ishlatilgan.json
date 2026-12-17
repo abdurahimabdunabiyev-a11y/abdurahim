@@ -1,6 +1,40 @@
 {
- "ishlatilgan": {"15:413": {"sana": "2026-12-17", "slot": "pm", "fayl": "premium_solar_413_yt.mp4", "asl_nom": "FINAL PREmium SOLAR.mp4"}},
+ "ishlatilgan": {
+  "15:413": {
+   "sana": "2026-12-17",
+   "slot": "pm",
+   "fayl": "premium_solar_413_yt.mp4",
+   "asl_nom": "FINAL PREmium SOLAR.mp4"
+  },
+  "15:431": {
+   "sana": "2026-12-18",
+   "slot": "am",
+   "fayl": "2026-12-18-am.mp4",
+   "asl_nom": "1 11.mp4"
+  },
+  "14:444": {
+   "sana": "2026-12-18",
+   "slot": "pm",
+   "fayl": "2026-12-18-pm.mp4",
+   "asl_nom": "solar panel 3.mp4"
+  },
+  "15:1605": {
+   "sana": "2026-12-19",
+   "slot": "am",
+   "fayl": "2026-12-19-am.mp4",
+   "asl_nom": "1_7.mp4"
+  },
+  "14:1395": {
+   "sana": "2026-12-19",
+   "slot": "pm",
+   "fayl": "2026-12-19-pm.mp4",
+   "asl_nom": "IMG_8739.MOV"
+  }
+ },
  "rad": {},
- "vertikal_malum": [431, 444],
+ "vertikal_malum": [
+  431,
+  444
+ ],
  "oxirgi_id": 1619
 }
