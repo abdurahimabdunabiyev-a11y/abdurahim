@@ -36,11 +36,20 @@ def main():
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
     work = pathlib.Path(os.environ.get("YT_WORK", "/tmp/ytup")); work.mkdir(parents=True, exist_ok=True)
     at = token()
+    slot = None  # YT_SLOTS=halfhour: eng yaqin :10/:40 dan boshlab har 30 daqiqada
     for fayl, title in titles.items():
         if fayl in done:
             continue
-        sana, slot = fayl[:10], fayl[11:13]
-        publish = f"{sana}T{UTC[slot]}"
+        sana = fayl[:10]
+        if os.environ.get("YT_SLOTS") == "halfhour":
+            now = datetime.datetime.utcnow() + datetime.timedelta(minutes=10)
+            nxt = now.replace(second=0, microsecond=0)
+            while nxt.minute not in (10, 40) or nxt < now:
+                nxt += datetime.timedelta(minutes=1)
+            slot = max(nxt, slot + datetime.timedelta(minutes=30)) if slot else nxt
+            publish = slot.strftime("%Y-%m-%dT%H:%M:%SZ")
+        else:
+            publish = f"{sana}T{UTC[fayl[11:13]]}"
         if publish <= datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"):
             print(fayl, "vaqti o'tgan, o'tkazildi"); continue
         p = work / fayl
