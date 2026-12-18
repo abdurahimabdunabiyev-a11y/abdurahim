@@ -1,11 +1,11 @@
 import subprocess
 SX="/home/user/abdurahim/.claude/skills/ref-montaj/shablon/sfx_real/"
 ev=[]
-for t in [9.44,20.0]: ev.append(("168",t-0.12,-15))
-for t in [1.72,14.6,26.4,27.3,27.95]: ev.append(("175",t-0.08,-17))
-for t in [0.05,1.74,5.58,8.9,14.8,16.4,25.56,29.76]: ev.append(("3115",t-0.05,-19))
-for t in [15.9,26.46,27.34,27.96,32.68,34.0]: ev.append(("2357",t-0.02,-16))
-for t in [9.5,11.14,20.0,20.86,22.34]: ev.append(("2357",t-0.02,-19))
+for t in [9.44,20.0]: ev.append(("168",t-0.12,-22))
+for t in [1.72,14.6,26.4,27.3,27.95]: ev.append(("175",t-0.08,-24))
+for t in [0.05,1.74,5.58,8.9,14.8,16.4,25.56,29.76]: ev.append(("3115",t-0.05,-26))
+for t in [15.9,26.46,27.34,27.96,32.68,34.0]: ev.append(("2357",t-0.02,-23))
+for t in [9.5,11.14,20.0,20.86,22.34]: ev.append(("2357",t-0.02,-26))
 subprocess.run(["ffmpeg","-v","error","-y","-i","out/speech.wav","-af","loudnorm=I=-15:TP=-2:LRA=7,aresample=48000,aformat=channel_layouts=stereo","out/speech_n.wav"],check=True)
 ins=["-i","out/speech_n.wav"];fl="";lab=[]
 for i,(id,t,db) in enumerate(ev):
