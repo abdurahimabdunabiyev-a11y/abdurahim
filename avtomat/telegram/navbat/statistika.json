@@ -1,73 +1,519 @@
 {
- "olingan": "2026-12-07T12:52+05:00",
+ "olingan": "2026-12-20T09:00+05:00",
  "postlar": [
+  {
+   "id": 248,
+   "sana": "2026-12-18T04:00",
+   "boshi": "📦   Омбор: нима бор, қандай олинади   Акалар, кўп сўрашади: \"Омборингизда ўзи нима бор?\"  ",
+   "korish": 280,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 247,
+   "sana": "2026-12-17T14:56",
+   "boshi": "✈️   Тасаввур қилинг: январ, аэропорт   Қўлингизда чамадон, ёнингизда турли вилоятдан 9 та",
+   "korish": 301,
+   "reaksiya": 5,
+   "tur": "post"
+  },
+  {
+   "id": 246,
+   "sana": "2026-12-17T14:39",
+   "boshi": "😱   Қум учун одам ўлдиришади   Ишонмайсизми? Сувдан кейин дунёда энг кўп ишлатиладиган таб",
+   "korish": 295,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 245,
+   "sana": "2026-12-17T12:45",
+   "boshi": "Акалар, монтажда энг кўп қайси жойда муаммо чиқади?",
+   "korish": 302,
+   "reaksiya": 0,
+   "tur": "poll",
+   "poll": [
+    [
+     "МС4 улагич ва кабел",
+     "17"
+    ],
+    [
+     "Инвертор созлаш",
+     "17"
+    ],
+    [
+     "Металл конструксия, маҳкамлаш",
+     "3"
+    ],
+    [
+     "Ерга улаш (заземление)",
+     "3"
+    ],
+    [
+     "Мижоз билан келишув",
+     "47"
+    ],
+    [
+     "Изоҳда ўзим ёзаман 👇",
+     "13"
+    ]
+   ],
+   "ovoz": 30
+  },
+  {
+   "id": 244,
+   "sana": "2026-12-17T04:00",
+   "boshi": "🛠   Монтаж мактаби: МС4 улагичдаги 3 та хато   Акалар, стансия ёниб кетса, кўпинча сабаб п",
+   "korish": 347,
+   "reaksiya": 0,
+   "tur": "post"
+  },
+  {
+   "id": 243,
+   "sana": "2026-12-16T14:56",
+   "boshi": "✈️   Хитойга 7 кун. Чонтагингиздан 1 тийин кетмайди.   LONGi, Ronma, Deye заводлари. Йўл, ",
+   "korish": 363,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 242,
+   "sana": "2026-12-15T14:56",
+   "boshi": "⏳   Декабр тугашига 16 кун қолди   Барабан кун сайин тўлиб боряпти   🎲   Бугун ҳам панел о",
+   "korish": 401,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 241,
+   "sana": "2026-12-15T13:19",
+   "boshi": "🔥   Yangi video chiqdi!  2027-yilda ham ishsiz qolmaydigan 2 ta kasb bor. Ikkinchisi ko'pc",
+   "korish": 398,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 239,
+   "sana": "2026-12-15T07:58",
+   "boshi": "",
+   "korish": 418,
+   "reaksiya": 1,
+   "tur": "video"
+  },
+  {
+   "id": 238,
+   "sana": "2026-12-14T14:56",
+   "boshi": "⏳   17 кун.   Шунча вақтдан кейин декабр тугайди ва ким Хитойга кетиши аниқ бўлади.  Ҳозир",
+   "korish": 451,
+   "reaksiya": 2,
+   "tur": "post"
+  },
+  {
+   "id": 237,
+   "sana": "2026-12-14T12:45",
+   "boshi": "Акалар, Жавоҳирнинг ўйинларини кузатдингизми?",
+   "korish": 483,
+   "reaksiya": 1,
+   "tur": "poll",
+   "poll": [
+    [
+     "Ҳа, ҳар бир ўйинини кузатдим",
+     "58"
+    ],
+    [
+     "Фақат натижасини эшитдим",
+     "25"
+    ],
+    [
+     "Шахматга унчалик қизиқмайман",
+     "17"
+    ],
+    [
+     "Изоҳда ўзим ёзаман 👇",
+     "0"
+    ]
+   ],
+   "ovoz": 24
+  },
+  {
+   "id": 236,
+   "sana": "2026-12-14T11:31",
+   "boshi": "",
+   "korish": 447,
+   "reaksiya": 1,
+   "tur": "video"
+  },
+  {
+   "id": 235,
+   "sana": "2026-12-14T04:00",
+   "boshi": "🏆   Жавоҳир Синдаров — жаҳон чемпиони!   Акалар, тарихий воқеа! 10-декабр куни Женевада ва",
+   "korish": 516,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 234,
+   "sana": "2026-12-13T14:00",
+   "boshi": "🇨🇳   Ваъда қилгандик — айтамиз! Хитой сафарига энди 10 киши боради!   Сўровномада биринчи ",
+   "korish": 510,
+   "reaksiya": 6,
+   "tur": "post"
+  },
+  {
+   "id": 233,
+   "sana": "2026-12-13T13:00",
+   "boshi": "⏳   1 соат қолди!   Акалар, сўровномада овоз бердингизми? Ким тўғри топганини соат  19:00 ",
+   "korish": 429,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 232,
+   "sana": "2026-12-13T11:28",
+   "boshi": "Акалар, зўр янгилик нима деб ўйлайсиз?   🤔",
+   "korish": 444,
+   "reaksiya": 1,
+   "tur": "poll",
+   "poll": [
+    [
+     "Хитойга кўпроқ одам боради ✈️",
+     "17"
+    ],
+    [
+     "Омборга янги бренд келди 📦",
+     "36"
+    ],
+    [
+     "Янги филиал очилади 🏢",
+     "19"
+    ],
+    [
+     "Сафарга оила билан борса бўлади 👨‍👩‍👦",
+     "10"
+    ],
+    [
+     "Билмадим, тезроқ айтинг! 😄",
+     "19"
+    ]
+   ],
+   "ovoz": 42
+  },
+  {
+   "id": 229,
+   "sana": "2026-12-13T09:16",
+   "boshi": "🤔   Акалар, бу янгилик нима деб ўйлайсиз?   Изоҳга ёзинг — фикрингиз биз учун жуда қизиқ  ",
+   "korish": 439,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 228,
+   "sana": "2026-12-13T09:11",
+   "boshi": "🤫   Акалар, зўр янгилик бор…   Айтайми, айтмайми?   🤔    Битта ишора бераман: Хитой сафари",
+   "korish": 469,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 227,
+   "sana": "2026-12-13T04:00",
+   "boshi": "📌   Ҳафта хулосаси   Акалар, бу ҳафта каналда:  • Устани ишни қайтадан қилишга мажбур қила",
+   "korish": 434,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 226,
+   "sana": "2026-12-11T14:23",
+   "boshi": "🇺🇿    TARIXIY G‘ALABA! O‘ZBEKISTON — SHAXMAT OLAMINING CHO‘QQISIDA!    ♟️    Javohir Sinda",
+   "korish": 538,
+   "reaksiya": 7,
+   "tur": "post"
+  },
+  {
+   "id": 225,
+   "sana": "2026-12-10T14:56",
+   "boshi": "⏳   Декабр тугашига 21 кун қолди   Барабан кун сайин тўлиб боряпти   🎲   Бугун ҳам панел о",
+   "korish": 576,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 224,
+   "sana": "2026-12-10T12:45",
+   "boshi": "Хитой заводига борсангиз, биринчи нимани кўрардингиз?",
+   "korish": 588,
+   "reaksiya": 3,
+   "tur": "poll",
+   "poll": [
+    [
+     "Панел қандай ясалишини",
+     "13"
+    ],
+    [
+     "Панелни қандай синашини",
+     "0"
+    ],
+    [
+     "Янги турдаги панелларни",
+     "36"
+    ],
+    [
+     "Инвертор қандай йиғилишини",
+     "3"
+    ],
+    [
+     "Заводдаги нархларни",
+     "49"
+    ]
+   ],
+   "ovoz": 39
+  },
+  {
+   "id": 223,
+   "sana": "2026-12-10T04:00",
+   "boshi": "Мижоз \"қиммат экан\" деб кетиб қолмасин   Акалар, кўп учрайдиган ҳолат: мижоз рекламада фақ",
+   "korish": 601,
+   "reaksiya": 4,
+   "tur": "post"
+  },
+  {
+   "id": 222,
+   "sana": "2026-12-09T14:56",
+   "boshi": "⏳   22 кун.   Шунча вақтдан кейин декабр тугайди ва ким Хитойга кетиши аниқ бўлади.  Ҳозир",
+   "korish": 582,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 221,
+   "sana": "2026-12-09T13:05",
+   "boshi": "",
+   "korish": 588,
+   "reaksiya": 3,
+   "tur": "video"
+  },
+  {
+   "id": 220,
+   "sana": "2026-12-09T12:45",
+   "boshi": "Акалар, қайси вилоятда ишлайсиз?",
+   "korish": 625,
+   "reaksiya": 4,
+   "tur": "poll",
+   "poll": [
+    [
+     "Тошкент шаҳри ва вилояти",
+     "12"
+    ],
+    [
+     "Самарқанд",
+     "18"
+    ],
+    [
+     "Фарғона, Андижон, Наманган",
+     "25"
+    ],
+    [
+     "Қашқадарё, Сурхондарё",
+     "16"
+    ],
+    [
+     "Бухоро, Навоий",
+     "14"
+    ],
+    [
+     "Хоразм, Қорақалпоғистон",
+     "6"
+    ],
+    [
+     "Жиззах, Сирдарё",
+     "9"
+    ]
+   ],
+   "ovoz": 77
+  },
+  {
+   "id": 219,
+   "sana": "2026-12-09T10:32",
+   "boshi": "",
+   "korish": 537,
+   "reaksiya": 3,
+   "tur": "video"
+  },
+  {
+   "id": 218,
+   "sana": "2026-12-09T10:26",
+   "boshi": "",
+   "korish": 532,
+   "reaksiya": 4,
+   "tur": "video"
+  },
+  {
+   "id": 217,
+   "sana": "2026-12-09T04:00",
+   "boshi": "620 ватт ёки 635 ватт — қайси бирини олай?   Акалар, Jinko-нинг бу икки панели  бир хил ка",
+   "korish": 525,
+   "reaksiya": 4,
+   "tur": "post"
+  },
+  {
+   "id": 216,
+   "sana": "2026-12-08T15:20",
+   "boshi": "Сиз танладингиз — биз ўзгардик   🤝     Акалар, раҳмат! Сўровномада 47 киши овоз берди: 60%",
+   "korish": 515,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 215,
+   "sana": "2026-12-08T14:57",
+   "boshi": "Чамадонингиз тайёрми?   🧳     Январда 5 нафар мижозимиз биз билан Хитойга учади.  Ким бўла",
+   "korish": 521,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 214,
+   "sana": "2026-12-08T12:45",
+   "boshi": "Yanvarda boradigan Deye zavodi haqida 3 ta qiziq gap     🏭   Deye 2007-yildan beri inverto",
+   "korish": 520,
+   "reaksiya": 4,
+   "tur": "post"
+  },
+  {
+   "id": 213,
+   "sana": "2026-12-08T06:01",
+   "boshi": "🇺🇿    Konstitutsiya kuni muborak!   Hurmatli ustalar, hamkorlar va mijozlarimiz! Sizni 8-d",
+   "korish": 443,
+   "reaksiya": 4,
+   "tur": "post"
+  },
+  {
+   "id": 212,
+   "sana": "2026-12-08T04:00",
+   "boshi": "Ustani ishni qaytadan qilishga majbur qiladigan 4 ta xato     1️⃣    Har xil firmaning ula",
+   "korish": 447,
+   "reaksiya": 3,
+   "tur": "post"
+  },
+  {
+   "id": 211,
+   "sana": "2026-12-07T14:56",
+   "boshi": "🎲   Bugun ham barabanga yangi ismlar tushdi   Sizning ismingiz bormi?   👆    Yo'q bo'lsa —",
+   "korish": 443,
+   "reaksiya": 5,
+   "tur": "post"
+  },
+  {
+   "id": 210,
+   "sana": "2026-12-07T12:55",
+   "boshi": "",
+   "korish": 470,
+   "reaksiya": 3,
+   "tur": "video"
+  },
+  {
+   "id": 209,
+   "sana": "2026-12-07T12:45",
+   "boshi": "O'zbekistonda 88 mingdan ortiq uyda quyosh paneli bor   Energetika vazirligi aytishicha, a",
+   "korish": 498,
+   "reaksiya": 4,
+   "tur": "post"
+  },
+  {
+   "id": 208,
+   "sana": "2026-12-07T10:00",
+   "boshi": "Ustalar, mijozingiz panel tanlaganda nimaga qaraydi?",
+   "korish": 460,
+   "reaksiya": 3,
+   "tur": "poll",
+   "poll": [
+    [
+     "Narxiga",
+     "56"
+    ],
+    [
+     "Brendiga (Jinko, LONGi…)",
+     "18"
+    ],
+    [
+     "Quvvatiga (necha vatt)",
+     "8"
+    ],
+    [
+     "Ustaning maslahatiga",
+     "18"
+    ]
+   ],
+   "ovoz": 39
+  },
   {
    "id": 207,
    "sana": "2026-12-07T04:00",
    "boshi": "Panelni hozir olish kerakmi yoki yanvarni kutish? Xitoy bozoridagi faktlar     📌    Soliq.",
-   "korish": 201,
-   "reaksiya": 1,
+   "korish": 585,
+   "reaksiya": 4,
    "tur": "post"
   },
   {
    "id": 206,
    "sana": "2026-12-06T16:08",
    "boshi": "Сизга қайси ёзувда ўқиш қулай? / Sizga qaysi yozuvda o'qish qulay?",
-   "korish": 518,
+   "korish": 761,
    "reaksiya": 1,
    "tur": "poll",
    "poll": [
     [
      "Кирилл — Қуёш панели",
-     "57"
+     "60"
     ],
     [
      "Lotin — Quyosh paneli",
-     "43"
+     "40"
     ]
    ],
-   "ovoz": 40
+   "ovoz": 48
   },
   {
    "id": 205,
    "sana": "2026-12-06T15:00",
    "boshi": "✈️   Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.   LONGi, Ronma, Deye zavodlari. Yo'l",
-   "korish": 585,
-   "reaksiya": 4,
+   "korish": 843,
+   "reaksiya": 5,
    "tur": "post"
   },
   {
    "id": 204,
    "sana": "2026-12-06T15:00",
    "boshi": "Panel olishda sizni ham aldashganmi?",
-   "korish": 494,
-   "reaksiya": 3,
+   "korish": 710,
+   "reaksiya": 4,
    "tur": "poll",
    "poll": [
     [
      "Ha — soxta yoki boshqa brend bergan",
-     "13"
+     "16"
     ],
     [
      "Ha — vatti yozilganidan kam chiqqan",
-     "13"
-    ],
-    [
-     "Ha — kafolat ishlamagan",
      "20"
     ],
     [
+     "Ha — kafolat ishlamagan",
+     "12"
+    ],
+    [
      "Yo'q, hali duch kelmaganman",
-     "53"
+     "52"
     ]
    ],
-   "ovoz": 15
+   "ovoz": 25
   },
   {
    "id": 203,
    "sana": "2026-12-06T12:45",
    "boshi": "Brak panel chiqdi. Kafolat aslida qanday ishlaydi?   Panelda ikki xil kafolat bo'ladi, ko'",
-   "korish": 586,
+   "korish": 786,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -75,7 +521,7 @@
    "id": 202,
    "sana": "2026-12-06T10:00",
    "boshi": "Panel narxi ichida nima bor? 2026-yilda eng qimmat qism — kumush   Ko'pchilik panel narxin",
-   "korish": 499,
+   "korish": 670,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -83,7 +529,7 @@
    "id": 201,
    "sana": "2026-12-06T04:00",
    "boshi": "Bozorda soxta panel bor. Originalni qanday tekshirasiz?   LONGi 2026-yilda Afrika bozoriga",
-   "korish": 486,
+   "korish": 650,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -91,7 +537,7 @@
    "id": 200,
    "sana": "2026-12-05T15:05",
    "boshi": "🇨🇳   Xitoy safari: 5 kishi qanday tanlanadi? Qoidalarni ochiq aytamiz   G'oliblar dekabr o",
-   "korish": 668,
+   "korish": 822,
    "reaksiya": 5,
    "tur": "post"
   },
@@ -99,7 +545,7 @@
    "id": 199,
    "sana": "2026-12-05T13:23",
    "boshi": "Kam vaqt qoldi   ⏳   Baraban mijozlar bilan to'lib boryapti   👆    Har kuni panel olganlar",
-   "korish": 603,
+   "korish": 727,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -107,7 +553,7 @@
    "id": 198,
    "sana": "2026-12-05T13:13",
    "boshi": "",
-   "korish": 530,
+   "korish": 646,
    "reaksiya": 3,
    "tur": "video"
   },
@@ -115,7 +561,7 @@
    "id": 197,
    "sana": "2026-12-05T12:50",
    "boshi": "Qishda mijoz kamaydi. Ustalar dekabr–fevralda nima qiladi?   Avval faktlar:   ☀️   Toshken",
-   "korish": 512,
+   "korish": 669,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -123,46 +569,46 @@
    "id": 196,
    "sana": "2026-12-05T10:11",
    "boshi": "Ustalar: 1 kVt montajni (ishchi kuchi) necha pulga qilasiz?",
-   "korish": 425,
+   "korish": 566,
    "reaksiya": 0,
    "tur": "poll",
    "poll": [
     [
      "500 ming so'mgacha",
-     "58"
+     "57"
     ],
     [
      "500 ming – 1 mln so'm",
-     "17"
+     "18"
     ],
     [
      "1 – 1,5 mln so'm",
-     "6"
+     "5"
     ],
     [
      "1,5 mln so'mdan ko'p",
-     "8"
+     "9"
     ],
     [
      "Montaj qilmayman, faqat sotaman",
-     "10"
+     "11"
     ]
    ],
-   "ovoz": 48
+   "ovoz": 56
   },
   {
    "id": 195,
    "sana": "2026-12-05T10:11",
    "boshi": "10 kVt obyekt: nechta panel kerak va usta qancha oladi?   Panel soni — oddiy hisob: • 10 0",
-   "korish": 427,
-   "reaksiya": 0,
+   "korish": 588,
+   "reaksiya": 1,
    "tur": "post"
   },
   {
    "id": 194,
    "sana": "2026-12-05T04:00",
    "boshi": "\"Boshqa joyda arzon ekan\" — mijoz shunday desa, nima deysiz?   Biz ustalar bilan suhbat qi",
-   "korish": 484,
+   "korish": 630,
    "reaksiya": 5,
    "tur": "post"
   },
@@ -170,7 +616,7 @@
    "id": 192,
    "sana": "2026-12-04T12:14",
    "boshi": "Har bir xaridorimizning ismini qog'ozga yozib, kapsulaga solib, mana shu barabanga tashlay",
-   "korish": 825,
+   "korish": 979,
    "reaksiya": 8,
    "tur": "post"
   },
@@ -178,7 +624,7 @@
    "id": 191,
    "sana": "2026-12-04T12:11",
    "boshi": "",
-   "korish": 841,
+   "korish": 1010,
    "reaksiya": 4,
    "tur": "video"
   },
@@ -194,7 +640,7 @@
    "id": 189,
    "sana": "2026-12-02T06:39",
    "boshi": "",
-   "korish": 1850,
+   "korish": 2000,
    "reaksiya": 5,
    "tur": "video"
   },
@@ -202,7 +648,7 @@
    "id": 188,
    "sana": "2026-12-01T08:11",
    "boshi": "",
-   "korish": 1970,
+   "korish": 2210,
    "reaksiya": 7,
    "tur": "video"
   },
@@ -210,7 +656,7 @@
    "id": 187,
    "sana": "2026-11-26T08:13",
    "boshi": "---  Omborimizda nechta Cobaltning puli turibdi deb o'ylaysiz?   😳    Javobini Instagram'd",
-   "korish": 2050,
+   "korish": 2190,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -218,7 +664,7 @@
    "id": 186,
    "sana": "2026-11-22T13:15",
    "boshi": "Do'stlar, Instagram'da ham bormiz, kirib turinglar    🫂     Panel va elektr energiyasi haq",
-   "korish": 1840,
+   "korish": 1950,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -226,553 +672,9 @@
    "id": 185,
    "sana": "2026-11-22T07:53",
    "boshi": "Ikki kun oldin omborimiz mana shunaqa to'la edi   👇    Hozir bo'm-bo'sh. Hammasini ustalar",
-   "korish": 1220,
+   "korish": 1290,
    "reaksiya": 4,
    "tur": "post"
-  },
-  {
-   "id": 184,
-   "sana": "2026-11-22T07:42",
-   "boshi": "Quyosh paneliga talab kundan-kunga oshyapti — bu video buning isboti   ❗️      🚛   Bir kun",
-   "korish": 957,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 183,
-   "sana": "2026-11-22T07:40",
-   "boshi": "",
-   "korish": 737,
-   "reaksiya": 3,
-   "tur": "video"
-  },
-  {
-   "id": 182,
-   "sana": "2026-11-19T08:57",
-   "boshi": "",
-   "korish": 975,
-   "reaksiya": 5,
-   "tur": "video"
-  },
-  {
-   "id": 181,
-   "sana": "2026-11-19T06:34",
-   "boshi": "",
-   "korish": 1040,
-   "reaksiya": 4,
-   "tur": "video"
-  },
-  {
-   "id": 180,
-   "sana": "2026-11-19T04:34",
-   "boshi": "Hamkorlik uchun:    📞   +998 78 113 88 33",
-   "korish": 1090,
-   "reaksiya": 4,
-   "tur": "post"
-  },
-  {
-   "id": 179,
-   "sana": "2026-11-19T04:34",
-   "boshi": "",
-   "korish": 1060,
-   "reaksiya": 5,
-   "tur": "video"
-  },
-  {
-   "id": 178,
-   "sana": "2026-11-19T04:33",
-   "boshi": "",
-   "korish": 998,
-   "reaksiya": 3,
-   "tur": "video"
-  },
-  {
-   "id": 177,
-   "sana": "2026-11-18T14:20",
-   "boshi": "",
-   "korish": 930,
-   "reaksiya": 4,
-   "tur": "video"
-  },
-  {
-   "id": 176,
-   "sana": "2026-11-18T10:56",
-   "boshi": "",
-   "korish": 1050,
-   "reaksiya": 5,
-   "tur": "video"
-  },
-  {
-   "id": 175,
-   "sana": "2026-11-18T10:56",
-   "boshi": "",
-   "korish": 1140,
-   "reaksiya": 4,
-   "tur": "video"
-  },
-  {
-   "id": 174,
-   "sana": "2026-11-18T05:27",
-   "boshi": "",
-   "korish": 962,
-   "reaksiya": 5,
-   "tur": "video"
-  },
-  {
-   "id": 173,
-   "sana": "2026-11-13T10:24",
-   "boshi": "🚚    Yana bir fura yo‘lga chiqdi!  Bu safar Samarqand viloyatiga  LONGi Hi-MO X10  quyosh ",
-   "korish": 1680,
-   "reaksiya": 2,
-   "tur": "post"
-  },
-  {
-   "id": 172,
-   "sana": "2026-11-05T10:00",
-   "boshi": "",
-   "korish": 4430,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 171,
-   "sana": "2026-11-04T09:54",
-   "boshi": "🇨🇳     Premium Solar bilan Xitoyga bepul sayohat!     ✈️     Bu safar 5 nafar mijozimiz Xi",
-   "korish": 4800,
-   "reaksiya": 6,
-   "tur": "post"
-  },
-  {
-   "id": 170,
-   "sana": "2026-11-02T13:33",
-   "boshi": "Akalar, dekabr oxirida bir joyga ketyapmiz   ✈️    Qayerga ekanini hozircha aytmaymiz. Faq",
-   "korish": 4280,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 169,
-   "sana": "2026-11-01T09:05",
-   "boshi": "Akalar, bizdan panel olayotganlar ichida ruscha gaplashadiganlar ham bor.   Shularga ham q",
-   "korish": 3820,
-   "reaksiya": 2,
-   "tur": "post"
-  },
-  {
-   "id": 168,
-   "sana": "2026-11-01T08:55",
-   "boshi": "Rus tilidagi birinchi videomizni chiqardik   🎬    Ombor, jo'natmalar va kimlar bilan ishla",
-   "korish": 3340,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 167,
-   "sana": "2026-10-31T06:21",
-   "boshi": "",
-   "korish": 3020,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 166,
-   "sana": "2026-10-30T10:06",
-   "boshi": "",
-   "korish": 3090,
-   "reaksiya": 4,
-   "tur": "video"
-  },
-  {
-   "id": 165,
-   "sana": "2026-10-30T05:45",
-   "boshi": "Hamkorlik uchun: +998 78 113 88 33",
-   "korish": 2780,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 164,
-   "sana": "2026-10-30T05:45",
-   "boshi": "",
-   "korish": 2560,
-   "reaksiya": 1,
-   "tur": "video"
-  },
-  {
-   "id": 162,
-   "sana": "2026-10-24T08:48",
-   "boshi": "🤩    UzEnergyExpo 2026 | Yoshlar telekanali   Xalqaro energetika ko‘rgazmasi doirasida Yos",
-   "korish": 2550,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 159,
-   "sana": "2026-10-21T06:10",
-   "boshi": "",
-   "korish": 3120,
-   "reaksiya": 1,
-   "tur": "video"
-  },
-  {
-   "id": 158,
-   "sana": "2026-10-21T05:57",
-   "boshi": "",
-   "korish": 3910,
-   "reaksiya": 3,
-   "tur": "video"
-  },
-  {
-   "id": 157,
-   "sana": "2026-10-21T04:51",
-   "boshi": "",
-   "korish": 2870,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 156,
-   "sana": "2026-10-21T04:51",
-   "boshi": "",
-   "korish": 2460,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 155,
-   "sana": "2026-10-21T04:51",
-   "boshi": "",
-   "korish": 3060,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 154,
-   "sana": "2026-10-20T11:10",
-   "boshi": "",
-   "korish": 2870,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 153,
-   "sana": "2026-10-20T11:10",
-   "boshi": "",
-   "korish": 2190,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 152,
-   "sana": "2026-10-06T13:25",
-   "boshi": "Kech bo‘lsa ham Premium Solar’da ishlar qizg‘in   🔥    Xitoydan yana  2 ta fura panellarim",
-   "korish": 2710,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 151,
-   "sana": "2026-10-06T13:17",
-   "boshi": "",
-   "korish": 2130,
-   "reaksiya": 2,
-   "tur": "video"
-  },
-  {
-   "id": 150,
-   "sana": "2026-10-06T11:31",
-   "boshi": "Yaqin kelajakda eng kerak bo‘ladigan narsalardan biri nima deb o‘ylaysiz?   👀    ☀️     Bu",
-   "korish": 1950,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 149,
-   "sana": "2026-10-02T10:33",
-   "boshi": "Qaysi variantni tanlardingiz",
-   "korish": 2170,
-   "reaksiya": 0,
-   "tur": "poll",
-   "poll": [
-    [
-     "1️⃣ Arzonroq, 15 kun kutaman",
-     "43"
-    ],
-    [
-     "2️⃣ Qimmatroq, hozir olaman",
-     "17"
-    ],
-    [
-     "3️⃣ Obyekt shartlariga qarab tanlayman",
-     "48"
-    ]
-   ],
-   "ovoz": 42
-  },
-  {
-   "id": 148,
-   "sana": "2026-10-02T10:29",
-   "boshi": "Katta obyekt bilan ishlaydiganlarga bitta savol!   ☀️     Tasavvur qiling, sizga 500 kW li",
-   "korish": 2029,
-   "reaksiya": 2,
-   "tur": "post"
-  },
-  {
-   "id": 147,
-   "sana": "2026-10-02T10:05",
-   "boshi": "",
-   "korish": 1300,
-   "reaksiya": 0,
-   "tur": "video"
-  },
-  {
-   "id": 146,
-   "sana": "2026-09-29T15:01",
-   "boshi": "Qashqadaryoda bizni kuzatayotganlar bormi?   👀     Qashqadaryodan bo‘lsangiz, bitta    🔥  ",
-   "korish": 1490,
-   "reaksiya": 11,
-   "tur": "post"
-  },
-  {
-   "id": 145,
-   "sana": "2026-09-29T14:53",
-   "boshi": "Qashqadaryoga navbatdagi katta jo‘natmamiz   🚛     Bugun  1 fura LONGi quyosh panellarini ",
-   "korish": 1840,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 144,
-   "sana": "2026-09-29T09:40",
-   "boshi": "",
-   "korish": 1260,
-   "reaksiya": 3,
-   "tur": "video"
-  },
-  {
-   "id": 143,
-   "sana": "2026-09-26T12:56",
-   "boshi": "Quyosh paneli olayotganda siz uchun eng muhimi qaysi?",
-   "korish": 1720,
-   "reaksiya": 4,
-   "tur": "poll",
-   "poll": [
-    [
-     "💰 Narxi",
-     "64"
-    ],
-    [
-     "✅ Original mahsulot",
-     "59"
-    ],
-    [
-     "📦 Omborda borligi",
-     "24"
-    ],
-    [
-     "🚚 Tez yetkazib berish",
-     "27"
-    ],
-    [
-     "📋 Kafolati",
-     "51"
-    ],
-    [
-     "🤝 Sotuvchiga ishonch",
-     "29"
-    ]
-   ],
-   "ovoz": 59
-  },
-  {
-   "id": 142,
-   "sana": "2026-09-26T10:12",
-   "boshi": "Soha yo‘nalishingiz qaysi?",
-   "korish": 1330,
-   "reaksiya": 2,
-   "tur": "poll",
-   "poll": [
-    [
-     "🔧 Quyosh paneli o‘rnatuvchima",
-     "33"
-    ],
-    [
-     "🏢 Solar kompaniyada ishlayma",
-     "21"
-    ],
-    [
-     "💰 Sotib olib, qayta sotaman",
-     "12"
-    ],
-    [
-     "☀️ Shunchaki solar sohaga qiziqaman",
-     "19"
-    ],
-    [
-     "👀 Boshqa",
-     "21"
-    ]
-   ],
-   "ovoz": 42
-  },
-  {
-   "id": 141,
-   "sana": "2026-09-26T10:09",
-   "boshi": "Premium Solar kanaliga nima sababdan qo‘shilgansiz?   Kanalni sizga haqiqatan foydali qili",
-   "korish": 1330,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 140,
-   "sana": "2026-09-23T20:36",
-   "boshi": "QUYOSH PANELI SOTADIGANLAR KO‘P. LEKIN MAHSULOT QAYERDAN KELADI, OMBORDA BORMI VA ERTAGA K",
-   "korish": 1770,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 136,
-   "sana": "2026-07-30T16:12",
-   "boshi": "Sertifikat to’g’risidagi kontent instagram sahifamizga qo’yildi  🔥    👇     https://www.in",
-   "korish": 2400,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 135,
-   "sana": "2026-07-30T11:11",
-   "boshi": "Sizningcha Quyosh panellarida sertifikat bo’lishi kerakmi ?",
-   "korish": 2220,
-   "reaksiya": 1,
-   "tur": "poll",
-   "poll": [
-    [
-     "Ha bo’lishi kerak",
-     "81"
-    ],
-    [
-     "Muhum emas panel ishlasa bo’ldi",
-     "16"
-    ],
-    [
-     "Panelda serifikat bo’lmaydi",
-     "5"
-    ]
-   ],
-   "ovoz": 91
-  },
-  {
-   "id": 134,
-   "sana": "2026-07-30T06:29",
-   "boshi": "🌍   DUNYODAGI ENG KATTA QUYOSH ELEKTR STANSIYASI HAQIDA BILARMIDINGIZ?   ☀️     Xitoydagi ",
-   "korish": 2280,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 133,
-   "sana": "2026-07-28T04:45",
-   "boshi": "Mijozlarimizdan iliq fikrlar  😊",
-   "korish": 1750,
-   "reaksiya": 2,
-   "tur": "post"
-  },
-  {
-   "id": 132,
-   "sana": "2026-07-27T08:42",
-   "boshi": "😱  Qurilish kompaniyalar eshitsin !    ☝️  Yangi kontent instagram sahifamizda  👇     http",
-   "korish": 1790,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 131,
-   "sana": "2026-07-23T07:43",
-   "boshi": "🔥  Premium Solar kompaniyasidan quyosh panellarini optom olish foydalari  😊    To’liq vide",
-   "korish": 1880,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 130,
-   "sana": "2026-07-21T09:41",
-   "boshi": "☝️  Eng ko’p so’ralgan 3 ta savolga javoblar .",
-   "korish": 1850,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 129,
-   "sana": "2026-07-16T08:12",
-   "boshi": "☀️    ENG ZO’R BIZNES — QUYOSH PANELLARI!   Bugun pulingizni ishlatadigan biznes izlayapsi",
-   "korish": 1980,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 128,
-   "sana": "2026-07-14T13:30",
-   "boshi": "⚡    USTANOVSHIKLAR DIQQATIGA!   Obyekt tayyor, mijoz tayyor… Lekin siz hali ham  panel uc",
-   "korish": 1540,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 127,
-   "sana": "2026-07-14T08:48",
-   "boshi": "☝️  Quyosh paneli ustanovshiklariga bugun soat 18:30 da yaxshigina taklif beramiz !    ⏳  ",
-   "korish": 1280,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 126,
-   "sana": "2026-07-14T08:46",
-   "boshi": "",
-   "korish": 1360,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 125,
-   "sana": "2026-07-10T13:13",
-   "boshi": "🤝    USTANOVSHIKLAR HAMKORLIKKA TAKLIF ETILADI!    ☀️    Siz quyosh panellarini o‘rnatasiz",
-   "korish": 1830,
-   "reaksiya": 2,
-   "tur": "post"
-  },
-  {
-   "id": 124,
-   "sana": "2026-07-08T12:04",
-   "boshi": "🌙    Halovat — Premium Solar’da!    ☀️    Farzandingizning kelajagi tasodiflarga bog’liq b",
-   "korish": 1480,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 123,
-   "sana": "2026-07-02T09:10",
-   "boshi": "Tabriklang  🥳    Quyosh panel pullari tushdi va tushmoqda   🥳    Bu yangilikni tarqatib qo",
-   "korish": 1660,
-   "reaksiya": 4,
-   "tur": "post"
-  },
-  {
-   "id": 122,
-   "sana": "2026-07-02T07:10",
-   "boshi": "🟨    2 OYDAN BERI QUYOSH PANELI DAROMADI NEGA TUSHMADI?    🟩    ENERGETIKA VAZIRLIGI RASMI",
-   "korish": 1880,
-   "reaksiya": 4,
-   "tur": "post"
-  },
-  {
-   "id": 121,
-   "sana": "2026-06-03T05:58",
-   "boshi": "",
-   "korish": 2360,
-   "reaksiya": 10,
-   "tur": "video"
   }
  ]
 }
