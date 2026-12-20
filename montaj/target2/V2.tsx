@@ -19,15 +19,16 @@ const seq = (s: number, e: number) => ({ from: f(s), durationInFrames: Math.max(
 // ================= Vaqt chizig'i =================
 const SPLITS: { s: number; e: number; clips: { src: string; s: number; e: number; trim?: number }[] }[] = [
   { s: 10.16, e: 14.86, clips: [{ src: "v_arm.mp4", s: 10.16, e: 12.4 }, { src: "v_fac.mp4", s: 12.4, e: 14.86 }] },
-  { s: 21.44, e: 25.6, clips: [{ src: "v_plane.mp4", s: 21.44, e: 22.86, trim: 1.2 }, { src: "v_hotel.mp4", s: 22.86, e: 24.12 }, { src: "v_food.mp4", s: 24.12, e: 25.6 }] },
+  { s: 21.44, e: 25.6, clips: [{ src: "v_plane.mp4", s: 21.44, e: 22.86, trim: 1.2 }, { src: "v_hotel.mp4", s: 22.86, e: 24.12 }, { src: "v_food2.mp4", s: 24.12, e: 25.6 }] },
 ];
 const FULL: { src: string; s: number; e: number; trim?: number; dim?: number; top?: boolean }[] = [
   { src: "v_fw.mp4", s: 2.52, e: 4.37, dim: 0.25 },
+  { src: "v_men.mp4", s: 4.37, e: 5.3, top: true },
   { src: "v_pcb.mp4", s: 14.88, e: 16.3, dim: 0.3 },
   { src: "v_cell.mp4", s: 16.3, e: 17.74, dim: 0.3 },
   { src: "v_sh.mp4", s: 18.78, e: 20.28, dim: 0.25 },
   { src: "v_tow.mp4", s: 20.28, e: 21.42, dim: 0.25 },
-  { src: "v_suit.mp4", s: 25.72, e: 27.36, dim: 0.3 },
+  { src: "v_suit2.mp4", s: 25.72, e: 27.36, trim: 0.3, dim: 0.3 },
   { src: "bar1.mp4", s: 30.8, e: 32.14, top: true },
 ];
 // Yaqin/uzoq: [vaqt, zoom]. Manbadagi kino (0–4.37) va tog' (5.30–7.82) kadrlariga zoom yo'q.
@@ -42,15 +43,19 @@ const splitAmt = (t: number) => {
   }
   return 0;
 };
+// Silliq yaqin/uzoq: har nuqtada 0.7 s davomida yumshoq o'tish + sekin drift.
+const zRaw = (i: number) => ZS[i][1];
 const zoomAt = (t: number) => {
+  if (t < 4.37 || (t >= 5.3 && t < 7.82)) return 1; // manbadagi kino/tog' kadrlari
   let i = 0;
   while (i + 1 < ZS.length && t >= ZS[i + 1][0]) i++;
-  const [t0, z] = ZS[i];
+  const t0 = ZS[i][0];
   const end = i + 1 < ZS.length ? ZS[i + 1][0] : TOTAL;
-  if (z === 1 && i !== 0 && (t0 === 5.3)) return 1;
-  if (i === 0) return 1;
-  const drift = z + 0.03 * ((t - t0) / Math.max(end - t0, 0.01));
-  return drift; // keskin kesim (jump cut) — yaqin/uzoq
+  const drift = 0.025 * ((t - t0) / Math.max(end - t0, 0.01));
+  const prev = i > 0 ? zRaw(i - 1) + 0.025 : zRaw(i);
+  const hard = t0 === 4.37 || t0 === 7.82; // kesimdan keyin darrov
+  const b = hard ? 1 : interpolate(t - t0, [0, 0.7], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  return prev + (zRaw(i) + drift - prev) * b;
 };
 
 const Speaker: React.FC = () => {
@@ -198,7 +203,7 @@ export const SEAMS: [number, number, string][] = [
 
 export const BLOCKS: Block[] = [
   { s: 2.52, e: 4.37, top: 820, line: [["yangi", 2.52], ["yil", 3.06], ["munosabati", 3.24], ["bilan", 3.8]] },
-  { s: 4.37, e: 5.3, line: [["o‘zining", 4.37]], big: ["10 ta mijozini", 4.62] },
+  { s: 4.37, e: 5.3, top: 300, line: [["o‘zining", 4.37]], big: ["10 ta mijozini", 4.62] },
   { s: 5.3, e: 7.8, top: 820, big: ["Xitoyga", 6.12], sub: [["olib", 6.84], ["ketadi", 7.08]] },
   { s: 7.82, e: 10.1, line: [["Xitoyda", 7.84], ["siz", 8.08], ["Premium", 8.24], ["Solar", 8.52], ["bilan", 8.74]], big: ["nima qilasiz?", 9.46] },
   { s: 14.88, e: 17.74, top: 820, big: ["0 dan 100 gacha", 15.38], sub: [["ishlab", 16.22], ["chiqarishini", 16.52], ["ko‘ramiz", 17.24]] },
