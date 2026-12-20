@@ -14,6 +14,13 @@ Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika`
 > 5. Real rasm (foto_baza/, rasmlar/) bo'lsa — haftada 2 post rasm bilan. Dumaloq video eng kuchli format — 12:00 slot jamoa videosi uchun.
 > 6. Har shanba: o'tgan haftadagi qarorlar ishladimi — raqam bilan tekshir, ishlamasa o'zgartir va sababini shu faylga yoz.
 
+## 2026-12-20 (shanba tahlili, kechikib bajarildi)
+- Eng ko'p (oxirgi 60 post): 1-dek video 2210, 26-noy "Cobaltning puli" 2190, 2-dek video 2000.
+- Eng kam (shu hafta): 18-dek "Ombor: nima bor" 280, 17-dek "Qum" 295, 17-dek Xitoy "Tasavvur qiling" 301.
+- Ko'rishlar noyabr-dekabr boshidagi 1000–2200 dan 280–300 ga tushgan; ko'p ko'rilganlari video va pul/sir hookli postlar.
+- So'rovnoma 17-dek (30 ovoz): eng katta muammo — mijoz bilan kelishuv 47%, MC4/kabel va invertor sozlash 17% dan.
+- Qarorlar: 1) mijoz bilan narx/sifat haqida gaplashish bo'yicha post yozish; 2) haftada kamida 2 ta video/dumaloq video; 3) matnli postlarda pul/sir hook (Cobalt formatidagi kabi).
+
 ## 2026-12-16 — 120 post tahlili (may–dekabr)
 
 **Ko'rish keskin tushdi:** 2-noyabr haftasi o'rtacha 4 560 → 30-noyabr 837 → 7-dekabr 484 → 14-dekabr 322 (bugungi progrev 161).
