@@ -28,7 +28,7 @@ const FULL: { src: string; s: number; e: number; trim?: number; dim?: number; to
   { src: "v_cell.mp4", s: 16.3, e: 17.74, dim: 0.3 },
   { src: "v_sh.mp4", s: 18.78, e: 20.28, dim: 0.25 },
   { src: "v_tow.mp4", s: 20.28, e: 21.42, dim: 0.25 },
-  { src: "v_suit2.mp4", s: 25.72, e: 27.36, trim: 0.3, dim: 0.3 },
+  { src: "v_suit2.mp4", s: 25.72, e: 27.36, dim: 0.3 },
   { src: "bar1.mp4", s: 30.8, e: 32.14, top: true },
 ];
 // Yaqin/uzoq: [vaqt, zoom]. Manbadagi kino (0–4.37) va tog' (5.30–7.82) kadrlariga zoom yo'q.
@@ -167,9 +167,9 @@ const BlockView: React.FC<{ b: Block }> = ({ b }) => {
   return (
     <div style={{ position: "absolute", top: b.top ?? (b.big ? 1090 : 1190), width: W, textAlign: "center", opacity: out }}>
       {b.tag ? <div style={{ marginBottom: 10 }}><Pill t={b.tag[0]} d={d(b.tag[1])} size={32} /></div> : null}
-      {b.line ? <div style={{ marginBottom: b.big ? 6 : 0 }}><Line words={b.line} base={b.s} size={b.big ? 42 : 56} /></div> : null}
+      {b.line ? <div style={{ marginBottom: b.big ? 6 : 0 }}><Line words={b.line} base={b.s} size={b.big ? 52 : 66} /></div> : null}
       {b.big ? <GlowWord text={b.big[0]} size={bigSize(b.big[0])} d={d(b.big[1])} /> : null}
-      {b.sub ? <div style={{ marginTop: 8 }}><Line words={b.sub} base={b.s} size={42} /></div> : null}
+      {b.sub ? <div style={{ marginTop: 8 }}><Line words={b.sub} base={b.s} size={54} /></div> : null}
       {b.pills ? <div style={{ marginTop: 18 }}>{b.pills.map(([t, a], i) => <Pill key={i} t={t} d={d(a)} size={50} />)}</div> : null}
       {b.after ? <div style={{ marginTop: 16 }}><Pill t={b.after[0]} d={d(b.after[1])} size={44} /></div> : null}
     </div>
@@ -182,10 +182,10 @@ const SeamCap: React.FC<{ t: string; dur: number }> = ({ t, dur }) => {
   const p = interpolate(fr, [0, 5], [0, 1], { ...clamp, easing: Easing.bezier(0.2, 0.9, 0.3, 1.1) });
   const out = interpolate(fr, [dur - 3, dur], [1, 0], clamp);
   return (
-    <div style={{ position: "absolute", top: HALF - 40, width: W, display: "flex", justifyContent: "center", opacity: Math.min(p * 1.5, 1) * out }}>
-      <div style={{ height: 80, display: "flex", alignItems: "center", padding: "0 28px", borderRadius: 6,
+    <div style={{ position: "absolute", top: HALF - 46, width: W, display: "flex", justifyContent: "center", opacity: Math.min(p * 1.5, 1) * out }}>
+      <div style={{ height: 92, display: "flex", alignItems: "center", padding: "0 28px", borderRadius: 6,
         background: "linear-gradient(180deg, #C99559 0%, #B47C40 100%)", border: "2px solid rgba(255,225,180,0.55)",
-        boxShadow: "0 6px 18px rgba(0,0,0,0.3)", color: "white", fontFamily: "Inter", fontWeight: 500, fontSize: 44, letterSpacing: "-0.02em",
+        boxShadow: "0 6px 18px rgba(0,0,0,0.3)", color: "white", fontFamily: "Inter", fontWeight: 500, fontSize: 54, letterSpacing: "-0.02em",
         transform: `scale(${0.92 + 0.08 * p})` }}>{t}</div>
     </div>
   );
@@ -202,7 +202,7 @@ export const SEAMS: [number, number, string][] = [
 ];
 
 export const BLOCKS: Block[] = [
-  { s: 2.52, e: 4.37, top: 820, line: [["yangi", 2.52], ["yil", 3.06], ["munosabati", 3.24], ["bilan", 3.8]] },
+  { s: 2.52, e: 4.37, top: 820, big: ["Yangi yil", 2.52], sub: [["munosabati", 3.24], ["bilan", 3.8]] },
   { s: 4.37, e: 5.3, top: 300, line: [["o‘zining", 4.37]], big: ["10 ta mijozini", 4.62] },
   { s: 5.3, e: 7.8, top: 820, big: ["Xitoyga", 6.12], sub: [["olib", 6.84], ["ketadi", 7.08]] },
   { s: 7.82, e: 10.1, line: [["Xitoyda", 7.84], ["siz", 8.08], ["Premium", 8.24], ["Solar", 8.52], ["bilan", 8.74]], big: ["nima qilasiz?", 9.46] },
@@ -211,7 +211,7 @@ export const BLOCKS: Block[] = [
   { s: 18.78, e: 21.42, top: 820, line: [["Xitoyning", 18.8]], big: ["chiroyli shaharlari", 19.32] },
   { s: 25.72, e: 27.36, top: 820, big: ["Chamadon yig‘ish", 25.76], sub: [["vaqti", 26.74], ["keldi", 27.0]] },
   { s: 27.38, e: 29.12, line: [["Premium", 27.38], ["Solar’ga", 27.76], ["murojaat", 28.52], ["qilib", 28.88]] },
-  { s: 29.14, e: 30.78, line: [["quyosh", 29.76], ["panel", 29.9], ["xarid", 30.28], ["qiling", 30.5]], big: ["1 dona bo‘lsa ham", 29.14] },
+  { s: 29.14, e: 30.78, big: ["1 dona bo‘lsa ham", 29.14], sub: [["quyosh", 29.76], ["panel", 29.9], ["xarid", 30.28], ["qiling", 30.5]] },
   { s: 30.8, e: 32.14, top: 300, big: ["o‘yinda", 31.16], sub: [["ishtirok", 31.46], ["eting", 31.8]] },
   { s: 32.16, e: 34.52, top: 1010, line: [["pastdagi", 32.16], ["havola", 32.8], ["orqali", 33.1]], after: ["raqamingizni qoldiring ↓", 33.5] },
   { s: 34.54, e: TOTAL, top: 1010, line: [["Menejerlarimiz", 34.54], ["batafsil", 35.4], ["ma’lumot", 35.74], ["berishadi", 36.1]], after: ["@premiumsolar.uz", 35.2] },
