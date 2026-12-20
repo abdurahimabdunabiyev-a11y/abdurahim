@@ -125,26 +125,24 @@ const Snow: React.FC = () => {
 };
 
 // Kadr: blur-zoom bilan kiradi, blur bilan chiqadi, ichida doim Ken Burns.
-const Still: React.FC<{ src: string; dur: number; fl?: Fl; kb: Kb }> = ({ src, dur, fl, kb }) => {
+// Kadr: oddiy kesim (effektsiz). Ichida doim silliq "treking": sekin panorama + yengil zoom.
+const Still: React.FC<{ src: string; dur: number; fl?: Fl; kb: Kb; idx: number }> = ({ src, dur, fl, kb, idx }) => {
   const fr = useCurrentFrame();
-  const sc = interpolate(fr, [0, dur], [kb.s0, kb.s1], { ...clamp, easing: Easing.inOut(Easing.sin) });
-  const x = interpolate(fr, [0, dur], [kb.x0 ?? 0, kb.x1 ?? 0], clamp);
-  const pin = interpolate(fr, [0, 10], [0, 1], { ...clamp, easing: OUT });
-  const pout = interpolate(fr, [dur - 6, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const blur = (1 - pin) * 22 + pout * 16;
-  const zin = 1 + (1 - pin) * 0.14 + pout * 0.06;
+  const p = interpolate(fr, [0, dur], [0, 1], clamp);
+  const sc = kb.s0 + (kb.s1 - kb.s0) * p;
+  const dir = idx % 2 === 0 ? 1 : -1;
+  const x = kb.x0 !== undefined ? kb.x0 + ((kb.x1 ?? 0) - kb.x0) * p : (fl ? 0 : dir * (-28 + 56 * p));
+  const y = fl ? 0 : -10 + 20 * p;
+  const sc2 = fl ? sc : Math.max(sc, 1.06);
   return (
-    <AbsoluteFill style={{ overflow: "hidden", background: "#000", opacity: Math.min(1, pin * 1.6) }}>
-      <AbsoluteFill style={{ transform: `scale(${zin})`, filter: `blur(${blur}px)` }}>
-        <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${sc})`, transformOrigin: kb.ox ?? "50% 50%" }}>
-          <Img src={staticFile(src)} style={{ width: W, height: H, objectFit: "cover", filter: `contrast(1.08) saturate(0.95) brightness(0.92) ${kb.filt ?? ""}` }} />
-          {fl ? <Floors fl={fl} /> : null}
-          {kb.ring ? <Ring c={kb.ring} /> : null}
-        </AbsoluteFill>
-        {kb.snow ? <Snow /> : null}
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+      <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${sc2})`, transformOrigin: kb.ox ?? "50% 50%" }}>
+        <Img src={staticFile(src)} style={{ width: W, height: H, objectFit: "cover", filter: `contrast(1.06) saturate(0.97) brightness(0.95) ${kb.filt ?? ""}` }} />
+        {fl ? <Floors fl={fl} /> : null}
+        {kb.ring ? <Ring c={kb.ring} /> : null}
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.38) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.66) 100%)" }} />
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%)" }} />
+      {kb.snow ? <Snow /> : null}
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.55) 100%)" }} />
     </AbsoluteFill>
   );
 };
@@ -299,7 +297,7 @@ export const V3: React.FC = () => (
     <Speaker />
     {IMGS.map((m, k) => (
       <Sequence key={k} {...seq(m.s, m.e)}>
-        <Still src={m.src} dur={f(m.e) - f(m.s)} kb={m.kb} fl={m.fl} />
+        <Still src={m.src} dur={f(m.e) - f(m.s)} kb={m.kb} fl={m.fl} idx={k} />
       </Sequence>
     ))}
     {TEXTS.map((x, k) => (
