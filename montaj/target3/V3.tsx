@@ -27,15 +27,15 @@ const ORANGE = "#FF8A1E";
 
 // ================= Vaqt chizig'i =================
 type Fl = { from: number; to: number };
-type Kb = { s0: number; s1: number; ox?: string; x0?: number; x1?: number; filt?: string; snow?: boolean };
+type Kb = { s0: number; s1: number; ox?: string; x0?: number; x1?: number; filt?: string; snow?: boolean; ring?: [number, number, number] };
 const IMGS: { src: string; s: number; e: number; fl?: Fl; kb: Kb }[] = [
   { src: "ai_hook.jpg", s: 0, e: 2.28, kb: { s0: 1.22, s1: 1.05, ox: "30% 70%" } },
   { src: "ai_bld.jpg", s: 2.28, e: 3.6, fl: { from: 1, to: 1 }, kb: { s0: 1.0, s1: 1.05, ox: "50% 85%" } },
   { src: "ai_dust.jpg", s: 3.6, e: 6.02, kb: { s0: 1.0, s1: 1.16, ox: "50% 55%" } },
   { src: "ai_dust.jpg", s: 6.02, e: 8.5, kb: { s0: 1.7, s1: 1.5, ox: "55% 55%", x0: 30, x1: -30 } },
-  { src: "ai_mold.jpg", s: 8.5, e: 11.38, kb: { s0: 1.0, s1: 1.18, ox: "45% 45%" } },
+  { src: "ai_mold.jpg", s: 8.5, e: 11.38, kb: { s0: 1.0, s1: 1.18, ox: "45% 45%", ring: [560, 760, 250] } },
   { src: "ai_bld.jpg", s: 14.48, e: 15.88, fl: { from: 10, to: 10 }, kb: { s0: 1.05, s1: 1.0, ox: "50% 20%" } },
-  { src: "ai_leak.jpg", s: 15.88, e: 17.86, kb: { s0: 1.18, s1: 1.0, ox: "40% 20%" } },
+  { src: "ai_leak.jpg", s: 15.88, e: 17.86, kb: { s0: 1.18, s1: 1.0, ox: "40% 20%", ring: [470, 330, 260] } },
   { src: "ai_heat.jpg", s: 17.86, e: 18.8, kb: { s0: 1.02, s1: 1.14, ox: "55% 55%" } },
   { src: "ai_leak.jpg", s: 18.8, e: 19.8, kb: { s0: 2.0, s1: 2.18, ox: "88% 78%", filt: "hue-rotate(185deg) saturate(0.45) brightness(1.05)", snow: true } },
   { src: "ai_stairs.jpg", s: 19.8, e: 22.1, kb: { s0: 1.0, s1: 1.15, ox: "55% 62%" } },
@@ -99,6 +99,18 @@ const Floors: React.FC<{ fl: Fl }> = ({ fl }) => {
   );
 };
 
+// Referensdagi ingichka qizil doira — o'zi chiziladi.
+const Ring: React.FC<{ c: [number, number, number] }> = ({ c }) => {
+  const fr = useCurrentFrame();
+  const p = interpolate(fr, [8, 30], [0, 1], { ...clamp, easing: OUT });
+  const L = 2 * Math.PI * c[2];
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <circle cx={c[0]} cy={c[1]} r={c[2]} fill="none" stroke="#E02424" strokeWidth={9} strokeDasharray={L} strokeDashoffset={L * (1 - p)} transform={`rotate(-100 ${c[0]} ${c[1]})`} opacity={0.92} />
+    </svg>
+  );
+};
+
 const Snow: React.FC = () => {
   const fr = useCurrentFrame();
   return (
@@ -127,6 +139,7 @@ const Still: React.FC<{ src: string; dur: number; fl?: Fl; kb: Kb }> = ({ src, d
         <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${sc})`, transformOrigin: kb.ox ?? "50% 50%" }}>
           <Img src={staticFile(src)} style={{ width: W, height: H, objectFit: "cover", filter: `contrast(1.08) saturate(0.95) brightness(0.92) ${kb.filt ?? ""}` }} />
           {fl ? <Floors fl={fl} /> : null}
+          {kb.ring ? <Ring c={kb.ring} /> : null}
         </AbsoluteFill>
         {kb.snow ? <Snow /> : null}
       </AbsoluteFill>
@@ -137,17 +150,26 @@ const Still: React.FC<{ src: string; dur: number; fl?: Fl; kb: Kb }> = ({ src, d
 };
 
 // ================= Matn animatsiyasi =================
-// So'zma-so'z: pastdan, blur'dan, shaffofdan — expo-out bilan.
-const reveal = (fr: number, d: number, len = 15) => interpolate(fr, [d, d + len], [0, 1], { ...clamp, easing: OUT });
-const Words: React.FC<{ text: string; d?: number; st?: number; style: React.CSSProperties; hlIdx?: number[]; hlColor?: string }> = ({ text, d = 0, st = 3, style, hlIdx = [], hlColor = ORANGE }) => {
+// Referens (kofeni / shakar, sirop): Inter Display, kichik harf, juda zich harf oralig'i, katta qalin qator + kichik Medium qator.
+// Har so'z alohida: blur'dan, pastdan tepaga ("up") yoki o'ngdan chapga ("left") silliq kiradi.
+loadFont({ family: "IDp", url: staticFile("IDMedium.otf"), weight: "500" });
+loadFont({ family: "IDp", url: staticFile("IDSemiBold.otf"), weight: "600" });
+loadFont({ family: "IDp", url: staticFile("IDBold.otf"), weight: "700" });
+loadFont({ family: "IDp", url: staticFile("IDExtraBold.otf"), weight: "800" });
+const TF = "IDp, sans-serif";
+const TSH = "0 4px 28px rgba(0,0,0,0.38), 0 1px 4px rgba(0,0,0,0.3)";
+type Dir = "up" | "left";
+const reveal = (fr: number, d: number, len = 18) => interpolate(fr, [d, d + len], [0, 1], { ...clamp, easing: OUT });
+const Words: React.FC<{ text: string; d?: number; st?: number; dir?: Dir; style: React.CSSProperties }> = ({ text, d = 0, st = 3, dir = "up", style }) => {
   const fr = useCurrentFrame();
   const ws = text.split(" ");
   return (
-    <span style={{ ...style, display: "inline-block" }}>
+    <span style={{ ...style, display: "inline-block", whiteSpace: "nowrap" }}>
       {ws.map((w, i) => {
         const p = reveal(fr, d + i * st);
+        const tx = dir === "left" ? (1 - p) * 90 : 0, ty = dir === "up" ? (1 - p) * 46 : 0;
         return (
-          <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: p, filter: `blur(${(1 - p) * 12}px)`, transform: `translateY(${(1 - p) * 34}px) scale(${0.94 + 0.06 * p})`, color: hlIdx.includes(i) ? hlColor : undefined }}>
+          <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: p, filter: `blur(${(1 - p) * 10}px)`, transform: `translate(${tx}px, ${ty}px)` }}>
             {w}{i < ws.length - 1 ? " " : ""}
           </span>
         );
@@ -155,15 +177,37 @@ const Words: React.FC<{ text: string; d?: number; st?: number; style: React.CSSP
     </span>
   );
 };
-// Butun blok: chiqishda blur + yuqoriga, turganda sekin "suzadi".
 const Block: React.FC<{ dur: number; top: number; children: React.ReactNode }> = ({ dur, top, children }) => {
   const fr = useCurrentFrame();
   const o = interpolate(fr, [dur - 7, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const fy = Math.sin(fr / 22) * 5;
+  const fy = Math.sin(fr / 24) * 4;
   return (
     <AbsoluteFill style={{ top, alignItems: "center" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", opacity: 1 - o, filter: `blur(${o * 12}px)`, transform: `translateY(${fy - o * 22}px)` }}>{children}</div>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", opacity: 1 - o, filter: `blur(${o * 10}px)`, transform: `translateY(${fy - o * 26}px)` }}>{children}</div>
     </AbsoluteFill>
+  );
+};
+const BIG: React.CSSProperties = { fontFamily: TF, fontWeight: 700, color: "#fff", letterSpacing: "-0.055em", lineHeight: 1.0, textShadow: TSH };
+const SMALL: React.CSSProperties = { fontFamily: TF, fontWeight: 500, color: "rgba(255,255,255,0.9)", letterSpacing: "-0.045em", lineHeight: 1.1, textShadow: TSH };
+
+// Asosiy matn: katta qalin qator + kichik qator (pre = kichik qator tepada).
+const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; size?: number; top?: number; dir?: Dir; n?: string }> = ({ dur, big, small, pre, size = 120, top = 1180, dir = "up", n }) => {
+  const fr = useCurrentFrame();
+  const c = reveal(fr, 0, 20);
+  const nb = big.split(" ").length;
+  const sz2 = Math.round(size * 0.54);
+  return (
+    <Block dur={dur} top={top}>
+      {n ? (
+        <svg width={90} height={90} style={{ marginBottom: 10, opacity: c }}>
+          <circle cx={45} cy={45} r={40} fill="rgba(0,0,0,0.18)" stroke="#fff" strokeWidth={3.5} strokeDasharray={252} strokeDashoffset={252 * (1 - c)} transform="rotate(-90 45 45)" />
+          <text x={45} y={60} textAnchor="middle" fontFamily="IDp" fontWeight={700} fontSize={44} fill="#fff">{n}</text>
+        </svg>
+      ) : null}
+      {pre ? <Words text={pre} dir={dir} style={{ ...SMALL, fontSize: sz2, marginBottom: 4 }} /> : null}
+      <Words text={big} d={pre ? 4 : 0} dir={dir} style={{ ...BIG, fontSize: size }} />
+      {small ? <Words text={small} d={(pre ? 4 : 0) + nb * 3 + 2} st={2} dir={dir === "up" ? "left" : "up"} style={{ ...SMALL, fontSize: sz2, marginTop: 8 }} /> : null}
+    </Block>
   );
 };
 
@@ -183,65 +227,6 @@ const Sticker: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-// Ikki qatorli izoh: 1-qator SemiBold, 2-qator italic (ixtiyoriy qizil plashka).
-const Cap: React.FC<{ dur: number; a: string; b: string; hl?: boolean; top?: number }> = ({ dur, a, b, hl, top = 1270 }) => {
-  const fr = useCurrentFrame();
-  const n = a.split(" ").length;
-  const wipe = reveal(fr, n * 3 + 2, 14);
-  return (
-    <Block dur={dur} top={top}>
-      <Words text={a} style={{ fontFamily: FONT, fontWeight: 600, fontSize: 62, color: "#fff", textShadow: SH, letterSpacing: -0.5 }} />
-      <div style={{ position: "relative", marginTop: 6, padding: hl ? "2px 24px 8px" : 0 }}>
-        {hl ? <div style={{ position: "absolute", inset: 0, background: "#E5262B", borderRadius: 12, transform: `scaleX(${wipe}) rotate(-1.5deg)`, transformOrigin: "0 50%" }} /> : null}
-        <Words text={b} d={n * 3 + 3} style={{ position: "relative", fontFamily: FONT, fontWeight: 500, fontStyle: "italic", fontSize: 62, color: "#fff", textShadow: hl ? "none" : SH, letterSpacing: -0.5 }} />
-      </div>
-    </Block>
-  );
-};
-
-// Shisha kartochka (referensdagi "ko'chadagi chang" kabi), o'ngda suzib turadigan emoji.
-const Card: React.FC<{ dur: number; a: string; k: string; b?: string; emoji?: string; top?: number }> = ({ dur, a, k, b, emoji, top = 1250 }) => {
-  const fr = useCurrentFrame();
-  const p = reveal(fr, 0, 16);
-  const e = reveal(fr, 6, 18);
-  const na = a.split(" ").length;
-  return (
-    <Block dur={dur} top={top}>
-      <div style={{ position: "relative", maxWidth: 960, boxSizing: "border-box", padding: "32px 52px 36px 52px", borderRadius: 44, background: "rgba(255,255,255,0.13)", border: "1.5px solid rgba(255,255,255,0.28)", backdropFilter: "blur(26px)", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", opacity: p, transform: `scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 10}px)`, textAlign: "left" }}>
-        <Words text={`${a} ${k}`} d={3} hlIdx={k.split(" ").map((_, i) => na + i)} style={{ fontFamily: FONT, fontWeight: 600, fontSize: 58, color: "#fff", letterSpacing: -1, whiteSpace: "nowrap" }} />
-        {b ? <div style={{ marginTop: 4 }}><Words text={b} d={3 + (na + 1) * 3} style={{ fontFamily: FONT, fontWeight: 500, fontSize: 50, color: "rgba(255,255,255,0.92)" }} /></div> : null}
-        {emoji ? <div style={{ position: "absolute", right: 32, top: "50%", fontSize: 96, fontFamily: FONT, transform: `translateY(${-50 + Math.sin(fr / 9) * 6}%) scale(${0.4 + 0.6 * e}) rotate(${(1 - e) * -30 + Math.sin(fr / 13) * 5}deg)`, opacity: e }}>{emoji}</div> : null}
-      </div>
-    </Block>
-  );
-};
-
-// Sarlavha: ingichka doira badge + vertikal chiziq + katta so'z (harf oralig'i yig'iladi) + kichik izoh.
-const Title: React.FC<{ dur: number; n?: string; pre?: string; big: string; sub?: string; top?: number; size?: number }> = ({ dur, n, pre, big, sub, top = 1230, size = 124 }) => {
-  const fr = useCurrentFrame();
-  const c = reveal(fr, 0, 18);
-  const ln = reveal(fr, 4, 20);
-  const t = reveal(fr, 3, 18);
-  return (
-    <Block dur={dur} top={top}>
-      <div style={{ position: "relative", paddingLeft: n ? 44 : 0 }}>
-        {n ? (
-          <>
-            <svg width={86} height={86} style={{ position: "absolute", left: -44, top: -96 }}>
-              <circle cx={43} cy={43} r={38} fill="rgba(0,0,0,0.25)" stroke="#fff" strokeWidth={4} strokeDasharray={239} strokeDashoffset={239 * (1 - c)} transform="rotate(-90 43 43)" />
-              <text x={43} y={58} textAnchor="middle" fontFamily="PJ" fontWeight={700} fontSize={44} fill="#fff" opacity={c}>{n}</text>
-            </svg>
-            <div style={{ position: "absolute", left: 0, top: -8, width: 4, height: 150 * ln, background: "rgba(255,255,255,0.85)", borderRadius: 2 }} />
-          </>
-        ) : null}
-        {pre ? <Words text={pre} style={{ fontFamily: FONT, fontWeight: 500, fontStyle: "italic", fontSize: 54, color: "#fff", textShadow: SH }} /> : null}
-        <div style={{ fontFamily: FONT, fontWeight: 700, fontSize: size, lineHeight: 1.02, color: "#fff", letterSpacing: interpolate(t, [0, 1], [18, -3]), textShadow: "0 6px 30px rgba(0,0,0,0.6)", opacity: t, filter: `blur(${(1 - t) * 16}px)`, transform: `translateY(${(1 - t) * 30}px) skewX(${(1 - t) * -8}deg)`, whiteSpace: "nowrap" }}>{big}</div>
-        {sub ? <div style={{ marginTop: 10 }}><Words text={sub} d={9} st={2} style={{ fontFamily: FONT, fontWeight: 500, fontSize: 46, color: "rgba(255,255,255,0.9)", textShadow: SH }} /></div> : null}
-      </div>
-    </Block>
-  );
-};
-
 const Cta: React.FC<{ dur: number }> = ({ dur }) => {
   const fr = useCurrentFrame();
   const txt = "izohlarda yozib qoldiring";
@@ -250,10 +235,10 @@ const Cta: React.FC<{ dur: number }> = ({ dur }) => {
   const cur = Math.floor(fr / 8) % 2 === 0;
   return (
     <Block dur={dur} top={1190}>
-      <Words text="Siz nechanchi" style={{ fontFamily: FONT, fontWeight: 700, fontSize: 80, color: "#fff", textShadow: SH, letterSpacing: -1.5 }} />
-      <Words text="qavatda yashaysiz?" d={8} style={{ fontFamily: FONT, fontWeight: 700, fontSize: 80, color: "#fff", textShadow: SH, letterSpacing: -1.5 }} />
+      <Words text="siz nechanchi" style={{ fontFamily: TF, fontWeight: 700, fontSize: 84, color: "#fff", textShadow: TSH, letterSpacing: "-0.05em" }} />
+      <Words text="qavatda yashaysiz?" d={8} dir="left" style={{ fontFamily: TF, fontWeight: 700, fontSize: 84, color: "#fff", textShadow: TSH, letterSpacing: "-0.05em" }} />
       <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 16, background: "#fff", borderRadius: 26, padding: "18px 30px", minWidth: 600, opacity: pin, transform: `translateY(${(1 - pin) * 30}px) scale(${0.92 + 0.08 * pin})`, filter: `blur(${(1 - pin) * 8}px)`, boxShadow: "0 16px 40px rgba(0,0,0,0.4)" }}>
-                <span style={{ fontFamily: FONT, fontWeight: 500, fontSize: 44, color: "#222" }}>{txt.slice(0, typ)}<span style={{ opacity: cur ? 1 : 0, color: ORANGE, fontWeight: 700 }}>|</span></span>
+                <span style={{ fontFamily: TF, fontWeight: 500, fontSize: 44, color: "#222", letterSpacing: "-0.03em" }}>{txt.slice(0, typ)}<span style={{ opacity: cur ? 1 : 0, color: ORANGE, fontWeight: 700 }}>|</span></span>
       </div>
     </Block>
   );
@@ -277,10 +262,10 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
           <Img src={staticFile("avatar.jpg")} style={{ position: "absolute", inset: 5, width: 140, height: 140, borderRadius: 999, objectFit: "cover" }} />
         </div>
         <div style={{ flex: 1, textAlign: "left" }}>
-          <Words text="Uy olmoqchi" d={6} style={{ fontFamily: FONT, fontWeight: 700, fontSize: 52, color: "#fff", letterSpacing: -1 }} />
-          <div><Words text="do'stingizga yuboring" d={12} style={{ fontFamily: FONT, fontWeight: 500, fontStyle: "italic", fontSize: 44, color: "rgba(255,255,255,0.9)" }} /></div>
+          <Words text="uy olmoqchi" d={6} style={{ fontFamily: TF, fontWeight: 700, fontSize: 54, color: "#fff", letterSpacing: "-0.05em" }} />
+          <div><Words text="do'stingizga yuboring" d={12} dir="left" style={{ fontFamily: TF, fontWeight: 500, fontSize: 44, color: "rgba(255,255,255,0.9)", letterSpacing: "-0.04em" }} /></div>
           <div style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 12, padding: "14px 30px", borderRadius: 999, background: done ? "#fff" : ORANGE, transform: `scale(${press})`, opacity: reveal(fr, 16, 14) }}>
-            <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: 40, color: done ? "#111" : "#fff" }}>{done ? "Yuborildi ✓" : "Yuborish"}</span>
+            <span style={{ fontFamily: TF, fontWeight: 700, fontSize: 40, color: done ? "#111" : "#fff", letterSpacing: "-0.03em" }}>{done ? "Yuborildi ✓" : "Yuborish"}</span>
           </div>
         </div>
       </div>
@@ -291,20 +276,20 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
 type TX = { s: number; e: number; el: (dur: number) => React.ReactNode };
 const TEXTS: TX[] = [
   { s: 0.05, e: 2.28, el: (d) => <Sticker dur={d} /> },
-  { s: 2.3, e: 3.6, el: (d) => <Title dur={d} n="1" big="1-qavat" top={150} size={110} /> },
-  { s: 3.62, e: 6.02, el: (d) => <Card dur={d} a="ko'chaning" k="changi" b="uyingizga kiradi" /> },
-  { s: 6.04, e: 8.5, el: (d) => <Cap dur={d} a="derazangiz oldidan" b="hamma o'tib qaytadi" /> },
-  { s: 8.52, e: 11.38, el: (d) => <Title dur={d} big="Namlik" sub="podvalga yaqin bo'lgani uchun" size={136} /> },
-  { s: 11.4, e: 14.46, el: (d) => <Cap dur={d} a="sotaman desangiz" b="qiyinroq sotiladi" hl top={1300} /> },
-  { s: 14.5, e: 15.88, el: (d) => <Title dur={d} n="2" big="Oxirgi qavat" top={150} size={96} /> },
-  { s: 15.9, e: 17.86, el: (d) => <Card dur={d} a="tom eski bo'lsa" k="suv o'tadi" /> },
-  { s: 17.88, e: 18.8, el: (d) => <Title dur={d} pre="yozda" big="Issiq" size={140} /> },
-  { s: 18.8, e: 19.8, el: (d) => <Title dur={d} pre="qishda" big="Sovuq" size={140} /> },
-  { s: 19.82, e: 22.1, el: (d) => <Cap dur={d} a="lift buzilsa" b="tepaga piyoda chiqasiz" /> },
-  { s: 22.12, e: 24.06, el: (d) => <Title dur={d} pre="eng qulayi" big="o'rtadagi qavatlar" top={70} size={84} /> },
-  { s: 24.1, e: 24.94, el: (d) => <Title dur={d} pre="lekin" big="bitta sir bor" top={1320} size={100} /> },
-  { s: 24.96, e: 27.7, el: (d) => <Card dur={d} a="1-qavatda" k="do'kon yoki ofis" b="qilmoqchi bo'lsangiz" /> },
-  { s: 27.72, e: 29.7, el: (d) => <Title dur={d} big="eng foydali" sub="qavat hisoblanadi" top={1300} size={118} /> },
+  { s: 2.3, e: 3.6, el: (d) => <Two dur={d} n="1" big="1-qavat" size={128} top={40} /> },
+  { s: 3.62, e: 6.02, el: (d) => <Two dur={d} big="ko'chaning changi" small="uyingizga kiradi" size={104} /> },
+  { s: 6.04, e: 8.5, el: (d) => <Two dur={d} big="derazangiz oldidan" small="hamma o'tib qaytadi" size={100} dir="left" /> },
+  { s: 8.52, e: 11.38, el: (d) => <Two dur={d} big="namlik" small="podvalga yaqin bo'lgani uchun" size={150} /> },
+  { s: 11.4, e: 14.46, el: (d) => <Two dur={d} big="sotaman desangiz" small="qiyinroq sotiladi" size={104} top={1260} dir="left" /> },
+  { s: 14.5, e: 15.88, el: (d) => <Two dur={d} n="2" big="oxirgi qavat" size={120} top={40} /> },
+  { s: 15.9, e: 17.86, el: (d) => <Two dur={d} big="tom eski bo'lsa" small="yomg'irda suv o'tadi" size={110} dir="left" /> },
+  { s: 17.88, e: 18.8, el: (d) => <Two dur={d} big="yozda issiq" size={130} /> },
+  { s: 18.8, e: 19.8, el: (d) => <Two dur={d} big="qishda sovuq" size={130} dir="left" /> },
+  { s: 19.82, e: 22.1, el: (d) => <Two dur={d} big="lift buzilsa" small="tepaga piyoda chiqasiz" size={116} /> },
+  { s: 22.12, e: 24.06, el: (d) => <Two dur={d} pre="eng qulayi" big="o'rtadagi qavatlar" size={96} top={50} dir="left" /> },
+  { s: 24.1, e: 24.94, el: (d) => <Two dur={d} pre="lekin" big="bitta sir bor" size={110} top={1280} /> },
+  { s: 24.96, e: 27.7, el: (d) => <Two dur={d} big="do'kon yoki ofis" small="1-qavatni qilmoqchi bo'lsangiz" size={108} dir="left" /> },
+  { s: 27.72, e: 29.7, el: (d) => <Two dur={d} big="eng foydali" small="qavat hisoblanadi" size={124} top={1270} /> },
   { s: 29.72, e: 32.46, el: (d) => <Cta dur={d} /> },
   { s: 32.48, e: TOTAL, el: (d) => <Share dur={d} /> },
 ];
