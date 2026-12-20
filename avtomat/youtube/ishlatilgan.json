@@ -155,6 +155,30 @@
    "slot": "xitoy",
    "fayl": "xitoy-1193.mp4",
    "asl_nom": "20261204_164019.mp4"
+  },
+  "15:811": {
+   "sana": "2026-12-25",
+   "slot": "am",
+   "fayl": "2026-12-25-am.mp4",
+   "asl_nom": "IMG_7296.MOV"
+  },
+  "14:1670": {
+   "sana": "2026-12-25",
+   "slot": "pm",
+   "fayl": "2026-12-25-pm.mp4",
+   "asl_nom": "IMG_9098.MOV"
+  },
+  "15:785": {
+   "sana": "2026-12-26",
+   "slot": "am",
+   "fayl": "2026-12-26-am.mp4",
+   "asl_nom": "Solor  Premuim tayyorr.mp4"
+  },
+  "14:1669": {
+   "sana": "2026-12-26",
+   "slot": "pm",
+   "fayl": "2026-12-26-pm.mp4",
+   "asl_nom": "IMG_9099.MOV"
   }
  },
  "rad": {},
@@ -162,5 +186,5 @@
   431,
   444
  ],
- "oxirgi_id": 1619
+ "oxirgi_id": 1670
 }
