@@ -29,7 +29,7 @@ const ORANGE = "#FF8A1E";
 type Fl = { from: number; to: number };
 type Kb = { s0: number; s1: number; ox?: string; x0?: number; x1?: number; filt?: string; snow?: boolean; ring?: [number, number, number] };
 const IMGS: { src: string; s: number; e: number; fl?: Fl; kb: Kb }[] = [
-  { src: "ai_hook.jpg", s: 0, e: 2.28, kb: { s0: 1.22, s1: 1.05, ox: "30% 70%" } },
+  { src: "hookv.mp4", s: 0, e: 2.28, kb: { s0: 1.0, s1: 1.06, ox: "50% 50%" } },
   { src: "ai_bld.jpg", s: 2.28, e: 3.6, fl: { from: 1, to: 1 }, kb: { s0: 1.0, s1: 1.05, ox: "50% 85%" } },
   { src: "ai_dust.jpg", s: 3.6, e: 6.02, kb: { s0: 1.0, s1: 1.16, ox: "50% 55%" } },
   { src: "ai_dust.jpg", s: 6.02, e: 8.5, kb: { s0: 1.7, s1: 1.5, ox: "55% 55%", x0: 30, x1: -30 } },
@@ -137,7 +137,11 @@ const Still: React.FC<{ src: string; dur: number; fl?: Fl; kb: Kb; idx: number }
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <AbsoluteFill style={{ transform: `translate(${x}px, ${y}px) scale(${sc2})`, transformOrigin: kb.ox ?? "50% 50%" }}>
-        <Img src={staticFile(src)} style={{ width: W, height: H, objectFit: "cover", filter: `contrast(1.06) saturate(0.97) brightness(0.95) ${kb.filt ?? ""}` }} />
+        {src.endsWith(".mp4") ? (
+          <Video src={staticFile(src)} muted trimBefore={27} playbackRate={1.3} style={{ width: W, height: H }} objectFit="cover" />
+        ) : (
+          <Img src={staticFile(src)} style={{ width: W, height: H, objectFit: "cover", filter: `contrast(1.06) saturate(0.97) brightness(0.95) ${kb.filt ?? ""}` }} />
+        )}
         {fl ? <Floors fl={fl} /> : null}
         {kb.ring ? <Ring c={kb.ring} /> : null}
       </AbsoluteFill>
@@ -212,16 +216,17 @@ const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; si
 };
 
 loadFont({ family: "ITX", url: staticFile("ITBL.ttf"), weight: "900" });
-const Sticker: React.FC<{ dur: number }> = ({ dur }) => {
+const RED = "#E3202A";
+const Sticker: React.FC<{ dur: number }> = () => {
   const fr = useCurrentFrame();
-  const p = reveal(fr, 0, 18), l2 = reveal(fr, 5, 18);
-  const o = interpolate(fr, [dur - 6, dur], [0, 1], clamp);
-  const ty = { fontFamily: "ITX, sans-serif", fontWeight: 900, color: "#3B3B3D", lineHeight: 1.0, whiteSpace: "nowrap" as const };
+  // animatsiyasiz: darrov turadi, faqat juda sekin "nafas oladi"
+  const fy = Math.sin(fr / 22) * 5, sc = 1 + Math.sin(fr / 30) * 0.008;
+  const ty = { fontFamily: "ITX, sans-serif", fontWeight: 900, color: "#fff", lineHeight: 1.0, whiteSpace: "nowrap" as const, letterSpacing: -1.5, transform: "scaleY(1.1)" };
   return (
-    <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 1020, opacity: 1 - o, filter: `blur(${o * 10}px)` }}>
-      <div style={{ background: "#fff", borderRadius: 34, padding: "24px 36px 28px", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center", opacity: p, transform: `translateY(${(1 - p) * 50 + Math.sin(fr / 20) * 4}px) scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 12}px)` }}>
-        <div style={{ ...ty, fontSize: 62, letterSpacing: -2, transform: "scaleY(1.08)" }}>HECH QACHON SHU 2 TA</div>
-        <div style={{ ...ty, fontSize: 56, letterSpacing: -1.8, marginTop: 6, opacity: l2, transform: `scaleY(1.08) translateY(${(1 - l2) * 20}px)`, filter: `blur(${(1 - l2) * 10}px)` }}>QAVATDAN UY OLMANG</div>
+    <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 930 }}>
+      <div style={{ background: RED, borderRadius: 16, padding: "22px 34px 26px", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center", transform: `translateY(${fy}px) scale(${sc})` }}>
+        <div style={{ ...ty, fontSize: 70 }}>HECH QACHON SHU 2 TA</div>
+        <div style={{ ...ty, fontSize: 64, marginTop: 8 }}>QAVATDAN UY OLMANG</div>
       </div>
     </AbsoluteFill>
   );
@@ -284,7 +289,7 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
 
 type TX = { s: number; e: number; el: (dur: number) => React.ReactNode };
 const TEXTS: TX[] = [
-  { s: 0.05, e: 2.28, el: (d) => <Sticker dur={d} /> },
+  { s: 0, e: 2.28, el: (d) => <Sticker dur={d} /> },
   { s: 2.3, e: 3.6, el: (d) => <Two dur={d} n="1" big="1-qavat" size={110} top={210} /> },
   { s: 3.62, e: 6.02, el: (d) => <Two dur={d} big="ko'chaning changi" small="uyingizga kiradi" size={104} /> },
   { s: 6.04, e: 8.5, el: (d) => <Two dur={d} big="derazangiz oldidan" small="hamma o'tib qaytadi" size={100} dir="left" /> },
