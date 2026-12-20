@@ -45,26 +45,25 @@ const IMGS: { src: string; s: number; e: number; fl?: Fl; kb: Kb }[] = [
 
 // Spiker: yaqin/uzoq (har gapda almashadi)
 const ZS: [number, number][] = [
-  [0, 1.1], [11.38, 1.08], [12.4, 1.42], [13.5, 1.22],
-  [24.08, 1.5], [27.7, 1.08], [28.6, 1.36], [29.72, 1.06], [31.3, 1.3], [32.48, 1.08], [33.7, 1.28],
+  [0, 1.06], [11.38, 1.06], [12.4, 1.16], [24.08, 1.2], [27.7, 1.08], [29.72, 1.04], [31.3, 1.12], [32.48, 1.05],
 ];
 const zoomAt = (t: number) => {
   let i = 0;
   while (i + 1 < ZS.length && t >= ZS[i + 1][0]) i++;
   const t0 = ZS[i][0], prev = i > 0 ? ZS[i - 1][1] : ZS[i][1];
-  const b = interpolate(t - t0, [0, 0.55], [0, 1], { ...clamp, easing: INOUT });
+  const b = interpolate(t - t0, [0, 0.9], [0, 1], { ...clamp, easing: INOUT });
   const end = i + 1 < ZS.length ? ZS[i + 1][0] : TOTAL;
-  return prev + (ZS[i][1] + 0.035 * ((t - t0) / (end - t0)) - prev) * b;
+  return prev + (ZS[i][1] + 0.02 * ((t - t0) / (end - t0)) - prev) * b;
 };
 
 const Speaker: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const z = zoomAt(t);
-  const dx = Math.sin(t * 0.7) * 10, dy = Math.cos(t * 0.5) * 6;
+  const dx = Math.sin(t * 0.5) * 5, dy = Math.cos(t * 0.4) * 3;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${z})`, transformOrigin: "50% 36%" }}>
-        <Video src={staticFile("speaker3g.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
+        <Video src={staticFile("speaker3.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
       </AbsoluteFill>
     </AbsoluteFill>
   );
@@ -168,19 +167,17 @@ const Block: React.FC<{ dur: number; top: number; children: React.ReactNode }> =
   );
 };
 
+loadFont({ family: "ITX", url: staticFile("ITBL.ttf"), weight: "900" });
 const Sticker: React.FC<{ dur: number }> = ({ dur }) => {
   const fr = useCurrentFrame();
-  const p = reveal(fr, 0, 16), b = reveal(fr, 8, 14);
+  const p = reveal(fr, 0, 18), l2 = reveal(fr, 5, 18);
   const o = interpolate(fr, [dur - 6, dur], [0, 1], clamp);
-  const wob = Math.sin(fr / 7);
+  const ty = { fontFamily: "ITX, sans-serif", fontWeight: 900, color: "#3B3B3D", lineHeight: 1.0, whiteSpace: "nowrap" as const };
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 1040, opacity: 1 - o, filter: `blur(${(1 - p) * 14 + o * 10}px)` }}>
-      <div style={{ position: "relative", transform: `scale(${0.82 + 0.18 * p}) rotate(${-3 + wob * 0.6}deg) translateY(${(1 - p) * 60}px)`, opacity: p }}>
-        <div style={{ background: "#fff", borderRadius: 30, padding: "24px 44px 28px", boxShadow: "0 22px 50px rgba(0,0,0,0.55)", textAlign: "center" }}>
-          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 88, lineHeight: 1.02, color: "#111", letterSpacing: -2.5 }}>2 TA QAVATDAN</div>
-          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 88, lineHeight: 1.04, color: "#111", letterSpacing: -2.5 }}>UY OLMANG</div>
-        </div>
-        <div style={{ position: "absolute", right: -64, top: -100, fontFamily: FONT, fontWeight: 800, fontSize: 220, color: "#FF2B2B", opacity: b, transform: `translateY(${(1 - b) * -90}px) rotate(${12 + wob * 2}deg)`, textShadow: "6px 8px 0 #8E0000, 10px 16px 24px rgba(0,0,0,0.6)" }}>!</div>
+    <AbsoluteFill style={{ alignItems: "center", top: 1080, opacity: 1 - o, filter: `blur(${o * 10}px)` }}>
+      <div style={{ background: "#fff", borderRadius: 34, padding: "24px 36px 28px", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center", opacity: p, transform: `translateY(${(1 - p) * 50 + Math.sin(fr / 20) * 4}px) scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 12}px)` }}>
+        <div style={{ ...ty, fontSize: 74, letterSpacing: -2.5, transform: "scaleY(1.08)" }}>HECH QACHON SHU 2 TA</div>
+        <div style={{ ...ty, fontSize: 66, letterSpacing: -2, marginTop: 6, opacity: l2, transform: `scaleY(1.08) translateY(${(1 - l2) * 20}px)`, filter: `blur(${(1 - l2) * 10}px)` }}>QAVATDAN UY OLMANG</div>
       </div>
     </AbsoluteFill>
   );
@@ -210,10 +207,10 @@ const Card: React.FC<{ dur: number; a: string; k: string; b?: string; emoji?: st
   const na = a.split(" ").length;
   return (
     <Block dur={dur} top={top}>
-      <div style={{ position: "relative", padding: "34px 170px 38px 52px", borderRadius: 44, background: "rgba(255,255,255,0.13)", border: "1.5px solid rgba(255,255,255,0.28)", backdropFilter: "blur(26px)", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", opacity: p, transform: `scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 10}px)`, textAlign: "left" }}>
-        <Words text={`${a} ${k}`} d={3} hlIdx={k.split(" ").map((_, i) => na + i)} style={{ fontFamily: FONT, fontWeight: 600, fontSize: 66, color: "#fff", letterSpacing: -1, whiteSpace: "nowrap" }} />
+      <div style={{ position: "relative", maxWidth: 960, boxSizing: "border-box", padding: "32px 52px 36px 52px", borderRadius: 44, background: "rgba(255,255,255,0.13)", border: "1.5px solid rgba(255,255,255,0.28)", backdropFilter: "blur(26px)", boxShadow: "0 20px 60px rgba(0,0,0,0.35)", opacity: p, transform: `scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 10}px)`, textAlign: "left" }}>
+        <Words text={`${a} ${k}`} d={3} hlIdx={k.split(" ").map((_, i) => na + i)} style={{ fontFamily: FONT, fontWeight: 600, fontSize: 58, color: "#fff", letterSpacing: -1, whiteSpace: "nowrap" }} />
         {b ? <div style={{ marginTop: 4 }}><Words text={b} d={3 + (na + 1) * 3} style={{ fontFamily: FONT, fontWeight: 500, fontSize: 50, color: "rgba(255,255,255,0.92)" }} /></div> : null}
-        {emoji ? <div style={{ position: "absolute", right: 30, top: "50%", fontSize: 110, fontFamily: FONT, transform: `translateY(${-50 + Math.sin(fr / 9) * 6}%) scale(${0.4 + 0.6 * e}) rotate(${(1 - e) * -30 + Math.sin(fr / 13) * 5}deg)`, opacity: e }}>{emoji}</div> : null}
+        {emoji ? <div style={{ position: "absolute", right: 32, top: "50%", fontSize: 96, fontFamily: FONT, transform: `translateY(${-50 + Math.sin(fr / 9) * 6}%) scale(${0.4 + 0.6 * e}) rotate(${(1 - e) * -30 + Math.sin(fr / 13) * 5}deg)`, opacity: e }}>{emoji}</div> : null}
       </div>
     </Block>
   );
@@ -256,8 +253,7 @@ const Cta: React.FC<{ dur: number }> = ({ dur }) => {
       <Words text="Siz nechanchi" style={{ fontFamily: FONT, fontWeight: 700, fontSize: 80, color: "#fff", textShadow: SH, letterSpacing: -1.5 }} />
       <Words text="qavatda yashaysiz?" d={8} style={{ fontFamily: FONT, fontWeight: 700, fontSize: 80, color: "#fff", textShadow: SH, letterSpacing: -1.5 }} />
       <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 16, background: "#fff", borderRadius: 26, padding: "18px 30px", minWidth: 600, opacity: pin, transform: `translateY(${(1 - pin) * 30}px) scale(${0.92 + 0.08 * pin})`, filter: `blur(${(1 - pin) * 8}px)`, boxShadow: "0 16px 40px rgba(0,0,0,0.4)" }}>
-        <span style={{ fontSize: 40, fontFamily: FONT }}>💬</span>
-        <span style={{ fontFamily: FONT, fontWeight: 500, fontSize: 44, color: "#222" }}>{txt.slice(0, typ)}<span style={{ opacity: cur ? 1 : 0, color: ORANGE, fontWeight: 700 }}>|</span></span>
+                <span style={{ fontFamily: FONT, fontWeight: 500, fontSize: 44, color: "#222" }}>{txt.slice(0, typ)}<span style={{ opacity: cur ? 1 : 0, color: ORANGE, fontWeight: 700 }}>|</span></span>
       </div>
     </Block>
   );
@@ -272,7 +268,6 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
   const press = interpolate(fr, [tap, tap + 4, tap + 10], [1, 0.9, 1], clamp);
   const done = fr >= tap + 3;
   const ring = (fr * 3) % 360;
-  const plane = reveal(fr, tap + 3, 18);
   return (
     <Block dur={dur} top={1150}>
       <div style={{ width: 860, padding: "34px 38px", borderRadius: 44, background: "rgba(255,255,255,0.12)", border: "1.5px solid rgba(255,255,255,0.26)", backdropFilter: "blur(28px)", boxShadow: "0 24px 70px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 70}px) scale(${0.92 + 0.08 * p})`, filter: `blur(${(1 - p) * 12}px)`, display: "flex", alignItems: "center", gap: 30 }}>
@@ -286,7 +281,6 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
           <div><Words text="do'stingizga yuboring" d={12} style={{ fontFamily: FONT, fontWeight: 500, fontStyle: "italic", fontSize: 44, color: "rgba(255,255,255,0.9)" }} /></div>
           <div style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 12, padding: "14px 30px", borderRadius: 999, background: done ? "#fff" : ORANGE, transform: `scale(${press})`, opacity: reveal(fr, 16, 14) }}>
             <span style={{ fontFamily: FONT, fontWeight: 700, fontSize: 40, color: done ? "#111" : "#fff" }}>{done ? "Yuborildi ✓" : "Yuborish"}</span>
-            <span style={{ fontSize: 36, fontFamily: FONT, display: "inline-block", transform: done ? `translate(${plane * 60}px, ${-plane * 40}px)` : "none", opacity: done ? 1 - plane : 1 }}>✈️</span>
           </div>
         </div>
       </div>
@@ -298,18 +292,18 @@ type TX = { s: number; e: number; el: (dur: number) => React.ReactNode };
 const TEXTS: TX[] = [
   { s: 0.05, e: 2.28, el: (d) => <Sticker dur={d} /> },
   { s: 2.3, e: 3.6, el: (d) => <Title dur={d} n="1" big="1-qavat" top={150} size={110} /> },
-  { s: 3.62, e: 6.02, el: (d) => <Card dur={d} emoji="💨" a="ko'chaning" k="changi" b="uyingizga kiradi" /> },
+  { s: 3.62, e: 6.02, el: (d) => <Card dur={d} a="ko'chaning" k="changi" b="uyingizga kiradi" /> },
   { s: 6.04, e: 8.5, el: (d) => <Cap dur={d} a="derazangiz oldidan" b="hamma o'tib qaytadi" /> },
   { s: 8.52, e: 11.38, el: (d) => <Title dur={d} big="Namlik" sub="podvalga yaqin bo'lgani uchun" size={136} /> },
   { s: 11.4, e: 14.46, el: (d) => <Cap dur={d} a="sotaman desangiz" b="qiyinroq sotiladi" hl top={1300} /> },
   { s: 14.5, e: 15.88, el: (d) => <Title dur={d} n="2" big="Oxirgi qavat" top={150} size={96} /> },
-  { s: 15.9, e: 17.86, el: (d) => <Card dur={d} emoji="🌧️" a="tom eski bo'lsa" k="suv o'tadi" /> },
+  { s: 15.9, e: 17.86, el: (d) => <Card dur={d} a="tom eski bo'lsa" k="suv o'tadi" /> },
   { s: 17.88, e: 18.8, el: (d) => <Title dur={d} pre="yozda" big="Issiq" size={140} /> },
   { s: 18.8, e: 19.8, el: (d) => <Title dur={d} pre="qishda" big="Sovuq" size={140} /> },
   { s: 19.82, e: 22.1, el: (d) => <Cap dur={d} a="lift buzilsa" b="tepaga piyoda chiqasiz" /> },
   { s: 22.12, e: 24.06, el: (d) => <Title dur={d} pre="eng qulayi" big="o'rtadagi qavatlar" top={70} size={84} /> },
   { s: 24.1, e: 24.94, el: (d) => <Title dur={d} pre="lekin" big="bitta sir bor" top={1320} size={100} /> },
-  { s: 24.96, e: 27.7, el: (d) => <Card dur={d} emoji="🏪" a="1-qavatda" k="do'kon yoki ofis" b="qilmoqchi bo'lsangiz" /> },
+  { s: 24.96, e: 27.7, el: (d) => <Card dur={d} a="1-qavatda" k="do'kon yoki ofis" b="qilmoqchi bo'lsangiz" /> },
   { s: 27.72, e: 29.7, el: (d) => <Title dur={d} big="eng foydali" sub="qavat hisoblanadi" top={1300} size={118} /> },
   { s: 29.72, e: 32.46, el: (d) => <Cta dur={d} /> },
   { s: 32.48, e: TOTAL, el: (d) => <Share dur={d} /> },
