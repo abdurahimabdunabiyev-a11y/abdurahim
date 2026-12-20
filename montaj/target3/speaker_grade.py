@@ -6,7 +6,7 @@ seg=vision.ImageSegmenter.create_from_options(vision.ImageSegmenterOptions(base_
 cap=cv2.VideoCapture(SRC); W,H=1080,1920; fps=30
 p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-crf","14","-preset","fast","-pix_fmt","yuv420p",OUT],stdin=subprocess.PIPE)
 font=ImageFont.truetype("/tmp/claude-0/s/172612407861/scratchpad/rx/public/GeneralSansBold.ttf",900)
-BEH=[(24.08,24.94,"1"),(29.72,32.46,"?")]
+BEH=[]
 yy,xx=np.mgrid[0:H,0:W]
 glow=np.exp(-(((xx-560)/430.0)**2+((yy-640)/520.0)**2))[...,None]
 glowc=np.array([255,120,30],np.float32)  # BGR -> ko'k nur
@@ -37,7 +37,7 @@ while True:
     f=fr.astype(np.float32)
     person=np.clip((f-128)*1.12+128-10,0,255)
     person=person*np.array([0.95,1.0,1.05],np.float32)
-    bg=f*0.16+glow*glowc*0.55
+    bg=f*0.2*np.array([0.92,0.97,1.0],np.float32)
     b=behind(t)
     if b is not None: bg=bg*(1-b)+255*b*0.95
     out=(person*mm+bg*(1-mm))*(0.55+0.45*vig)
