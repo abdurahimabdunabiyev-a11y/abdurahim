@@ -22,8 +22,6 @@ const SPLITS: { s: number; e: number; clips: { src: string; s: number; e: number
   { s: 21.44, e: 25.6, clips: [{ src: "v_plane.mp4", s: 21.44, e: 22.86, trim: 1.2 }, { src: "v_hotel.mp4", s: 22.86, e: 24.12 }, { src: "v_food2.mp4", s: 24.12, e: 25.6 }] },
 ];
 const FULL: { src: string; s: number; e: number; trim?: number; dim?: number; top?: boolean }[] = [
-  { src: "v_fw.mp4", s: 2.52, e: 4.37, dim: 0.25 },
-  { src: "v_men.mp4", s: 4.37, e: 5.3, top: true },
   { src: "v_pcb.mp4", s: 14.88, e: 16.3, dim: 0.3 },
   { src: "v_cell.mp4", s: 16.3, e: 17.74, dim: 0.3 },
   { src: "v_sh.mp4", s: 18.78, e: 20.28, dim: 0.25 },
@@ -202,8 +200,7 @@ export const SEAMS: [number, number, string][] = [
 ];
 
 export const BLOCKS: Block[] = [
-  { s: 2.52, e: 4.37, top: 820, big: ["Yangi yil", 2.52], sub: [["munosabati", 3.24], ["bilan", 3.8]] },
-  { s: 4.37, e: 5.3, top: 300, line: [["o‘zining", 4.37]], big: ["10 ta mijozini", 4.62] },
+  { s: 4.37, e: 5.3, line: [["o‘zining", 4.37]], big: ["10 ta mijozini", 4.62] },
   { s: 5.3, e: 7.8, top: 820, big: ["Xitoyga", 6.12], sub: [["olib", 6.84], ["ketadi", 7.08]] },
   { s: 7.82, e: 10.1, line: [["Xitoyda", 7.84], ["siz", 8.08], ["Premium", 8.24], ["Solar", 8.52], ["bilan", 8.74]], big: ["nima qilasiz?", 9.46] },
   { s: 14.88, e: 17.74, top: 820, big: ["0 dan 100 gacha", 15.38], sub: [["ishlab", 16.22], ["chiqarishini", 16.52], ["ko‘ramiz", 17.24]] },

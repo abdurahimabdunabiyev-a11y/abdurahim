@@ -2,7 +2,7 @@ import subprocess
 SX="/home/user/abdurahim/.claude/skills/ref-montaj/shablon/sfx_real/"
 ev=[]
 for t in [10.16,21.44]: ev.append(("168",t-0.12,-22))
-for t in [2.52,4.37,14.88,16.3,18.78,20.28,25.72,30.8]: ev.append(("175",t-0.08,-24))
+for t in [14.88,16.3,18.78,20.28,25.72,30.8]: ev.append(("175",t-0.08,-24))
 for t in [4.62,6.12,9.46,15.38,19.32,25.76,29.14]: ev.append(("3115",t-0.05,-26))
 for t in [11.78,12.42,12.9,22.88,24.14]: ev.append(("2357",t-0.02,-26))
 for t in [33.5,35.2]: ev.append(("2357",t-0.02,-23))
