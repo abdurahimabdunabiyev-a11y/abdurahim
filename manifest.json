@@ -1,5 +1,5 @@
 {
- "yangilangan": "2026-12-20T10:49+05:00",
+ "yangilangan": "2026-12-20T10:50+05:00",
  "hafta": "2026-12-21 — 2026-12-27",
  "videolar": [
   {
@@ -211,6 +211,21 @@
    "vaqt": "20:00",
    "tavsif": "Premium Solar'dan bitta quyosh paneli olsangiz ham, ismingiz barabanga tushadi. Omadingiz kelsa, Xitoyga tekin borasiz — aviabilet, mehmonxona, ovqat bizdan.",
    "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-26-pm.mp4"
+  },
+  {
+   "sana": "2026-12-27",
+   "slot": "am",
+   "fayl": "2026-12-27-am.mp4",
+   "papka": "KONTENT",
+   "asl_nom": "IMG_7083.MP4",
+   "msg_id": 753,
+   "davomiylik_s": 48.3,
+   "hajm_mb": 97.1,
+   "olcham": "1080x1920",
+   "vertikal": true,
+   "vaqt": "09:00",
+   "tavsif": "Toshkentdagi Xitoy savdo markazida quyosh energetikasi ko'rgazmasi: LONGi, Deye va boshqa brendlarning panel, batareya va invertorlari.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2026-12-27-am.mp4"
   }
  ]
 }
