@@ -180,8 +180,8 @@ const Block: React.FC<{ dur: number; top: number; children: React.ReactNode }> =
   const o = interpolate(fr, [dur - 7, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
   const fy = Math.sin(fr / 24) * 4;
   return (
-    <AbsoluteFill style={{ top, alignItems: "center" }}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", opacity: 1 - o, filter: `blur(${o * 10}px)`, transform: `translateY(${fy - o * 26}px)` }}>{children}</div>
+    <AbsoluteFill style={{ top, alignItems: "center", paddingRight: 80 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", maxWidth: 820, opacity: 1 - o, filter: `blur(${o * 10}px)`, transform: `translateY(${fy - o * 26}px)` }}>{children}</div>
     </AbsoluteFill>
   );
 };
@@ -189,11 +189,13 @@ const BIG: React.CSSProperties = { fontFamily: TF, fontWeight: 700, color: "#fff
 const SMALL: React.CSSProperties = { fontFamily: TF, fontWeight: 500, color: "rgba(255,255,255,0.9)", letterSpacing: "-0.045em", lineHeight: 1.1, textShadow: TSH };
 
 // Asosiy matn: katta qalin qator + kichik qator (pre = kichik qator tepada).
-const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; size?: number; top?: number; dir?: Dir; n?: string }> = ({ dur, big, small, pre, size = 120, top = 1180, dir = "up", n }) => {
+const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; size?: number; top?: number; dir?: Dir; n?: string }> = ({ dur, big, small, pre, size = 120, top = 1100, dir = "up", n }) => {
   const fr = useCurrentFrame();
   const c = reveal(fr, 0, 20);
   const nb = big.split(" ").length;
-  const sz2 = Math.round(size * 0.54);
+  const fit = (txt: string, sz: number, k: number) => Math.min(sz, Math.floor(800 / (txt.length * k)));
+  size = fit(big, size, 0.5);
+  const sz2 = small ? fit(small, Math.round(size * 0.54), 0.48) : Math.round(size * 0.54);
   return (
     <Block dur={dur} top={top}>
       {n ? (
@@ -216,10 +218,10 @@ const Sticker: React.FC<{ dur: number }> = ({ dur }) => {
   const o = interpolate(fr, [dur - 6, dur], [0, 1], clamp);
   const ty = { fontFamily: "ITX, sans-serif", fontWeight: 900, color: "#3B3B3D", lineHeight: 1.0, whiteSpace: "nowrap" as const };
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 1080, opacity: 1 - o, filter: `blur(${o * 10}px)` }}>
+    <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 1020, opacity: 1 - o, filter: `blur(${o * 10}px)` }}>
       <div style={{ background: "#fff", borderRadius: 34, padding: "24px 36px 28px", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center", opacity: p, transform: `translateY(${(1 - p) * 50 + Math.sin(fr / 20) * 4}px) scale(${0.9 + 0.1 * p})`, filter: `blur(${(1 - p) * 12}px)` }}>
-        <div style={{ ...ty, fontSize: 74, letterSpacing: -2.5, transform: "scaleY(1.08)" }}>HECH QACHON SHU 2 TA</div>
-        <div style={{ ...ty, fontSize: 66, letterSpacing: -2, marginTop: 6, opacity: l2, transform: `scaleY(1.08) translateY(${(1 - l2) * 20}px)`, filter: `blur(${(1 - l2) * 10}px)` }}>QAVATDAN UY OLMANG</div>
+        <div style={{ ...ty, fontSize: 62, letterSpacing: -2, transform: "scaleY(1.08)" }}>HECH QACHON SHU 2 TA</div>
+        <div style={{ ...ty, fontSize: 56, letterSpacing: -1.8, marginTop: 6, opacity: l2, transform: `scaleY(1.08) translateY(${(1 - l2) * 20}px)`, filter: `blur(${(1 - l2) * 10}px)` }}>QAVATDAN UY OLMANG</div>
       </div>
     </AbsoluteFill>
   );
@@ -232,38 +234,47 @@ const Cta: React.FC<{ dur: number }> = ({ dur }) => {
   const typ = Math.floor(interpolate(fr, [f(1.65), f(2.55)], [0, txt.length], clamp));
   const cur = Math.floor(fr / 8) % 2 === 0;
   return (
-    <Block dur={dur} top={1190}>
+    <Block dur={dur} top={990}>
       <Words text="siz nechanchi" style={{ fontFamily: TF, fontWeight: 700, fontSize: 84, color: "#fff", textShadow: TSH, letterSpacing: "-0.05em" }} />
       <Words text="qavatda yashaysiz?" d={8} dir="left" style={{ fontFamily: TF, fontWeight: 700, fontSize: 84, color: "#fff", textShadow: TSH, letterSpacing: "-0.05em" }} />
-      <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 16, background: "#fff", borderRadius: 26, padding: "18px 30px", minWidth: 600, opacity: pin, transform: `translateY(${(1 - pin) * 30}px) scale(${0.92 + 0.08 * pin})`, filter: `blur(${(1 - pin) * 8}px)`, boxShadow: "0 16px 40px rgba(0,0,0,0.4)" }}>
+      <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 16, background: "#fff", borderRadius: 26, padding: "18px 30px", minWidth: 560, opacity: pin, transform: `translateY(${(1 - pin) * 30}px) scale(${0.92 + 0.08 * pin})`, filter: `blur(${(1 - pin) * 8}px)`, boxShadow: "0 16px 40px rgba(0,0,0,0.4)" }}>
                 <span style={{ fontFamily: TF, fontWeight: 500, fontSize: 44, color: "#222", letterSpacing: "-0.03em" }}>{txt.slice(0, typ)}<span style={{ opacity: cur ? 1 : 0, color: ORANGE, fontWeight: 700 }}>|</span></span>
       </div>
     </Block>
   );
 };
 
-// Yakun: shisha "ulashish" kartochkasi — avatar, matn, tugma bosiladi → "Yuborildi".
+// Yakun: shisha kartochka — logo, matn, "Yuborish" va "Obuna bo'lish" tugmalari navbat bilan bosiladi.
+const Btn: React.FC<{ label: string; doneLabel: string; at: number; primary?: boolean; show: number }> = ({ label, doneLabel, at, primary, show }) => {
+  const fr = useCurrentFrame();
+  const press = interpolate(fr, [at, at + 4, at + 10], [1, 0.88, 1], clamp);
+  const done = fr >= at + 3;
+  const bg = done ? "rgba(255,255,255,0.95)" : primary ? ORANGE : "rgba(255,255,255,0.14)";
+  return (
+    <div style={{ display: "inline-flex", alignItems: "center", padding: "13px 26px", borderRadius: 999, background: bg, border: primary || done ? "none" : "2px solid rgba(255,255,255,0.7)", transform: `scale(${press * (0.85 + 0.15 * show)})`, opacity: show }}>
+      <span style={{ fontFamily: TF, fontWeight: 700, fontSize: 34, color: done ? "#111" : "#fff", letterSpacing: "-0.03em", whiteSpace: "nowrap" }}>{done ? doneLabel : label}</span>
+    </div>
+  );
+};
 const Share: React.FC<{ dur: number }> = ({ dur }) => {
   const fr = useCurrentFrame();
   const p = reveal(fr, 0, 18);
   const a = reveal(fr, 5, 18);
-  const tap = f(1.35);
-  const press = interpolate(fr, [tap, tap + 4, tap + 10], [1, 0.9, 1], clamp);
-  const done = fr >= tap + 3;
   const ring = (fr * 3) % 360;
+  const bshow = reveal(fr, 14, 14);
   return (
-    <Block dur={dur} top={1150}>
-      <div style={{ width: 860, padding: "34px 38px", borderRadius: 44, background: "rgba(255,255,255,0.12)", border: "1.5px solid rgba(255,255,255,0.26)", backdropFilter: "blur(28px)", boxShadow: "0 24px 70px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 70}px) scale(${0.92 + 0.08 * p})`, filter: `blur(${(1 - p) * 12}px)`, display: "flex", alignItems: "center", gap: 30 }}>
-        <div style={{ position: "relative", width: 150, height: 150, flexShrink: 0, transform: `scale(${0.6 + 0.4 * a})`, opacity: a }}>
-          <div style={{ position: "absolute", inset: -6, borderRadius: 999, background: `conic-gradient(from ${ring}deg, #FF8A1E, #FF2D55, #FFC94D, #FF8A1E)` }} />
-          <div style={{ position: "absolute", inset: 0, borderRadius: 999, background: "#111" }} />
-          <Img src={staticFile("avatar.jpg")} style={{ position: "absolute", inset: 5, width: 140, height: 140, borderRadius: 999, objectFit: "cover" }} />
+    <Block dur={dur} top={1020}>
+      <div style={{ width: 800, boxSizing: "border-box", padding: "30px 32px", borderRadius: 42, background: "rgba(255,255,255,0.12)", border: "1.5px solid rgba(255,255,255,0.26)", backdropFilter: "blur(28px)", boxShadow: "0 24px 70px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 70}px) scale(${0.92 + 0.08 * p})`, filter: `blur(${(1 - p) * 12}px)`, display: "flex", alignItems: "center", gap: 26 }}>
+        <div style={{ position: "relative", width: 140, height: 140, flexShrink: 0, transform: `scale(${0.6 + 0.4 * a})`, opacity: a }}>
+          <div style={{ position: "absolute", inset: -6, borderRadius: 999, background: `conic-gradient(from ${ring}deg, #4AA387, #F6D0A4, #ffffff, #4AA387)` }} />
+          <Img src={staticFile("logo.jpg")} style={{ position: "absolute", inset: 0, width: 140, height: 140, borderRadius: 999, objectFit: "cover" }} />
         </div>
         <div style={{ flex: 1, textAlign: "left" }}>
-          <Words text="uy olmoqchi" d={6} style={{ fontFamily: TF, fontWeight: 700, fontSize: 54, color: "#fff", letterSpacing: "-0.05em" }} />
-          <div><Words text="do'stingizga yuboring" d={12} dir="left" style={{ fontFamily: TF, fontWeight: 500, fontSize: 44, color: "rgba(255,255,255,0.9)", letterSpacing: "-0.04em" }} /></div>
-          <div style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 12, padding: "14px 30px", borderRadius: 999, background: done ? "#fff" : ORANGE, transform: `scale(${press})`, opacity: reveal(fr, 16, 14) }}>
-            <span style={{ fontFamily: TF, fontWeight: 700, fontSize: 40, color: done ? "#111" : "#fff", letterSpacing: "-0.03em" }}>{done ? "Yuborildi ✓" : "Yuborish"}</span>
+          <Words text="uy olmoqchi" d={6} style={{ fontFamily: TF, fontWeight: 700, fontSize: 52, color: "#fff", letterSpacing: "-0.05em" }} />
+          <div><Words text="do'stingizga yuboring" d={12} dir="left" style={{ fontFamily: TF, fontWeight: 500, fontSize: 40, color: "rgba(255,255,255,0.9)", letterSpacing: "-0.04em" }} /></div>
+          <div style={{ marginTop: 16, display: "flex", gap: 12 }}>
+            <Btn label="Yuborish" doneLabel="Yuborildi ✓" at={f(1.2)} primary show={bshow} />
+            <Btn label="Obuna bo'lish" doneLabel="Obuna bo'ldingiz ✓" at={f(1.9)} show={bshow} />
           </div>
         </div>
       </div>
@@ -274,20 +285,20 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
 type TX = { s: number; e: number; el: (dur: number) => React.ReactNode };
 const TEXTS: TX[] = [
   { s: 0.05, e: 2.28, el: (d) => <Sticker dur={d} /> },
-  { s: 2.3, e: 3.6, el: (d) => <Two dur={d} n="1" big="1-qavat" size={128} top={40} /> },
+  { s: 2.3, e: 3.6, el: (d) => <Two dur={d} n="1" big="1-qavat" size={110} top={210} /> },
   { s: 3.62, e: 6.02, el: (d) => <Two dur={d} big="ko'chaning changi" small="uyingizga kiradi" size={104} /> },
   { s: 6.04, e: 8.5, el: (d) => <Two dur={d} big="derazangiz oldidan" small="hamma o'tib qaytadi" size={100} dir="left" /> },
   { s: 8.52, e: 11.38, el: (d) => <Two dur={d} big="namlik" small="podvalga yaqin bo'lgani uchun" size={150} /> },
-  { s: 11.4, e: 14.46, el: (d) => <Two dur={d} big="sotaman desangiz" small="qiyinroq sotiladi" size={104} top={1260} dir="left" /> },
-  { s: 14.5, e: 15.88, el: (d) => <Two dur={d} n="2" big="oxirgi qavat" size={120} top={40} /> },
+  { s: 11.4, e: 14.46, el: (d) => <Two dur={d} big="sotaman desangiz" small="qiyinroq sotiladi" size={104} top={1000} dir="left" /> },
+  { s: 14.5, e: 15.88, el: (d) => <Two dur={d} n="2" big="oxirgi qavat" size={104} top={210} /> },
   { s: 15.9, e: 17.86, el: (d) => <Two dur={d} big="tom eski bo'lsa" small="yomg'irda suv o'tadi" size={110} dir="left" /> },
   { s: 17.88, e: 18.8, el: (d) => <Two dur={d} big="yozda issiq" size={130} /> },
   { s: 18.8, e: 19.8, el: (d) => <Two dur={d} big="qishda sovuq" size={130} dir="left" /> },
   { s: 19.82, e: 22.1, el: (d) => <Two dur={d} big="lift buzilsa" small="tepaga piyoda chiqasiz" size={116} /> },
-  { s: 22.12, e: 24.06, el: (d) => <Two dur={d} pre="eng qulayi" big="o'rtadagi qavatlar" size={96} top={50} dir="left" /> },
-  { s: 24.1, e: 24.94, el: (d) => <Two dur={d} pre="lekin" big="bitta sir bor" size={110} top={1280} /> },
+  { s: 22.12, e: 24.06, el: (d) => <Two dur={d} pre="eng qulayi" big="o'rtadagi qavatlar" size={92} top={200} dir="left" /> },
+  { s: 24.1, e: 24.94, el: (d) => <Two dur={d} pre="lekin" big="bitta sir bor" size={110} top={1000} /> },
   { s: 24.96, e: 27.7, el: (d) => <Two dur={d} big="do'kon yoki ofis" small="1-qavatni qilmoqchi bo'lsangiz" size={108} dir="left" /> },
-  { s: 27.72, e: 29.7, el: (d) => <Two dur={d} big="eng foydali" small="qavat hisoblanadi" size={124} top={1270} /> },
+  { s: 27.72, e: 29.7, el: (d) => <Two dur={d} big="eng foydali" small="qavat hisoblanadi" size={124} top={1000} /> },
   { s: 29.72, e: 32.46, el: (d) => <Cta dur={d} /> },
   { s: 32.48, e: TOTAL, el: (d) => <Share dur={d} /> },
 ];
