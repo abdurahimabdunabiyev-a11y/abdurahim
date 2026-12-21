@@ -34,10 +34,9 @@ const IMGS: { src: string; s: number; e: number; fl?: Fl; kb: Kb; from?: number;
   { src: "x10/17341.mp4", s: 18.74, e: 21.86, kb: { s0: 1.0, s1: 1.06 }, from: 1 },
   { src: "x10/47257.mp4", s: 21.86, e: 23.0, kb: { s0: 1.0, s1: 1.05 }, from: 3 },
   { src: "x10/34737.mp4", s: 23.0, e: 24.24, kb: { s0: 1.0, s1: 1.05 }, from: 4 },
-  { src: "x10/44616.mp4", s: 24.24, e: 26.2, kb: { s0: 1.0, s1: 1.06 }, from: 2 },
-  { src: "x10/21073.mp4", s: 26.2, e: 27.98, kb: { s0: 1.0, s1: 1.05 }, from: 8 },
+  { src: "x10/20806.mp4", s: 24.24, e: 27.98, kb: { s0: 1.0, s1: 1.1 }, from: 1 },
   { src: "x10/7029.mp4", s: 27.98, e: 30.2, kb: { s0: 1.0, s1: 1.06 }, from: 20.5 },
-  { src: "x10/4030.mp4", s: 30.2, e: 32.58, kb: { s0: 1.0, s1: 1.06 }, from: 1 },
+  { src: "x10/31089.mp4", s: 30.2, e: 34.6, kb: { s0: 1.0, s1: 1.1 }, from: 1 },
 ];
 
 // Spiker: yaqin/uzoq (har gapda almashadi)
