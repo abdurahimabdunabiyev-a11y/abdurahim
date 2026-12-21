@@ -1,0 +1,7 @@
+YouTube v1 — oddiy kesib ulash (1920x1080, 30fps)
+1. A0489 0.80-12.90
+2. A0490 0.00-106.00   (oxiridagi Qashqadaryo savoli, javobsiz - kesildi)
+3. A0491 0.00-32.60    (Hi-MO savoliga chala javob - kesildi)
+4. A0493 0.55-67.60
+5. A0493 71.30-96.10   (oxiridagi gap-so'z kesildi)
+Olinmadi: A0492 (A0493 bilan bir xil savol), A0494 (4 s gap-so'z), A0495 (ovozsiz ombor kadri - B-roll uchun)

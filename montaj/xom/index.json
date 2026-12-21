@@ -800,5 +800,44 @@
   "matn": "",
   "segmentlar": [],
   "izoh": ""
+ },
+ "A0493.MP4": {
+  "msg_id": 1760,
+  "link": "https://t.me/c/3977481616/1760",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-21T15:09+05:00",
+  "hajm": "2.75 GB",
+  "duration": 104.1,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
+ },
+ "A0494.MP4": {
+  "msg_id": 1761,
+  "link": "https://t.me/c/3977481616/1761",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-21T15:09+05:00",
+  "hajm": "134 MB",
+  "duration": 4.0,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
+ },
+ "A0495.MP4": {
+  "msg_id": 1762,
+  "link": "https://t.me/c/3977481616/1762",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-21T15:09+05:00",
+  "hajm": "1.07 GB",
+  "duration": 38.54,
+  "size": "3840x2160",
+  "fps": "60000/1001",
+  "matn": "",
+  "segmentlar": [],
+  "izoh": ""
  }
 }
