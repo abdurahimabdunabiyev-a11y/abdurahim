@@ -737,5 +737,29 @@
   "matn": "",
   "segmentlar": [],
   "izoh": ""
+ },
+ "IMG_9192.MOV": {
+  "msg_id": 1765,
+  "link": "https://t.me/c/3977481616/1765",
+  "kim": "Abdunabiyev",
+  "sana": "2026-12-21T16:17+05:00",
+  "hajm": "91 MB",
+  "duration": 40.61,
+  "size": "1080x1920",
+  "fps": "60000/1001",
+  "matn": "~! tagha hengze vaklar arsha k請",
+  "segmentlar": [
+   [
+    30.0,
+    32.7,
+    "~!"
+   ],
+   [
+    32.7,
+    43.04,
+    "tagha hengze vaklar arsha k請"
+   ]
+  ],
+  "izoh": ""
  }
 }
