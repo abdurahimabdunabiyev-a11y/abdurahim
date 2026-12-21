@@ -29,7 +29,6 @@ const ORANGE = "#FF8A1E";
 type Fl = { from: number; to: number };
 type Kb = { s0: number; s1: number; ox?: string; x0?: number; x1?: number; filt?: string; snow?: boolean; ring?: [number, number, number] };
 const IMGS: { src: string; s: number; e: number; fl?: Fl; kb: Kb; from?: number; rate?: number }[] = [
-  { src: "x10/31063.mp4", s: 0, e: 2.1, kb: { s0: 1.0, s1: 1.06 }, from: 0.5 },
   { src: "x10/32520.mp4", s: 8.06, e: 10.24, kb: { s0: 1.0, s1: 1.06 }, from: 2 },
   { src: "x10/47258.mp4", s: 17.12, e: 18.74, kb: { s0: 1.0, s1: 1.05 }, from: 6 },
   { src: "x10/17341.mp4", s: 18.74, e: 21.86, kb: { s0: 1.0, s1: 1.06 }, from: 1 },
@@ -197,7 +196,8 @@ const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; si
   const nb = big.split(" ").length;
   const fit = (txt: string, sz: number, k: number) => Math.min(sz, Math.floor(800 / (txt.length * k)));
   size = fit(big, size, 0.5);
-  const sz2 = small ? fit(small, Math.round(size * 0.54), 0.48) : Math.round(size * 0.54);
+  const lng = [small, pre].filter(Boolean).sort((a, b) => b!.length - a!.length)[0];
+  const sz2 = Math.min(lng ? fit(lng, Math.round(size * 0.54), 0.48) : Math.round(size * 0.54), 96);
   return (
     <Block dur={dur} top={top}>
       {n ? (
@@ -272,8 +272,8 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
     <Block dur={dur} top={1020}>
       <div style={{ width: 800, boxSizing: "border-box", padding: "30px 32px", borderRadius: 42, background: "rgba(255,255,255,0.12)", border: "1.5px solid rgba(255,255,255,0.26)", backdropFilter: "blur(28px)", boxShadow: "0 24px 70px rgba(0,0,0,0.45)", opacity: p, transform: `translateY(${(1 - p) * 70}px) scale(${0.92 + 0.08 * p})`, filter: `blur(${(1 - p) * 12}px)`, display: "flex", alignItems: "center", gap: 26 }}>
         <div style={{ position: "relative", width: 140, height: 140, flexShrink: 0, transform: `scale(${0.6 + 0.4 * a})`, opacity: a }}>
-          <div style={{ position: "absolute", inset: -6, borderRadius: 999, background: `conic-gradient(from ${ring}deg, #4AA387, #F6D0A4, #ffffff, #4AA387)` }} />
-          <Img src={staticFile("logo.jpg")} style={{ position: "absolute", inset: 0, width: 140, height: 140, borderRadius: 999, objectFit: "cover" }} />
+          <div style={{ position: "absolute", inset: -6, borderRadius: 999, background: `conic-gradient(from ${ring}deg, #2F6B4F, #F2B84B, #ffffff, #2F6B4F)` }} />
+          <Img src={staticFile("x10/logo2.jpg")} style={{ position: "absolute", inset: 0, width: 140, height: 140, borderRadius: 999, objectFit: "cover" }} />
         </div>
         <div style={{ flex: 1, textAlign: "left" }}>
           <Words text="raqamingizni qoldiring" d={6} style={{ fontFamily: TF, fontWeight: 700, fontSize: 46, color: "#fff", letterSpacing: "-0.05em" }} />
@@ -283,7 +283,23 @@ const Share: React.FC<{ dur: number }> = ({ dur }) => {
           </div>
         </div>
       </div>
+      <Arrow />
     </Block>
+  );
+};
+
+// Pastdagi (Instagram) tugmani ko'rsatuvchi strelka — sekin pastga "tepib" turadi.
+const Arrow: React.FC = () => {
+  const fr = useCurrentFrame();
+  const p = reveal(fr, f(1.0), 16);
+  const b = Math.abs(Math.sin(fr / 9)) * 26;
+  return (
+    <div style={{ marginTop: 40, display: "flex", flexDirection: "column", alignItems: "center", opacity: p, transform: `translateY(${b + (1 - p) * -30}px)` }}>
+      <span style={{ fontFamily: TF, fontWeight: 600, fontSize: 40, color: "#fff", letterSpacing: "-0.03em", textShadow: TSH, marginBottom: 8 }}>pastdagi tugmani bosing</span>
+      <svg width={120} height={150} viewBox="0 0 120 150" style={{ filter: "drop-shadow(0 6px 16px rgba(0,0,0,0.45))" }}>
+        <path d="M60 8 L60 120 M18 82 L60 128 L102 82" fill="none" stroke="#F2B84B" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </div>
   );
 };
 
@@ -305,7 +321,7 @@ const Chips: React.FC<{ dur: number; items: [string, number][] }> = ({ dur, item
 
 type TX = { s: number; e: number; el: (dur: number) => React.ReactNode };
 const TEXTS: TX[] = [
-  { s: 0, e: 2.1, el: (d) => <Sticker dur={d} /> },
+  { s: 0, e: 2.1, el: (d) => <Two dur={d} pre="endi imkoniyatlar" big="2x" small="ko'proq" size={300} top={860} /> },
   { s: 2.14, e: 4.42, el: (d) => <Two dur={d} pre="avval" big="va'da qilgandik" size={104} top={1000} /> },
   { s: 4.44, e: 6.08, el: (d) => <Two dur={d} big="5 kishi" small="Xitoyga olib ketamiz" size={140} top={1000} dir="left" /> },
   { s: 6.1, e: 8.04, el: (d) => <Two dur={d} pre="endi" big="10 kishi" size={170} top={980} /> },
