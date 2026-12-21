@@ -217,17 +217,16 @@ const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; si
 
 loadFont({ family: "ITX", url: staticFile("ITBL.ttf"), weight: "900" });
 loadFont({ family: "MXB", url: staticFile("MXB.ttf"), weight: "800" });
-import TRK from "./hooktrack.json";
 const Sticker: React.FC<{ dur: number }> = () => {
   const fr = useCurrentFrame();
   // kadrdagi kamera harakatiga yopishgan (treking) + Still dagi sekin surilish
-  const tr = TRK[Math.min(fr, TRK.length - 1)];
-  const p = fr / f(2.28);
-  const x = tr[0] * 0.7 + (-20 + 40 * p), y = tr[1] * 0.7 + (-10 + 20 * p);
+  // trekingsiz: o'zi sekin, silliq "suzib" turadi
+  const x = Math.sin(fr / 18) * 9, y = Math.sin(fr / 13 + 1) * 7;
+  const rot = Math.sin(fr / 21) * 1.1, sc = 1 + Math.sin(fr / 15) * 0.015;
   const ty = { fontFamily: "MXB, sans-serif", fontWeight: 800, color: "#fff", lineHeight: 1.04, whiteSpace: "nowrap" as const, letterSpacing: -1.2, textShadow: "0 3px 8px rgba(120,40,0,0.35)" };
   return (
     <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 1010 }}>
-      <div style={{ background: "linear-gradient(180deg, #FFA238 0%, #F47A16 55%, #E96510 100%)", borderRadius: 14, padding: "20px 30px 22px", textAlign: "left", transform: `translate(${x}px, ${y}px)`,
+      <div style={{ background: "linear-gradient(180deg, #FFA238 0%, #F47A16 55%, #E96510 100%)", borderRadius: 14, padding: "20px 30px 22px", textAlign: "left", transform: `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${sc})`,
         boxShadow: "inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -3px 0 rgba(150,50,0,0.25), 0 0 34px rgba(255,140,30,0.45), 0 16px 40px rgba(0,0,0,0.45)" }}>
         <div style={{ ...ty, fontSize: 64 }}>HECH QACHON SHU 2 TA</div>
         <div style={{ ...ty, fontSize: 64 }}>QAVATDAN UY OLMANG</div>
