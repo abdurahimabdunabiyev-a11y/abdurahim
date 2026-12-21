@@ -1,0 +1,25 @@
+A0485 11.3 31.5 kirish
+A0490 0 106.0 bozor,kafolat,Longi/Jinko
+A0491 0 32.6 katta obyektlar
+A0493 0.55 67.6 Longi Hi-MO
+A0493 71.3 96.1 qayerga qo'yish
+A0497 41.8 122.4 zavodlarga,narx,Ronma 625
+A0498 0 93.6 showroom: Longi,Jinko Neo 710
+A0498 102.0 215.2 katta vattli,ERA 625
+A0499 1.5 98.0 Ronma 585
+A0500 0.7 47.4 Ronma nega arzon
+A0502 0 61.3 rasmiy diler
+A0506 0 91.2 baraban
+A0516 4.4 49.6 10 marta olsam
+A0516 50.6 63.5 boshqa tovarlar
+A0518 0.7 48.4 invertor,aksessuar
+A0521 0.7 53.6 Leader kabel,partnyor
+A0521 68.6 92.8 FoxESS
+A0521 92.9 157.0 Xitoyda zavodlar
+A0522 0.6 8.6 savol: faqat zavodmi
+A0523 6.8 49.9 dam olish,xarajat
+A0524 9.5 38.6 nega bu imkoniyat
+A0526 12.2 51.4 showroom menejerlar
+A0528 0 22.4 qancha vaqtdan beri
+A0536 3.2 28.9 gaz muammosi
+A0489 0.8 12.9 yakun: nomerim
