@@ -216,17 +216,21 @@ const Two: React.FC<{ dur: number; big: string; small?: string; pre?: string; si
 };
 
 loadFont({ family: "ITX", url: staticFile("ITBL.ttf"), weight: "900" });
-const RED = "#E3202A";
+loadFont({ family: "MXB", url: staticFile("MXB.ttf"), weight: "800" });
+import TRK from "./hooktrack.json";
 const Sticker: React.FC<{ dur: number }> = () => {
   const fr = useCurrentFrame();
-  // animatsiyasiz: darrov turadi, faqat juda sekin "nafas oladi"
-  const fy = Math.sin(fr / 22) * 5, sc = 1 + Math.sin(fr / 30) * 0.008;
-  const ty = { fontFamily: "ITX, sans-serif", fontWeight: 900, color: "#fff", lineHeight: 1.0, whiteSpace: "nowrap" as const, letterSpacing: -1.5, transform: "scaleY(1.1)" };
+  // kadrdagi kamera harakatiga yopishgan (treking) + Still dagi sekin surilish
+  const tr = TRK[Math.min(fr, TRK.length - 1)];
+  const p = fr / f(2.28);
+  const x = tr[0] * 0.7 + (-20 + 40 * p), y = tr[1] * 0.7 + (-10 + 20 * p);
+  const ty = { fontFamily: "MXB, sans-serif", fontWeight: 800, color: "#fff", lineHeight: 1.04, whiteSpace: "nowrap" as const, letterSpacing: -1.2, textShadow: "0 3px 8px rgba(120,40,0,0.35)" };
   return (
-    <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 930 }}>
-      <div style={{ background: RED, borderRadius: 16, padding: "22px 34px 26px", boxShadow: "0 18px 50px rgba(0,0,0,0.45)", textAlign: "center", transform: `translateY(${fy}px) scale(${sc})` }}>
-        <div style={{ ...ty, fontSize: 70 }}>HECH QACHON SHU 2 TA</div>
-        <div style={{ ...ty, fontSize: 64, marginTop: 8 }}>QAVATDAN UY OLMANG</div>
+    <AbsoluteFill style={{ alignItems: "center", paddingRight: 80, top: 1010 }}>
+      <div style={{ background: "linear-gradient(180deg, #FFA238 0%, #F47A16 55%, #E96510 100%)", borderRadius: 14, padding: "20px 30px 22px", textAlign: "left", transform: `translate(${x}px, ${y}px)`,
+        boxShadow: "inset 0 2px 0 rgba(255,255,255,0.35), inset 0 -3px 0 rgba(150,50,0,0.25), 0 0 34px rgba(255,140,30,0.45), 0 16px 40px rgba(0,0,0,0.45)" }}>
+        <div style={{ ...ty, fontSize: 64 }}>HECH QACHON SHU 2 TA</div>
+        <div style={{ ...ty, fontSize: 64 }}>QAVATDAN UY OLMANG</div>
       </div>
     </AbsoluteFill>
   );
