@@ -241,8 +241,8 @@ OYLAR = ["", "yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust
 VIDEO_TZ = {
     "baraban": ("Barabanga koptokcha tashlash 🎲",
                 ["\"Bugun panel olgan mijozlarimiz: [ismlar] — ismlari barabanga tushdi.\"",
-                 "\"Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz.\"",
-                 "\"Bitta panel olsangiz ham, ismingiz shu yerda bo'ladi.\""],
+                 "\"25-dekabr kechqurun jonli efirda g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz.\"",
+                 "\"Bitta xarid qilsangiz ham, sharigingiz shu yerda bo'ladi.\""],
                 "Baraban yonida. G'olib aka koptokchani (ism yozilgan) kameraga ko'rsatib, barabanga tashlaydi va bir aylantiradi. Umid aka oladi."),
     "yuk": ("Yuk keldi / yuk ketdi 🚛",
             ["Keldi bo'lsa: \"Fura keldi — [brend], [nechta panel yoki palet].\"",
@@ -252,31 +252,32 @@ VIDEO_TZ = {
 }
 
 
-BARABAN_OXIRI = datetime.date(2026, 12, 31)
+BARABAN_OXIRI = datetime.date(2026, 12, 25)  # egasi 22-dek: 25-dek 18:00 gacha xarid, 20:00 jonli efir
 TEL = "📞 +998 78-113-88-33"
 PROGREV = [
-    "<b>⏳ Dekabr tugashiga {n} kun qoldi</b>\n\nBaraban kun sayin to'lib boryapti 🎲 Bugun ham panel olgan mijozlarimizning ismini tashladik.\n\nBitta panel olsangiz ham — ismingiz barabanda. Dekabr oxirida g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz ✈️",
-    "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\nEndi 5 emas, <b>10 kishi</b> boradi: 5 tasi — eng ko'p panel olganlar, 5 tasi — barabandan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
-    "<b>🎲 Bugun ham barabanga yangi ismlar tushdi</b>\n\nSizning ismingiz bormi? 👆\n\nYo'q bo'lsa — hali ulgurasiz. Bitta panel = barabanda bitta ism.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Keyin \"eh, ulgurmadim\" demang ❗️",
-    "<b>Chamadoningiz tayyormi? 🧳</b>\n\nYanvarda 10 nafar mijozimiz biz bilan Xitoyga uchadi.\n\nKim bo'ladi — dekabr oxirida aniqlanadi. Ungacha <b>{n} kun</b> bor, baraban esa har kuni to'lyapti.\n\nPanel olgan har bir mijoz — ishtirokchi.",
-    "<b>⏳ {n} kun.</b>\n\nShuncha vaqtdan keyin dekabr tugaydi va kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — panel oling, ismingiz barabanga tushadi 🎲",
+    "<b>⏳ Efirgacha {n} kun qoldi</b>\n\nBaraban kun sayin to'lib boryapti 🎲 Bugun ham panel olgan mijozlarimizning ismini tashladik.\n\nBitta xarid ham — barabanda bitta sharik. 25-dekabr jonli efirda g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz ✈️",
+    "<b>✈️ Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.</b>\n\nLONGi, Ronma, Deye zavodlari. Yo'l, mehmonxona, ovqat — hammasi Premium Solar'dan.\n\nEndi 5 emas, <b>10 kishi</b> boradi: 5 tasi — eng ko'p panel olganlar, 5 tasi — barabandan.\n\nEfirgacha <b>{n} kun</b> qoldi.",
+    "<b>🎲 Bugun ham barabanga yangi ismlar tushdi</b>\n\nSizning ismingiz bormi? 👆\n\nYo'q bo'lsa — hali ulgurasiz. Har bir xarid = barabanda bitta sharik.\n\nEfirgacha <b>{n} kun</b> qoldi. Keyin \"eh, ulgurmadim\" demang ❗️",
+    "<b>Chamadoningiz tayyormi? 🧳</b>\n\nYanvarda 10 nafar mijozimiz biz bilan Xitoyga uchadi.\n\nKim bo'ladi — 25-dekabr jonli efirda aniqlanadi. Ungacha <b>{n} kun</b> bor, baraban esa har kuni to'lyapti.\n\nPanel olgan har bir mijoz — ishtirokchi.",
+    "<b>⏳ {n} kun.</b>\n\nShundan keyin jonli efirda kim Xitoyga ketishi aniq bo'ladi.\n\nHozir barabanda ismingiz bo'lmasa — panel oling, sharigingiz barabanga tushadi 🎲",
 ]
 
 # Har kuni boshqa matn: "tasavvur qiling" — safarni his qildirish. Faqat tasdiqlangan faktlar:
-# yanvar, 7 kun, 10 kishi (5 top + 5 baraban), LONGi/Ronma/Deye zavodlari, yo'l/mehmonxona/ovqat — Premium Solar'dan.
+# yanvar, 7 kun (3 kun zavodlar ekskursiya + 4 kun sayohat/dam olish), 10 kishi (5 top + 5 baraban), LONGi/Ronma/Deye,
+# chipta/mehmonxona/ovqat — Premium Solar'dan. Xarid 25-dek 18:00 gacha, 1 xarid = 1 sharik, efir 25-dek 20:00.
 XITOY_KUN = {
-    "12-17": "<b>✈️ Tasavvur qiling: yanvar, aeroport</b>\n\nQo'lingizda chamadon, yoningizda turli viloyatdan 9 ta usta va diler. Chipta, mehmonxona, ovqat — hammasi to'langan. Siz faqat pasportni olasiz.\n\nShu 10 kishidan biri siz bo'lasizmi?\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Bitta panel olsangiz ham — ismingiz barabanda 🎲",
-    "12-18": "<b>🏭 Panel qanday tug'iladi?</b>\n\nHar kuni qo'lingizdan o'nlab panel o'tadi. Lekin uning qanday yasalishini o'z ko'zingiz bilan ko'rganmisiz?\n\nYanvarda — LONGi zavodida. Keyin mijozga \"buni zavodda o'zim ko'rganman\" deysiz. Bu gapning kuchini o'zingiz bilasiz 😉\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
-    "12-19": "<b>🥢 Xitoyda birinchi kechki ovqat</b>\n\nKun bo'yi zavodda yurdingiz. Kechqurun katta aylanma stol, stol aylanadi — har kim xohlagan taomini oladi. Atrofda boshqa viloyatlardan kelgan ustalar, gap — panel, mijoz, obyekt.\n\nHisobni so'ramaysiz — Premium Solar'dan 🙂\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Barabanda ismingiz bormi?",
-    "12-21": "<b>🌃 Kechki Xitoy</b>\n\nIsh tugadi. Shahar chiroqlari yonadi, osmono'par binolar, tunda ham qaynab turgan ko'chalar.\n\nOilangizga video yuborasiz: \"Qaranglar, qayerdaman!\" 📱\n\nShunday yanvar sizni kutyaptimi? Dekabr tugashiga <b>{n} kun</b> qoldi.",
-    "12-22": "<b>❓ Savolingizni zavodga o'zingiz berasiz</b>\n\nNega bir panel 25 yil yuradi, boshqasi 3 yilda xiralashadi? Original qanday ajraladi? Yangi texnologiyalar qachon keladi?\n\nYanvarda bu savollarni Xitoyda, zavodning o'zida berasiz — Ronma, LONGi, Deye.\n\nQaysi savolni birinchi berardingiz? Izohga yozing 👇 Dekabr tugashiga <b>{n} kun</b>.",
-    "12-23": "<b>📸 \"LONGi zavodida\"</b>\n\nShu yozuv bilan Instagram'ga bitta rasm qo'yasiz. Mijozlaringiz sizga boshqacha qaraydi: bu usta zavodning o'zida bo'lgan.\n\nBunday reklamani pulga ham sotib ololmaysiz.\n\nDekabr tugashiga <b>{n} kun</b> qoldi. Bitta panel = barabanda bitta ism 🎲",
-    "12-24": "<b>🗓 7 kun — bir umrga esdalik</b>\n\nZavodlar, katta shaharlar, yangi do'stlar. Bu ish safari emas — mukofot sayohati. Yil bo'yi ishlagan ustaga yaxshi dam.\n\nYo'l, mehmonxona, ovqat — Premium Solar'dan.\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
-    "12-25": "<b>🧳 Chamadonga nima solasiz?</b>\n\n• Issiq kurtka — yanvar 🧥\n• Qulay oyoq kiyim — zavodda ko'p yurasiz 👟\n• Powerbank — rasm ko'p bo'ladi 😄\n\nPul-chi? Yo'l, mehmonxona, ovqat — Premium Solar'dan.\n\nSiz birinchi nima solardingiz? Izohga yozing 👇 Dekabr tugashiga <b>{n} kun</b>.",
-    "12-26": "<b>👥 Kimlar bilan borasiz?</b>\n\n10 kishi: dekabrda eng ko'p panel olgan 5 nafar va barabandan 5 nafar omadli. Turli viloyatlardan — bir hafta birga.\n\nBu tanishuvlar keyin hamkorlik va buyurtma bo'lib qaytadi 🤝\n\nDekabr tugashiga <b>{n} kun</b> qoldi.",
-    "12-28": "<b>📞 Tasavvur qiling, telefon jiringladi</b>\n\n— Assalomu alaykum, Premium Solar'dan. Tabriklaymiz, siz Xitoyga ketyapsiz!\n\nShu qo'ng'iroqni olish uchun <b>{n} kun</b> qoldi. Barabanda ismingiz bo'lsin 🎲",
-    "12-29": "<b>✈️ Bulutlar ustida</b>\n\nSamolyot oynasidan bulutlarga qarab ketyapsiz. Bir necha soatdan keyin — Xitoy, zavodlar, yangi taassurotlar.\n\nShu o'rindiq kimniki bo'ladi — dekabr oxirida aniq bo'ladi. <b>{n} kun</b> qoldi. Bugun panel olsangiz — siz ham barabandasiz.",
-    "12-30": "<b>⏳ Ertaga — oxirgi kun</b>\n\nYanvarda 10 kishi Xitoyda bo'ladi, qolganlar kanaldan kuzatadi.\n\nSiz qaysi tomonda bo'lasiz? Barabanga ism tushishi uchun bugun va ertaga bor 🎲",
+    "12-17": "<b>✈️ Tasavvur qiling: yanvar, aeroport</b>\n\nQo'lingizda chamadon, yoningizda turli viloyatdan 9 ta usta va diler. Chipta, mehmonxona, ovqat — hammasi to'langan. Siz faqat pasportni olasiz.\n\nShu 10 kishidan biri siz bo'lasizmi?\n\nEfirgacha <b>{n} kun</b> qoldi. Bitta xarid ham — barabanda bitta sharik 🎲",
+    "12-18": "<b>🏭 Panel qanday tug'iladi?</b>\n\nHar kuni qo'lingizdan o'nlab panel o'tadi. Lekin uning qanday yasalishini o'z ko'zingiz bilan ko'rganmisiz?\n\nYanvarda — LONGi zavodida. Keyin mijozga \"buni zavodda o'zim ko'rganman\" deysiz. Bu gapning kuchini o'zingiz bilasiz 😉\n\nEfirgacha <b>{n} kun</b> qoldi.",
+    "12-19": "<b>🥢 Xitoyda birinchi kechki ovqat</b>\n\nKun bo'yi zavodda yurdingiz. Kechqurun katta aylanma stol, stol aylanadi — har kim xohlagan taomini oladi. Atrofda boshqa viloyatlardan kelgan ustalar, gap — panel, mijoz, obyekt.\n\nHisobni so'ramaysiz — Premium Solar'dan 🙂\n\nEfirgacha <b>{n} kun</b> qoldi. Barabanda ismingiz bormi?",
+    "12-21": "<b>🌃 Kechki Xitoy</b>\n\nIsh tugadi. Shahar chiroqlari yonadi, osmono'par binolar, tunda ham qaynab turgan ko'chalar.\n\nOilangizga video yuborasiz: \"Qaranglar, qayerdaman!\" 📱\n\nShunday yanvar sizni kutyaptimi? Efirgacha <b>{n} kun</b> qoldi.",
+    "12-22": "<b>❓ Savolingizni zavodga o'zingiz berasiz</b>\n\nNega bir panel 25 yil yuradi, boshqasi 3 yilda xiralashadi? Original qanday ajraladi?\n\nYanvarda bu savollarni Xitoyda, zavodning o'zida berasiz — Ronma, Deye, LONGi.\n\nQaysi savolni birinchi berardingiz? Izohga yozing 👇 25-dekabr efirigacha <b>{n} kun</b>.",
+    "12-23": "<b>📸 \"LONGi zavodida\"</b>\n\nShu yozuv bilan Instagram'ga bitta rasm qo'yasiz. Mijozlaringiz sizga boshqacha qaraydi: bu usta zavodning o'zida bo'lgan.\n\nBunday reklamani pulga ham sotib ololmaysiz.\n\nEfirgacha <b>{n} kun</b>. Har bir xarid = barabanda bitta sharik 🎲",
+    "12-24": "<b>⏳ Ertaga 20:00 — jonli efir</b>\n\nErtaga Xitoyga boradigan 10 kishini jonli efirda aniqlaymiz: Instagram, Telegram, YouTube.\n\nBarabanga sharik tushishi uchun ertaga soat 18:00 gacha vaqt bor.\n\n7 kun: 3 kun zavodlar, 4 kun sayohat va dam olish. Chipta, mehmonxona, ovqat — Premium Solar'dan ✈️",
+    "12-25": "<b>🔴 Bugun 20:00 — jonli efir!</b>\n\nBugun Xitoyga ketadigan 10 kishi aniqlanadi. Instagram, Telegram va YouTube'da jonli.\n\nPanel olish uchun oxirgi muddat — <b>bugun 18:00</b>. Har bir xarid = barabanda bitta sharik 🎲\n\nEfirda ko'rishguncha!",
+    "12-26": "<b>🎉 10 g'olib aniqlandi!</b>\n\nKecha jonli efirda Xitoyga boradigan 10 kishi aniqlandi. Hammasini tabriklaymiz!\n\nJamoamiz g'oliblar bilan bog'lanib, safarga tayyorgarlikni boshladi. Yanvarda — Ronma, Deye va LONGi zavodlari ✈️",
+    "12-28": "<b>🗓 Safar rejasi: 7 kun</b>\n\n• 3 kun — Ronma, Deye va LONGi zavodlariga ekskursiya 🏭\n• 4 kun — sayohat va dam olish 🌃\n\nChipta, mehmonxona, ovqat — hammasi Premium Solar'dan. G'oliblarimiz yanvarda yo'lga chiqadi.",
+    "12-29": "<b>✈️ Bulutlar ustida</b>\n\nYanvarda 10 g'olibimiz samolyot oynasidan bulutlarga qarab Xitoyga uchadi.\n\nSafardan lavhalarni shu kanalda ko'rsatamiz — zavod ichidan ham 📸 Kuzatib boring!",
+    "12-30": "<b>🙏 Rahmat, akalar!</b>\n\nDekabrda aksiyada qatnashgan har bir mijozimizga rahmat. Bu safar Xitoyga 10 kishi boradi.\n\nPremium Solar'da bu oxirgi aksiya emas — kanalni kuzatib boring 🤝",
 }
 
 
@@ -284,7 +285,7 @@ def cmd_progrev():
     """poster.py progrev — kanalga kunlik qisqa Xitoy/baraban progrevi (31-dekabrgacha, kuniga bir marta)."""
     today = datetime.datetime.now(TZ).date()
     n = (BARABAN_OXIRI - today).days
-    if n < 0:
+    if n < 0 and f"{today:%m-%d}" not in XITOY_KUN:
         print("baraban tugagan — progrev yo'q"); return
     sent_p = BASE / "navbat" / "progrev_yuborildi.json"
     sent = load(sent_p, [])
@@ -297,9 +298,9 @@ def cmd_progrev():
     if f"{today:%m-%d}" in XITOY_KUN:
         body = XITOY_KUN[f"{today:%m-%d}"].format(n=n)
     elif n == 0:
-        body = "<b>❗️ Bugun dekabrning oxirgi kuni</b>\n\nBarabanga ism tushishi uchun oxirgi imkoniyat. Bugun panel olgan mijoz ham ishtirokchi.\n\nTez orada g'oliblarni aniqlaymiz — kanalni kuzatib boring 🎲"
+        body = "<b>❗️ Bugun — oxirgi kun</b>\n\nSoat 18:00 gacha panel olgan mijoz ham ishtirokchi. 20:00 da jonli efirda g'oliblarni aniqlaymiz 🎲"
     elif n <= 3:
-        body = f"<b>🔥 Oxirgi {n} kun!</b>\n\nDekabr tugayapti. Ulgurib qolganlar — yanvarda biz bilan Xitoyda ✈️\n\nBitta panel olsangiz ham — ismingiz barabanda."
+        body = f"<b>🔥 Oxirgi {n} kun!</b>\n\n25-dekabr 18:00 gacha ulgurganlar — barabanda. Yanvarda biz bilan Xitoyda ✈️\n\nHar bir xarid = barabanda bitta sharik."
     else:
         # yakshanba — ish kuni emas: "bugun ham ism tashladik" degan matnlar chiqmaydi
         pool = [1, 3, 4] if today.weekday() == 6 else range(len(PROGREV))
