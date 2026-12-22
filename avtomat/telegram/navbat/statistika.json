@@ -1,27 +1,176 @@
 {
- "olingan": "2026-12-20T09:00+05:00",
+ "olingan": "2026-12-22T14:22+05:00",
  "postlar": [
+  {
+   "id": 258,
+   "sana": "2026-12-22T08:15",
+   "boshi": "25-декабр жонли эфирни соат нечида қилсак сизга қулай?",
+   "korish": 93,
+   "reaksiya": 0,
+   "tur": "poll",
+   "poll": [
+    [
+     "18:00",
+     "27"
+    ],
+    [
+     "19:00",
+     "13"
+    ],
+    [
+     "20:00",
+     "33"
+    ],
+    [
+     "21:00",
+     "20"
+    ],
+    [
+     "Қайси вақт бўлса ҳам кўраман 🔥",
+     "7"
+    ]
+   ],
+   "ovoz": 15
+  },
+  {
+   "id": 257,
+   "sana": "2026-12-22T06:47",
+   "boshi": "🔥   Ҳали шанс бор — 3 кун!   Акалар, Хитойга кетадиган 10 киши 25-декабр куни жонли эфирда",
+   "korish": 175,
+   "reaksiya": 0,
+   "tur": "post"
+  },
+  {
+   "id": 256,
+   "sana": "2026-12-22T06:37",
+   "boshi": "🇨🇳   Хитой сафари: 25-декабр, 20:00 — жонли эфир   Акалар, кутилган кун белгиланди. 25-дек",
+   "korish": 192,
+   "reaksiya": 0,
+   "tur": "post"
+  },
+  {
+   "id": 255,
+   "sana": "2026-12-22T06:28",
+   "boshi": "",
+   "korish": 154,
+   "reaksiya": 0,
+   "tur": "video"
+  },
+  {
+   "id": 254,
+   "sana": "2026-12-22T04:00",
+   "boshi": "❄️   Қишда монтаж: 4 та қоида   Акалар, ўтган ҳафта сўрадик — кўпчилик қишда ҳам ишлаяпти.",
+   "korish": 233,
+   "reaksiya": 2,
+   "tur": "post"
+  },
+  {
+   "id": 253,
+   "sana": "2026-12-21T14:56",
+   "boshi": "🌃   Кечки Хитой   Иш тугади. Шаҳар чироқлари ёнади, осмонўпар бинолар, тунда ҳам қайнаб ту",
+   "korish": 291,
+   "reaksiya": 2,
+   "tur": "post"
+  },
+  {
+   "id": 252,
+   "sana": "2026-12-21T12:45",
+   "boshi": "Акалар, кейинги ҳафта каналда нима ҳақида гаплашамиз?",
+   "korish": 309,
+   "reaksiya": 0,
+   "tur": "poll",
+   "poll": [
+    [
+     "Инверторни тўғри танлаш",
+     "39"
+    ],
+    [
+     "Аккумулятор: керакми, керакмасми",
+     "22"
+    ],
+    [
+     "Мижозга нархни қандай тушунтириш",
+     "33"
+    ],
+    [
+     "Қишда монтаж қилиш",
+     "6"
+    ],
+    [
+     "Изоҳда ўзим ёзаман 👇",
+     "0"
+    ]
+   ],
+   "ovoz": 18
+  },
+  {
+   "id": 251,
+   "sana": "2026-12-21T04:00",
+   "boshi": "📌   Ҳафта хулосаси   Акалар, бу ҳафта каналда:  •  МС4 улагич  — омбир билан сиқманг, икки",
+   "korish": 343,
+   "reaksiya": 1,
+   "tur": "post"
+  },
+  {
+   "id": 250,
+   "sana": "2026-12-20T12:45",
+   "boshi": "Акалар, Хитой заводида биринчи навбатда нимани сўраган бўлардингиз?",
+   "korish": 358,
+   "reaksiya": 0,
+   "tur": "poll",
+   "poll": [
+    [
+     "Панел қандай синовдан ўтади",
+     "22"
+    ],
+    [
+     "Оригинал ва сохтани қандай ажратиш",
+     "22"
+    ],
+    [
+     "Кафолат қандай ишлайди",
+     "11"
+    ],
+    [
+     "Янги технологиялар",
+     "44"
+    ],
+    [
+     "Изоҳда ўзим ёзаман 👇",
+     "0"
+    ]
+   ],
+   "ovoz": 27
+  },
+  {
+   "id": 249,
+   "sana": "2026-12-20T04:00",
+   "boshi": "🇨🇳   Хитой сафари: ким боради?   Акалар, эслатиб қўямиз — январда 10 кишини Хитойга олиб б",
+   "korish": 389,
+   "reaksiya": 2,
+   "tur": "post"
+  },
   {
    "id": 248,
    "sana": "2026-12-18T04:00",
    "boshi": "📦   Омбор: нима бор, қандай олинади   Акалар, кўп сўрашади: \"Омборингизда ўзи нима бор?\"  ",
-   "korish": 280,
-   "reaksiya": 1,
+   "korish": 480,
+   "reaksiya": 2,
    "tur": "post"
   },
   {
    "id": 247,
    "sana": "2026-12-17T14:56",
    "boshi": "✈️   Тасаввур қилинг: январ, аэропорт   Қўлингизда чамадон, ёнингизда турли вилоятдан 9 та",
-   "korish": 301,
-   "reaksiya": 5,
+   "korish": 466,
+   "reaksiya": 6,
    "tur": "post"
   },
   {
    "id": 246,
    "sana": "2026-12-17T14:39",
    "boshi": "😱   Қум учун одам ўлдиришади   Ишонмайсизми? Сувдан кейин дунёда энг кўп ишлатиладиган таб",
-   "korish": 295,
+   "korish": 453,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -29,17 +178,17 @@
    "id": 245,
    "sana": "2026-12-17T12:45",
    "boshi": "Акалар, монтажда энг кўп қайси жойда муаммо чиқади?",
-   "korish": 302,
+   "korish": 447,
    "reaksiya": 0,
    "tur": "poll",
    "poll": [
     [
      "МС4 улагич ва кабел",
-     "17"
+     "16"
     ],
     [
      "Инвертор созлаш",
-     "17"
+     "16"
     ],
     [
      "Металл конструксия, маҳкамлаш",
@@ -51,28 +200,28 @@
     ],
     [
      "Мижоз билан келишув",
-     "47"
+     "50"
     ],
     [
      "Изоҳда ўзим ёзаман 👇",
      "13"
     ]
    ],
-   "ovoz": 30
+   "ovoz": 32
   },
   {
    "id": 244,
    "sana": "2026-12-17T04:00",
    "boshi": "🛠   Монтаж мактаби: МС4 улагичдаги 3 та хато   Акалар, стансия ёниб кетса, кўпинча сабаб п",
-   "korish": 347,
-   "reaksiya": 0,
+   "korish": 507,
+   "reaksiya": 1,
    "tur": "post"
   },
   {
    "id": 243,
    "sana": "2026-12-16T14:56",
    "boshi": "✈️   Хитойга 7 кун. Чонтагингиздан 1 тийин кетмайди.   LONGi, Ronma, Deye заводлари. Йўл, ",
-   "korish": 363,
+   "korish": 515,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -80,7 +229,7 @@
    "id": 242,
    "sana": "2026-12-15T14:56",
    "boshi": "⏳   Декабр тугашига 16 кун қолди   Барабан кун сайин тўлиб боряпти   🎲   Бугун ҳам панел о",
-   "korish": 401,
+   "korish": 556,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -88,7 +237,7 @@
    "id": 241,
    "sana": "2026-12-15T13:19",
    "boshi": "🔥   Yangi video chiqdi!  2027-yilda ham ishsiz qolmaydigan 2 ta kasb bor. Ikkinchisi ko'pc",
-   "korish": 398,
+   "korish": 519,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -96,7 +245,7 @@
    "id": 239,
    "sana": "2026-12-15T07:58",
    "boshi": "",
-   "korish": 418,
+   "korish": 526,
    "reaksiya": 1,
    "tur": "video"
   },
@@ -104,7 +253,7 @@
    "id": 238,
    "sana": "2026-12-14T14:56",
    "boshi": "⏳   17 кун.   Шунча вақтдан кейин декабр тугайди ва ким Хитойга кетиши аниқ бўлади.  Ҳозир",
-   "korish": 451,
+   "korish": 559,
    "reaksiya": 2,
    "tur": "post"
   },
@@ -112,7 +261,7 @@
    "id": 237,
    "sana": "2026-12-14T12:45",
    "boshi": "Акалар, Жавоҳирнинг ўйинларини кузатдингизми?",
-   "korish": 483,
+   "korish": 606,
    "reaksiya": 1,
    "tur": "poll",
    "poll": [
@@ -139,7 +288,7 @@
    "id": 236,
    "sana": "2026-12-14T11:31",
    "boshi": "",
-   "korish": 447,
+   "korish": 567,
    "reaksiya": 1,
    "tur": "video"
   },
@@ -147,7 +296,7 @@
    "id": 235,
    "sana": "2026-12-14T04:00",
    "boshi": "🏆   Жавоҳир Синдаров — жаҳон чемпиони!   Акалар, тарихий воқеа! 10-декабр куни Женевада ва",
-   "korish": 516,
+   "korish": 610,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -155,7 +304,7 @@
    "id": 234,
    "sana": "2026-12-13T14:00",
    "boshi": "🇨🇳   Ваъда қилгандик — айтамиз! Хитой сафарига энди 10 киши боради!   Сўровномада биринчи ",
-   "korish": 510,
+   "korish": 568,
    "reaksiya": 6,
    "tur": "post"
   },
@@ -163,7 +312,7 @@
    "id": 233,
    "sana": "2026-12-13T13:00",
    "boshi": "⏳   1 соат қолди!   Акалар, сўровномада овоз бердингизми? Ким тўғри топганини соат  19:00 ",
-   "korish": 429,
+   "korish": 481,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -171,7 +320,7 @@
    "id": 232,
    "sana": "2026-12-13T11:28",
    "boshi": "Акалар, зўр янгилик нима деб ўйлайсиз?   🤔",
-   "korish": 444,
+   "korish": 490,
    "reaksiya": 1,
    "tur": "poll",
    "poll": [
@@ -202,7 +351,7 @@
    "id": 229,
    "sana": "2026-12-13T09:16",
    "boshi": "🤔   Акалар, бу янгилик нима деб ўйлайсиз?   Изоҳга ёзинг — фикрингиз биз учун жуда қизиқ  ",
-   "korish": 439,
+   "korish": 469,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -210,7 +359,7 @@
    "id": 228,
    "sana": "2026-12-13T09:11",
    "boshi": "🤫   Акалар, зўр янгилик бор…   Айтайми, айтмайми?   🤔    Битта ишора бераман: Хитой сафари",
-   "korish": 469,
+   "korish": 505,
    "reaksiya": 1,
    "tur": "post"
   },
@@ -218,7 +367,7 @@
    "id": 227,
    "sana": "2026-12-13T04:00",
    "boshi": "📌   Ҳафта хулосаси   Акалар, бу ҳафта каналда:  • Устани ишни қайтадан қилишга мажбур қила",
-   "korish": 434,
+   "korish": 465,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -226,7 +375,7 @@
    "id": 226,
    "sana": "2026-12-11T14:23",
    "boshi": "🇺🇿    TARIXIY G‘ALABA! O‘ZBEKISTON — SHAXMAT OLAMINING CHO‘QQISIDA!    ♟️    Javohir Sinda",
-   "korish": 538,
+   "korish": 565,
    "reaksiya": 7,
    "tur": "post"
   },
@@ -234,7 +383,7 @@
    "id": 225,
    "sana": "2026-12-10T14:56",
    "boshi": "⏳   Декабр тугашига 21 кун қолди   Барабан кун сайин тўлиб боряпти   🎲   Бугун ҳам панел о",
-   "korish": 576,
+   "korish": 608,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -242,13 +391,13 @@
    "id": 224,
    "sana": "2026-12-10T12:45",
    "boshi": "Хитой заводига борсангиз, биринчи нимани кўрардингиз?",
-   "korish": 588,
+   "korish": 619,
    "reaksiya": 3,
    "tur": "poll",
    "poll": [
     [
      "Панел қандай ясалишини",
-     "13"
+     "15"
     ],
     [
      "Панелни қандай синашини",
@@ -256,24 +405,24 @@
     ],
     [
      "Янги турдаги панелларни",
-     "36"
+     "37"
     ],
     [
      "Инвертор қандай йиғилишини",
-     "3"
+     "2"
     ],
     [
      "Заводдаги нархларни",
-     "49"
+     "46"
     ]
    ],
-   "ovoz": 39
+   "ovoz": 41
   },
   {
    "id": 223,
    "sana": "2026-12-10T04:00",
    "boshi": "Мижоз \"қиммат экан\" деб кетиб қолмасин   Акалар, кўп учрайдиган ҳолат: мижоз рекламада фақ",
-   "korish": 601,
+   "korish": 622,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -281,7 +430,7 @@
    "id": 222,
    "sana": "2026-12-09T14:56",
    "boshi": "⏳   22 кун.   Шунча вақтдан кейин декабр тугайди ва ким Хитойга кетиши аниқ бўлади.  Ҳозир",
-   "korish": 582,
+   "korish": 603,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -289,7 +438,7 @@
    "id": 221,
    "sana": "2026-12-09T13:05",
    "boshi": "",
-   "korish": 588,
+   "korish": 617,
    "reaksiya": 3,
    "tur": "video"
   },
@@ -297,13 +446,13 @@
    "id": 220,
    "sana": "2026-12-09T12:45",
    "boshi": "Акалар, қайси вилоятда ишлайсиз?",
-   "korish": 625,
+   "korish": 652,
    "reaksiya": 4,
    "tur": "poll",
    "poll": [
     [
      "Тошкент шаҳри ва вилояти",
-     "12"
+     "11"
     ],
     [
      "Самарқанд",
@@ -330,13 +479,13 @@
      "9"
     ]
    ],
-   "ovoz": 77
+   "ovoz": 79
   },
   {
    "id": 219,
    "sana": "2026-12-09T10:32",
    "boshi": "",
-   "korish": 537,
+   "korish": 550,
    "reaksiya": 3,
    "tur": "video"
   },
@@ -344,7 +493,7 @@
    "id": 218,
    "sana": "2026-12-09T10:26",
    "boshi": "",
-   "korish": 532,
+   "korish": 555,
    "reaksiya": 4,
    "tur": "video"
   },
@@ -352,7 +501,7 @@
    "id": 217,
    "sana": "2026-12-09T04:00",
    "boshi": "620 ватт ёки 635 ватт — қайси бирини олай?   Акалар, Jinko-нинг бу икки панели  бир хил ка",
-   "korish": 525,
+   "korish": 556,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -360,7 +509,7 @@
    "id": 216,
    "sana": "2026-12-08T15:20",
    "boshi": "Сиз танладингиз — биз ўзгардик   🤝     Акалар, раҳмат! Сўровномада 47 киши овоз берди: 60%",
-   "korish": 515,
+   "korish": 535,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -368,7 +517,7 @@
    "id": 215,
    "sana": "2026-12-08T14:57",
    "boshi": "Чамадонингиз тайёрми?   🧳     Январда 5 нафар мижозимиз биз билан Хитойга учади.  Ким бўла",
-   "korish": 521,
+   "korish": 534,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -376,7 +525,7 @@
    "id": 214,
    "sana": "2026-12-08T12:45",
    "boshi": "Yanvarda boradigan Deye zavodi haqida 3 ta qiziq gap     🏭   Deye 2007-yildan beri inverto",
-   "korish": 520,
+   "korish": 535,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -384,7 +533,7 @@
    "id": 213,
    "sana": "2026-12-08T06:01",
    "boshi": "🇺🇿    Konstitutsiya kuni muborak!   Hurmatli ustalar, hamkorlar va mijozlarimiz! Sizni 8-d",
-   "korish": 443,
+   "korish": 453,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -392,7 +541,7 @@
    "id": 212,
    "sana": "2026-12-08T04:00",
    "boshi": "Ustani ishni qaytadan qilishga majbur qiladigan 4 ta xato     1️⃣    Har xil firmaning ula",
-   "korish": 447,
+   "korish": 459,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -400,7 +549,7 @@
    "id": 211,
    "sana": "2026-12-07T14:56",
    "boshi": "🎲   Bugun ham barabanga yangi ismlar tushdi   Sizning ismingiz bormi?   👆    Yo'q bo'lsa —",
-   "korish": 443,
+   "korish": 452,
    "reaksiya": 5,
    "tur": "post"
   },
@@ -408,7 +557,7 @@
    "id": 210,
    "sana": "2026-12-07T12:55",
    "boshi": "",
-   "korish": 470,
+   "korish": 482,
    "reaksiya": 3,
    "tur": "video"
   },
@@ -416,7 +565,7 @@
    "id": 209,
    "sana": "2026-12-07T12:45",
    "boshi": "O'zbekistonda 88 mingdan ortiq uyda quyosh paneli bor   Energetika vazirligi aytishicha, a",
-   "korish": 498,
+   "korish": 517,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -424,7 +573,7 @@
    "id": 208,
    "sana": "2026-12-07T10:00",
    "boshi": "Ustalar, mijozingiz panel tanlaganda nimaga qaraydi?",
-   "korish": 460,
+   "korish": 471,
    "reaksiya": 3,
    "tur": "poll",
    "poll": [
@@ -451,7 +600,7 @@
    "id": 207,
    "sana": "2026-12-07T04:00",
    "boshi": "Panelni hozir olish kerakmi yoki yanvarni kutish? Xitoy bozoridagi faktlar     📌    Soliq.",
-   "korish": 585,
+   "korish": 597,
    "reaksiya": 4,
    "tur": "post"
   },
@@ -459,7 +608,7 @@
    "id": 206,
    "sana": "2026-12-06T16:08",
    "boshi": "Сизга қайси ёзувда ўқиш қулай? / Sizga qaysi yozuvda o'qish qulay?",
-   "korish": 761,
+   "korish": 767,
    "reaksiya": 1,
    "tur": "poll",
    "poll": [
@@ -478,7 +627,7 @@
    "id": 205,
    "sana": "2026-12-06T15:00",
    "boshi": "✈️   Xitoyga 7 kun. Chontagingizdan 1 tiyin ketmaydi.   LONGi, Ronma, Deye zavodlari. Yo'l",
-   "korish": 843,
+   "korish": 851,
    "reaksiya": 5,
    "tur": "post"
   },
@@ -486,7 +635,7 @@
    "id": 204,
    "sana": "2026-12-06T15:00",
    "boshi": "Panel olishda sizni ham aldashganmi?",
-   "korish": 710,
+   "korish": 717,
    "reaksiya": 4,
    "tur": "poll",
    "poll": [
@@ -513,7 +662,7 @@
    "id": 203,
    "sana": "2026-12-06T12:45",
    "boshi": "Brak panel chiqdi. Kafolat aslida qanday ishlaydi?   Panelda ikki xil kafolat bo'ladi, ko'",
-   "korish": 786,
+   "korish": 792,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -521,7 +670,7 @@
    "id": 202,
    "sana": "2026-12-06T10:00",
    "boshi": "Panel narxi ichida nima bor? 2026-yilda eng qimmat qism — kumush   Ko'pchilik panel narxin",
-   "korish": 670,
+   "korish": 674,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -529,7 +678,7 @@
    "id": 201,
    "sana": "2026-12-06T04:00",
    "boshi": "Bozorda soxta panel bor. Originalni qanday tekshirasiz?   LONGi 2026-yilda Afrika bozoriga",
-   "korish": 650,
+   "korish": 659,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -537,7 +686,7 @@
    "id": 200,
    "sana": "2026-12-05T15:05",
    "boshi": "🇨🇳   Xitoy safari: 5 kishi qanday tanlanadi? Qoidalarni ochiq aytamiz   G'oliblar dekabr o",
-   "korish": 822,
+   "korish": 829,
    "reaksiya": 5,
    "tur": "post"
   },
@@ -545,7 +694,7 @@
    "id": 199,
    "sana": "2026-12-05T13:23",
    "boshi": "Kam vaqt qoldi   ⏳   Baraban mijozlar bilan to'lib boryapti   👆    Har kuni panel olganlar",
-   "korish": 727,
+   "korish": 731,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -553,7 +702,7 @@
    "id": 198,
    "sana": "2026-12-05T13:13",
    "boshi": "",
-   "korish": 646,
+   "korish": 650,
    "reaksiya": 3,
    "tur": "video"
   },
@@ -561,7 +710,7 @@
    "id": 197,
    "sana": "2026-12-05T12:50",
    "boshi": "Qishda mijoz kamaydi. Ustalar dekabr–fevralda nima qiladi?   Avval faktlar:   ☀️   Toshken",
-   "korish": 669,
+   "korish": 676,
    "reaksiya": 3,
    "tur": "post"
   },
@@ -569,7 +718,7 @@
    "id": 196,
    "sana": "2026-12-05T10:11",
    "boshi": "Ustalar: 1 kVt montajni (ishchi kuchi) necha pulga qilasiz?",
-   "korish": 566,
+   "korish": 571,
    "reaksiya": 0,
    "tur": "poll",
    "poll": [
@@ -595,86 +744,6 @@
     ]
    ],
    "ovoz": 56
-  },
-  {
-   "id": 195,
-   "sana": "2026-12-05T10:11",
-   "boshi": "10 kVt obyekt: nechta panel kerak va usta qancha oladi?   Panel soni — oddiy hisob: • 10 0",
-   "korish": 588,
-   "reaksiya": 1,
-   "tur": "post"
-  },
-  {
-   "id": 194,
-   "sana": "2026-12-05T04:00",
-   "boshi": "\"Boshqa joyda arzon ekan\" — mijoz shunday desa, nima deysiz?   Biz ustalar bilan suhbat qi",
-   "korish": 630,
-   "reaksiya": 5,
-   "tur": "post"
-  },
-  {
-   "id": 192,
-   "sana": "2026-12-04T12:14",
-   "boshi": "Har bir xaridorimizning ismini qog'ozga yozib, kapsulaga solib, mana shu barabanga tashlay",
-   "korish": 979,
-   "reaksiya": 8,
-   "tur": "post"
-  },
-  {
-   "id": 191,
-   "sana": "2026-12-04T12:11",
-   "boshi": "",
-   "korish": 1010,
-   "reaksiya": 4,
-   "tur": "video"
-  },
-  {
-   "id": 190,
-   "sana": "2026-12-02T17:32",
-   "boshi": "PREMIUM SOLAR   pinned a photo",
-   "korish": 0,
-   "reaksiya": 0,
-   "tur": "post"
-  },
-  {
-   "id": 189,
-   "sana": "2026-12-02T06:39",
-   "boshi": "",
-   "korish": 2000,
-   "reaksiya": 5,
-   "tur": "video"
-  },
-  {
-   "id": 188,
-   "sana": "2026-12-01T08:11",
-   "boshi": "",
-   "korish": 2210,
-   "reaksiya": 7,
-   "tur": "video"
-  },
-  {
-   "id": 187,
-   "sana": "2026-11-26T08:13",
-   "boshi": "---  Omborimizda nechta Cobaltning puli turibdi deb o'ylaysiz?   😳    Javobini Instagram'd",
-   "korish": 2190,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 186,
-   "sana": "2026-11-22T13:15",
-   "boshi": "Do'stlar, Instagram'da ham bormiz, kirib turinglar    🫂     Panel va elektr energiyasi haq",
-   "korish": 1950,
-   "reaksiya": 3,
-   "tur": "post"
-  },
-  {
-   "id": 185,
-   "sana": "2026-11-22T07:53",
-   "boshi": "Ikki kun oldin omborimiz mana shunaqa to'la edi   👇    Hozir bo'm-bo'sh. Hammasini ustalar",
-   "korish": 1290,
-   "reaksiya": 4,
-   "tur": "post"
   }
  ]
 }
