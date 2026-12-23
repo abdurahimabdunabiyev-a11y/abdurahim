@@ -1,0 +1,30 @@
+A0490 0 106.0 bozor,kafolat,Longi/Jinko
+A0491 0 31.05 katta obyektlar (takror savol kesildi)
+A0493 1.42 67.6 Longi Hi-MO ("Hop" kesildi)
+A0493 71.3 96.1 qayerga qo'yish
+A0497 41.8 122.4 zavodlarga,narx,Ronma 625
+A0498 0 93.6 showroom: Longi,Jinko Neo 710
+A0498 102.0 215.2 katta vattli,ERA 625
+A0499 1.5 98.0 Ronma 585
+A0500 0.7 47.4 Ronma nega arzon
+A0502 0 61.3 rasmiy diler
+A0541 0.5 27.4 nega bizdan olish kerak
+A0541 35.8 54.3 (2 marta aytilgan "eng muhimi" kesildi)
+A0506 0 72.9 baraban
+A0506 83.2 91.2 (narx savoli 2-marta: birinchisi kesildi)
+A0516 6.72 49.6 10 marta olsam ("qayerda qoldim" kesildi)
+A0516 50.6 63.5 boshqa tovarlar
+A0518 0.7 48.4 invertor,aksessuar
+A0521 0.7 53.6 Leader kabel,partnyor
+A0521 68.6 92.8 FoxESS
+A0521 92.9 157.0 Xitoyda zavodlar
+A0522 0.6 8.6 savol: faqat zavodmi
+A0523 6.8 49.9 dam olish,xarajat
+A0524 9.5 38.6 nega bu imkoniyat
+A0526 12.2 51.4 showroom menejerlar
+A0528 0 22.4 qancha vaqtdan beri
+A0536 3.2 14.0 gaz muammosi
+A0536 22.5 28.9 (A0528 dagi "issiqlik va yorug'lik" takrori kesildi)
+A0537 0.6 100.2 uyga panel: foyda,davlatga sotish,subsidiya
+A0542 0 13.3 rahmat + izohga yozing
+# olib tashlandi: A0485 (boshlovchi yolg'iz kirish), A0489 (mehmon yolg'iz yakun)
