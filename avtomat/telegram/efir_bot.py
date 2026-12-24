@@ -50,12 +50,15 @@ def main():
             roy["eslatildi"] = True
             api("sendMessage", {"chat_id": OWNER, "text": f"🔔 Eslatma yuborildi: {len(roy['odamlar'])} kishi"})
             ROYXAT.write_text(json.dumps(roy, ensure_ascii=False, indent=1))
-        r = api("getUpdates", {"offset": roy["offset"], "timeout": 50, "allowed_updates": ["message"]})
+        r = api("getUpdates", {"offset": roy["offset"], "timeout": 50, "allowed_updates": ["message", "channel_post", "my_chat_member"]})
         if not r.get("ok"):
             time.sleep(5); continue
         for u in r["result"]:
             roy["offset"] = u["update_id"] + 1
-            m = u.get("message") or {}
+            m = u.get("message") or u.get("channel_post") or {}
+            if "my_chat_member" in u:
+                c = u["my_chat_member"]["chat"]
+                st = load(INBOX, {"items": []}); st.setdefault("kanallar", {})[str(c["id"])] = c.get("title"); INBOX.write_text(json.dumps(st, ensure_ascii=False, indent=1))
             f = m.get("from") or {}
             if m.get("chat", {}).get("type") == "private" and (m.get("text") or "").startswith("/start efir"):
                 kun = "Бугун" if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).day == 25 else "Эртага"
@@ -81,10 +84,10 @@ def main():
                 # boshqa xabarlar poster.py inbox'iga saqlanadi (yo'qolmasin)
                 st = load(INBOX, {"offset": 0, "items": []})
                 st["offset"] = max(st.get("offset", 0), u["update_id"] + 1)
-                kind = next((k for k in ("video_note", "voice", "audio", "video", "photo") if k in m), None)
+                kind = next((k for k in ("video_note", "voice", "audio", "video", "photo", "document") if k in m), None)
                 if kind:
                     st["items"].append({"chat_id": m["chat"]["id"], "message_id": m["message_id"], "kind": kind,
-                                        "caption": m.get("caption", ""), "date": m["date"], "used": False})
+                                        "caption": m.get("caption", ""), "chat_title": m["chat"].get("title"), "file_name": (m.get("document") or m.get("video") or {}).get("file_name"), "date": m["date"], "used": False})
                 elif m.get("text"):
                     st.setdefault("notes", []).append({"from": f.get("id"), "text": m["text"], "date": m["date"]})
                 INBOX.write_text(json.dumps(st, ensure_ascii=False, indent=1))
