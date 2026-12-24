@@ -6,11 +6,14 @@ import {
 } from "remotion";
 import track from "./track.json";
 import head from "./head.json";
+import subs from "./subs.json";
 
 loadFont({ family: "IDp", url: staticFile("IDMedium.otf"), weight: "500" });
 loadFont({ family: "IDp", url: staticFile("IDSemiBold.otf"), weight: "600" });
 loadFont({ family: "IDp", url: staticFile("IDBold.otf"), weight: "700" });
 loadFont({ family: "IDp", url: staticFile("IDExtraBold.otf"), weight: "800" });
+loadFont({ family: "Anton", url: staticFile("Anton.ttf"), weight: "400" });
+const AN = "Anton, sans-serif";
 
 const W = 1080, H = 1920, FPS = 30;
 const VIDEO_END = 42.5333;
@@ -53,7 +56,7 @@ const mapPt = (r: number[], x: number, y: number) => { const w = r[6] * x + r[7]
 // ---------- bosh balandligi (maskadan) ----------
 const HT = (head as { top: number[]; x: number[] }).top, HX = (head as { top: number[]; x: number[] }).x;
 
-type Word = { t: string; size: number; at?: number };
+type Word = { t: string; size: number; at?: number; gold?: boolean };
 type Blk = { s: number; e: number; words: Word[]; pre?: string; post?: string; postAt?: number; x?: number; bottom?: number; counter?: boolean; fg?: boolean; fixed?: boolean };
 type Placed = Blk & { yb: number; k: number; anchor: number };
 
@@ -103,10 +106,26 @@ const Reveal: React.FC<{ text: string; d: number; dur: number; size: number; col
       {[...text].map((ch, i) => {
         const p = interpolate(fr, [d + i * stagger, d + i * stagger + 20], [0, 1], { ...clamp, easing: SOFT });
         return (
-          <span key={i} style={{ display: "inline-block", fontFamily: F, fontWeight: weight, fontSize: size, lineHeight: 0.92, letterSpacing: ls, color, textShadow: SH,
+          <span key={i} style={{ display: "inline-block", fontFamily: weight >= 800 ? AN : F, fontWeight: weight >= 800 ? 400 : weight, fontSize: weight >= 800 ? size * 1.12 : size, lineHeight: weight >= 800 ? 1.0 : 0.92, letterSpacing: weight >= 800 ? "0.005em" : ls, color,
+            textShadow: color === GOLD ? "0 0 28px rgba(242,182,50,0.55), 0 4px 18px rgba(0,0,0,0.45)" : SH,
             opacity: p, transform: `translateY(${(1 - p) * size * 0.28}px)` }}>{ch}</span>
         );
       })}
+    </div>
+  );
+};
+
+const Kicker: React.FC<{ text: string; d: number; dur: number; size?: number; align?: "center" | "left" }> = ({ text, d, dur, size = 30, align = "center" }) => {
+  const fr = useCurrentFrame();
+  const p = interpolate(fr, [d, d + 22], [0, 1], { ...clamp, easing: SOFT });
+  const out = interpolate(fr, [dur - 12, dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
+  const line = <div style={{ width: 70 * p, height: 3, background: GOLD, borderRadius: 2, boxShadow: "0 2px 10px rgba(0,0,0,0.4)" }} />;
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: align === "center" ? "center" : "flex-start", gap: 18, opacity: p * (1 - out), marginBottom: 10 }}>
+      {line}
+      <div style={{ fontFamily: F, fontWeight: 700, fontSize: size, letterSpacing: "0.26em", textTransform: "uppercase", color: "#fff", textShadow: SH,
+        transform: `translateY(${(1 - p) * 14}px)` }}>{text}</div>
+      {align === "center" ? line : null}
     </div>
   );
 };
@@ -116,7 +135,7 @@ const Counter: React.FC<{ size: number; d: number; dur: number }> = ({ size, d, 
   const p = interpolate(fr, [d, d + 26], [0, 1], { ...clamp, easing: SOFT });
   const out = interpolate(fr, [dur - 12, dur], [0, 1], clamp);
   return (
-    <div style={{ fontFamily: F, fontWeight: 800, fontSize: size, lineHeight: 0.92, letterSpacing: "-0.05em", color: "#fff", textShadow: SH, fontVariantNumeric: "tabular-nums",
+    <div style={{ fontFamily: AN, fontWeight: 400, fontSize: size * 1.12, lineHeight: 1, letterSpacing: "0.01em", color: "#fff", textShadow: SH, fontVariantNumeric: "tabular-nums",
       opacity: Math.min(1, p * 2.5) * (1 - out), transform: `translateY(${(1 - p) * 30 - out * 18}px)` }}>
       {Math.round(30 * p)} <span style={{ color: GOLD }}>YIL</span>
     </div>
@@ -130,10 +149,10 @@ const Block: React.FC<{ b: Placed }> = ({ b }) => {
   return (
     <AbsoluteFill style={{ transformOrigin: "0 0", transform: css(r) }}>
       <div style={{ position: "absolute", left: (b.x ?? 540) - 700, width: 1400, bottom: H - b.yb, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-        {b.pre ? <Reveal text={b.pre} d={0} dur={dur} size={46 * Math.max(b.k, 0.8)} weight={600} ls="-0.01em" stagger={0.4} /> : null}
+        {b.pre ? <Kicker text={b.pre} d={0} dur={dur} size={32 * Math.max(b.k, 0.85)} /> : null}
         {b.words.map((w, i) => b.counter
           ? <Counter key={i} size={w.size * b.k} d={2} dur={dur} />
-          : <Reveal key={i} text={w.t} d={f(w.at ?? 0) + (b.pre ? 4 : 0)} dur={dur} size={w.size * b.k} />)}
+          : <Reveal key={i} text={w.t} d={f(w.at ?? 0) + (b.pre ? 4 : 0)} dur={dur} size={w.size * b.k} color={w.gold ? GOLD : "#fff"} />)}
         {b.post ? <Reveal text={b.post} d={f(b.postAt ?? 0.5)} dur={dur} size={44 * Math.max(b.k, 0.8)} color={GOLD} weight={700} ls="-0.01em" stagger={0.4} /> : null}
       </div>
     </AbsoluteFill>
@@ -143,16 +162,16 @@ const Block: React.FC<{ b: Placed }> = ({ b }) => {
 // ---------- matnlar (vaqtlar ovozga mos) ----------
 const BLOCKS: Blk[] = [
   { s: 0.15, e: 2.85, bottom: 1000, words: [{ t: "TANISHING", size: 150 }] },
-  { s: 2.85, e: 5.9, bottom: 760, pre: "quyosh paneli va invertor", words: [{ t: "IMPORTYORI", size: 140 }] },
-  { s: 7.81, e: 9.45, bottom: 700, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 170 }] },
+  { s: 2.85, e: 5.9, bottom: 760, pre: "panel va invertor", words: [{ t: "IMPORTYORI", size: 140 }] },
+  { s: 7.81, e: 9.45, bottom: 700, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 170, gold: true }] },
   { s: 12.1, e: 13.45, bottom: 720, pre: "ko‘rib turganingiz", words: [{ t: "OMBORIMIZ", size: 170 }] },
   { s: 15.15, e: 16.55, bottom: 720, pre: "bu yerdan", words: [{ t: "O‘ZBEKISTON", size: 150 }], post: "bo‘ylab", postAt: 0.3 },
-  { s: 22.03, e: 25.68, bottom: 400, pre: "dunyo brendlarining", words: [{ t: "RASMIY", size: 170 }, { t: "HAMKORI", size: 160, at: 0.3 }] },
+  { s: 22.03, e: 25.68, bottom: 400, pre: "dunyo brendlarining", words: [{ t: "RASMIY", size: 170 }, { t: "HAMKORI", size: 160, at: 0.3, gold: true }] },
   { s: 25.71, e: 27.95, bottom: 400, pre: "biz quyosh panel", words: [{ t: "O‘RNATMAYMIZ", size: 130 }] },
-  { s: 27.97, e: 31.45, bottom: 400, pre: "biz ta’minlaymiz", words: [{ t: "USTALAR", size: 130, at: 1.0 }, { t: "KOMPANIYALAR", size: 110, at: 1.5 }, { t: "DILERLAR", size: 130, at: 2.4 }] },
+  { s: 27.97, e: 31.45, bottom: 400, pre: "biz ta’minlaymiz", words: [{ t: "USTALAR", size: 130, at: 1.0 }, { t: "KOMPANIYALAR", size: 110, at: 1.5 }, { t: "DILERLAR", size: 130, at: 2.4, gold: true }] },
   { s: 33.25, fg: true, e: 34.81, bottom: 400, counter: true, pre: "quyosh paneliga", words: [{ t: "30", size: 240 }], post: "kafolat", postAt: 0.5 },
-  { s: 34.81, fg: true, e: 35.45, bottom: 400, pre: "invertorga", words: [{ t: "5 YIL", size: 240 }], post: "kafolat", postAt: 0.4 },
-  { s: 39.4, e: 42.5, fixed: true, fg: true, bottom: 1640, words: [{ t: "OBUNA", size: 170 }, { t: "BO‘LING", size: 160, at: 0.25 }], post: "@premiumsolar.uz", postAt: 0.5 },
+  { s: 34.81, fg: true, e: 35.45, bottom: 400, pre: "invertorga", words: [{ t: "5 YIL", size: 240, gold: true }], post: "kafolat", postAt: 0.4 },
+  { s: 39.4, e: 42.5, fixed: true, fg: true, bottom: 1640, words: [{ t: "OBUNA", size: 170 }, { t: "BO‘LING", size: 160, at: 0.25, gold: true }], post: "@premiumsolar.uz", postAt: 0.5 },
 ];
 const PLACED = BLOCKS.map(place);
 const BRANDS: Placed[] = [];
@@ -175,35 +194,47 @@ const Media: React.FC<{ src: string; slot: number; dur: number; style: React.CSS
   <OffthreadVideo src={staticFile(src)} muted playbackRate={Math.min(1, (dur - 0.08) / slot)} style={style} />
 );
 
+const inOut = (fr: number, D: number) => {
+  const pin = interpolate(fr, [0, 8], [0, 1], { ...clamp, easing: SOFT });
+  const pout = interpolate(fr, [D - 7, D], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  return { op: Math.min(1, pin * 1.6) * (1 - pout), sc: 1 + 0.12 * (1 - pin) + 0.08 * pout, bl: 14 * (1 - pin) + 12 * pout };
+};
+
 const Stack: React.FC<{ b: BR }> = ({ b }) => {
   const fr = useCurrentFrame();
   const D = f(b.e - b.s), slot = b.e - b.s;
-  const RH = 600, G = 18, top0 = (H - (RH * 3 + G * 2)) / 2;
-  const fade = interpolate(fr, [D - 7, D], [1, 0], clamp);
+  const M = 36, G = 22, RH = Math.round((H - 2 * 130 - 2 * G) / 3), top0 = (H - (RH * 3 + G * 2)) / 2;
+  const io = inOut(fr, D);
   return (
-    <AbsoluteFill style={{ backgroundColor: `rgba(8,12,10,${interpolate(fr, [0, 6], [0, 1], clamp) * fade})` }}>
+    <AbsoluteFill style={{ opacity: io.op, filter: io.bl > 0.3 ? `blur(${io.bl}px)` : undefined }}>
+      <AbsoluteFill style={{ background: "radial-gradient(120% 70% at 50% 50%, #12201a, #060a08)" }} />
       {(b.rows ?? []).map((r, i) => {
-        const p = interpolate(fr, [i * 3, i * 3 + 14], [0, 1], { ...clamp, easing: SOFT });
+        const p = interpolate(fr, [i * 3, i * 3 + 16], [0, 1], { ...clamp, easing: SOFT });
         const dir = i % 2 === 0 ? -1 : 1;
-        const z = interpolate(fr, [0, D], [1.1, 1.0]);
-        const lab = r.label ? interpolate(fr, [f(r.at ?? 0), f(r.at ?? 0) + 14], [0, 1], { ...clamp, easing: SOFT }) : 0;
+        const drift = interpolate(fr, [0, D], [dir * 26, -dir * 26]);
+        const lab = r.label ? interpolate(fr, [f(r.at ?? 0), f(r.at ?? 0) + 16], [0, 1], { ...clamp, easing: SOFT }) : 0;
         return (
-          <div key={i} style={{ position: "absolute", left: 0, top: top0 + i * (RH + G), width: W, height: RH, overflow: "hidden", borderRadius: 0,
-            opacity: p * fade, transform: `translateX(${(1 - p) * dir * 120}px)` }}>
-            <div style={{ width: "100%", height: "100%", transform: `scale(${z})` }}>
+          <div key={i} style={{ position: "absolute", left: M, top: top0 + i * (RH + G), width: W - 2 * M, height: RH, overflow: "hidden", borderRadius: 30,
+            boxShadow: "0 24px 60px rgba(0,0,0,0.55)", opacity: p, transform: `translateX(${(1 - p) * dir * 140}px) scale(${0.96 + 0.04 * p})` }}>
+            <div style={{ position: "absolute", left: -40, top: 0, width: W - 2 * M + 80, height: RH, transform: `translateX(${drift}px) scale(1.06)` }}>
               <Media src={r.src} slot={slot} dur={r.dur ?? 1.8} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
             </div>
             {r.label ? (
-              <div style={{ position: "absolute", left: 48, bottom: 40, fontFamily: F, fontWeight: 800, fontSize: 96, letterSpacing: "-0.04em", color: "#fff", textShadow: SH,
-                opacity: lab, transform: `translateY(${(1 - lab) * 30}px)` }}>{r.label}</div>
+              <>
+                <div style={{ position: "absolute", inset: 0, background: `linear-gradient(0deg, rgba(0,0,0,${0.55 * lab}) 0%, rgba(0,0,0,0) 55%)` }} />
+                <div style={{ position: "absolute", left: 44, bottom: 34, display: "flex", alignItems: "center", gap: 18, opacity: lab, transform: `translateY(${(1 - lab) * 24}px)` }}>
+                  <div style={{ width: 6, height: 70, background: GOLD, borderRadius: 3 }} />
+                  <div style={{ fontFamily: F, fontWeight: 800, fontSize: 92, letterSpacing: "-0.04em", color: "#fff", textShadow: SH }}>{r.label}</div>
+                </div>
+              </>
             ) : null}
           </div>
         );
       })}
       {b.label ? (
-        <div style={{ position: "absolute", left: 0, width: W, top: top0 + RH + G + RH / 2 - 70, display: "flex", justifyContent: "center", opacity: fade }}>
-          <div style={{ background: "rgba(8,12,10,0.78)", padding: "22px 44px", borderRadius: 20 }}>
-            <Reveal text={b.label} d={6} dur={D + 20} size={92} />
+        <div style={{ position: "absolute", left: 0, width: W, top: top0 + RH + G + RH / 2 - 64, display: "flex", justifyContent: "center" }}>
+          <div style={{ background: "rgba(6,10,8,0.82)", padding: "20px 46px", borderRadius: 999, border: `2px solid ${GOLD}` }}>
+            <Reveal text={b.label} d={6} dur={D + 20} size={80} />
           </div>
         </div>
       ) : null}
@@ -214,27 +245,84 @@ const Stack: React.FC<{ b: BR }> = ({ b }) => {
 const BRoll: React.FC<{ b: BR }> = ({ b }) => {
   const fr = useCurrentFrame();
   const D = f(b.e - b.s);
-  const pin = interpolate(fr, [0, 8], [0, 1], { ...clamp, easing: SOFT });
-  const pout = interpolate(fr, [D - 8, D], [0, 1], { ...clamp, easing: INOUT });
-  const z = interpolate(fr, [0, D], [1.08, 1.0]);
+  const io = inOut(fr, D);
+  const z = interpolate(fr, [0, D], [1.07, 1.0]);
   return (
-    <AbsoluteFill style={{ opacity: pin * (1 - pout) }}>
+    <AbsoluteFill style={{ opacity: io.op, filter: io.bl > 0.3 ? `blur(${io.bl}px)` : undefined, transform: `scale(${io.sc})` }}>
       <AbsoluteFill style={{ transform: `scale(${z})` }}>
         <Media src={b.src!} slot={b.e - b.s} dur={b.dur ?? 2.3} style={{ width: W, height: H, objectFit: "cover" }} />
       </AbsoluteFill>
       {b.label ? (
-        <div style={{ position: "absolute", left: 0, width: W, top: 760, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-          <Reveal text={b.label} d={3} dur={D} size={b.label.length > 8 ? 128 : 190} />
-          {b.sub ? <Reveal text={b.sub} d={8} dur={D} size={46} color={GOLD} weight={700} ls="-0.01em" stagger={0.4} /> : null}
-        </div>
+        <>
+          <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.0) 45%)" }} />
+          <div style={{ position: "absolute", left: 76, right: 60, bottom: 420, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+            {b.sub ? <Kicker text={b.sub} d={4} dur={D} size={30} align="left" /> : null}
+            <div style={{ display: "flex" }}><Reveal text={b.label} d={6} dur={D} size={b.label.length > 8 ? 130 : 170} /></div>
+          </div>
+        </>
       ) : null}
     </AbsoluteFill>
+  );
+};
+
+// ---------- rang, vinyetka, don ----------
+const Finish: React.FC = () => {
+  const fr = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <AbsoluteFill style={{ background: "radial-gradient(115% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.38) 100%)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,190,120,0.05), rgba(20,60,90,0.06))", mixBlendMode: "soft-light" }} />
+      <svg width={W} height={H} style={{ position: "absolute", opacity: 0.07, mixBlendMode: "overlay" }}>
+        <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={fr % 12} /></filter>
+        <rect width="100%" height="100%" filter="url(#g)" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+
+// ---------- so'zma-so'z subtitr (referens uslubi) ----------
+type SW = { t: number; e: number; w: string; key: boolean };
+const SW_ALL: SW[] = (subs as [number, string][]).map((x, i, a) => ({ t: x[0], e: a[i + 1] ? a[i + 1][0] : x[0] + 0.5, w: x[1].replace("*", ""), key: x[1].startsWith("*") })).filter((x) => x.w && x.t < 39.35 && !(x.t >= 18.4 && x.t < 22.03));
+type Chunk = { s: number; e: number; words: SW[] };
+const CHUNKS: Chunk[] = (() => {
+  const out: Chunk[] = []; let cur: SW[] = [];
+  const flush = () => { if (cur.length) out.push({ s: cur[0].t, e: Math.min(cur[cur.length - 1].e, cur[0].t + 2.2), words: cur }); cur = []; };
+  for (const w of SW_ALL) {
+    const len = cur.reduce((n, x) => n + x.w.length, 0);
+    if (cur.length && (w.key || cur[cur.length - 1].key || cur.length >= 3 || len + w.w.length > 20 || w.t - cur[cur.length - 1].e > 0.4)) flush();
+    cur.push(w);
+  }
+  flush();
+  return out;
+})();
+const Subs: React.FC = () => {
+  const fr = useCurrentFrame();
+  const t = fr / FPS;
+  const c = CHUNKS.find((x) => t >= x.s && t < x.e);
+  if (!c) return null;
+  const out = interpolate(t, [c.e - 0.12, c.e], [1, 0], clamp);
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 1180, display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "baseline", columnGap: 16, opacity: out }}>
+      {c.words.map((w, i) => {
+        const p = interpolate(t, [w.t - 0.04, w.t + 0.16], [0, 1], { ...clamp, easing: SOFT });
+        const st: React.CSSProperties = w.key
+          ? { fontFamily: AN, fontSize: 124, lineHeight: 1, color: GOLD, textTransform: "uppercase", textShadow: "0 0 30px rgba(242,182,50,0.6), 0 6px 20px rgba(0,0,0,0.5)" }
+          : { fontFamily: F, fontWeight: 600, fontSize: 56, lineHeight: 1.05, color: "#fff", letterSpacing: "-0.01em", textShadow: "0 3px 14px rgba(0,0,0,0.75), 0 1px 3px rgba(0,0,0,0.6)" };
+        return <span key={i} style={{ ...st, display: "inline-block", opacity: p, transform: `translateY(${(1 - p) * 22}px) scale(${0.86 + 0.14 * p})`, filter: p < 1 ? `blur(${(1 - p) * 6}px)` : undefined }}>{w.w}</span>;
+      })}
+    </div>
   );
 };
 
 // ---------- klip ulanishlari: silliq zoom-o‘tish ----------
 const joinFx = (fr: number) => {
   let sc = 1, bl = 0;
+  for (const w of SW_ALL) if (w.key) { const d = fr - f(w.t); if (d >= 0 && d < 14) sc *= 1 + 0.06 * interpolate(d, [0, 4, 14], [0, 1, 0], { ...clamp, easing: Easing.out(Easing.cubic) }); }
+  for (const br of BROLLS) {
+    const d = fr - f(br.e);
+    if (d >= -4 && d < 8) { const p = interpolate(d, [-4, 0, 8], [0.6, 1, 0], { ...clamp, easing: Easing.out(Easing.cubic) }); sc *= 1 + 0.07 * p; }
+  }
   for (const j of JOINS) {
     const d = fr - j;
     if (d >= -5 && d < 0) { const p = interpolate(d, [-5, 0], [0, 1], { easing: Easing.in(Easing.cubic) }); sc *= 1 + 0.12 * p; bl = Math.max(bl, 10 * p); }
@@ -264,13 +352,13 @@ export const Isx2: React.FC = () => {
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <AbsoluteFill style={{ transform: `scale(${sc})`, filter: bl > 0.05 ? `blur(${bl}px)` : undefined }}>
-        <Video src={staticFile("isx2_speaker.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
+        <Video src={staticFile("isx2_speaker.mp4")} muted style={{ width: W, height: H, filter: "contrast(1.07) saturate(1.08) brightness(0.98)" }} objectFit="cover" />
         {[...PLACED.filter((b) => !b.fg), ...BRANDS].map((b, i) => (
           <Sequence key={i} name={`Matn: ${b.words.map((w) => w.t).join(" ")}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
             <Block b={b} />
           </Sequence>
         ))}
-        <OffthreadVideo src={staticFile("isx2_person.webm")} transparent muted style={{ position: "absolute", width: W, height: H }} />
+        <OffthreadVideo src={staticFile("isx2_person.webm")} transparent muted style={{ position: "absolute", width: W, height: H, filter: "contrast(1.07) saturate(1.08) brightness(0.98)" }} />
         {PLACED.filter((b) => b.fg).map((b, i) => (
           <Sequence key={`fg${i}`} name={`Matn (old): ${b.words.map((w) => w.t).join(" ")}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
             <Block b={b} />
@@ -282,6 +370,8 @@ export const Isx2: React.FC = () => {
           {b.rows ? <Stack b={b} /> : <BRoll b={b} />}
         </Sequence>
       ))}
+      <Subs />
+      <Finish />
       <Sequence name="Yakun: logo" from={f(VIDEO_END) - 6} layout="none">
         <EndCard />
       </Sequence>
