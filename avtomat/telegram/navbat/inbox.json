@@ -1,5 +1,5 @@
 {
- "offset": 297689899,
+ "offset": 297689913,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -79,6 +79,70 @@
    "kind": "photo",
    "caption": "Акалар, эртага ўша кун! 🔥\n\n25-декабр соат 20:00 да жонли эфирда Хитойга кетадиган 10 кишини аниқлаймиз.\n\nҲали улгурсангиз бўлади: эртага соат 18:00 гача панел олган ҳар бир мижоз барабанда бор. Ҳар бир харид — битта шарик.\n\nКеламан деганларни кутяпмиз, чиройли кутиб оламиз 🤝\n\n💬 Саволингиз бўлса — изоҳда ёзинг, жавоб берамиз 👇\n\nPremium Solar — оптом қуёш панеллари\n📞 +998 78-113-88-33",
    "date": 1798111018,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1862,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119574,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1864,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119648,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1866,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119660,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1867,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119675,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1870,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119717,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1871,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119727,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1872,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798119743,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 961,
+   "kind": "photo",
+   "caption": "🛂 Qizil pasportingizni tayyorlab qo'ying!\n\nErtaga soat 20:00 da barabandan 10 kishi chiqadi. Ular yanvar boshida biz bilan Xitoyga uchadi ✈️\n\nBugun va ertaga 18:00 gacha Premium Solar'dan panel olsangiz, sizning ismingiz ham barabanda bo'ladi. Bitta panel bo'lsa ham.\n\nKim biladi, ertaga g'olib siz bo'lishingiz mumkin 😉\n\n📞 +998 78-113-88-33",
+   "date": 1798122617,
    "used": false
   }
  ],
@@ -212,6 +276,36 @@
    "from": 8452905800,
    "text": "Akani muammosi bartaraf etildi",
    "date": 1798107594
+  },
+  {
+   "from": 812321007,
+   "text": "Хч км борамз дмаяптку😂",
+   "date": 1798119618
+  },
+  {
+   "from": 812321007,
+   "text": "Эртага вохли кбераман",
+   "date": 1798119653
+  },
+  {
+   "from": 812321007,
+   "text": "Нечта болд",
+   "date": 1798119692
+  },
+  {
+   "from": 812321007,
+   "text": "Келаман деган",
+   "date": 1798119695
+  },
+  {
+   "from": 812321007,
+   "text": "Ботизга неч кши босди двоман",
+   "date": 1798121391
+  },
+  {
+   "from": 812321007,
+   "text": "Келаман деб",
+   "date": 1798121400
   }
  ]
 }
