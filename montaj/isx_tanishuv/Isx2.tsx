@@ -2,9 +2,10 @@ import { Audio, Video } from "@remotion/media";
 import { loadFont } from "@remotion/fonts";
 import React from "react";
 import {
-  AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig,
+  AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame,
 } from "remotion";
 import track from "./track.json";
+import head from "./head.json";
 
 loadFont({ family: "IDp", url: staticFile("IDMedium.otf"), weight: "500" });
 loadFont({ family: "IDp", url: staticFile("IDSemiBold.otf"), weight: "600" });
@@ -13,233 +14,226 @@ loadFont({ family: "IDp", url: staticFile("IDExtraBold.otf"), weight: "800" });
 
 const W = 1080, H = 1920, FPS = 30;
 const VIDEO_END = 42.5333;
-export const ISX2_TOTAL = 44.2;
+export const ISX2_TOTAL = 43.9;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const OUT = Easing.bezier(0.16, 1, 0.3, 1);
+const SOFT = Easing.bezier(0.22, 1, 0.36, 1);
 const INOUT = Easing.bezier(0.65, 0, 0.35, 1);
 const F = "IDp, sans-serif";
 const GOLD = "#F2B632";
-const GREEN = "#2FB24C";
-const SH = "0 6px 40px rgba(0,0,0,0.35), 0 2px 6px rgba(0,0,0,0.25)";
+const SH = "0 4px 30px rgba(0,0,0,0.45), 0 1px 4px rgba(0,0,0,0.35)";
 const f = (t: number) => Math.round(t * FPS);
+const LAST = f(VIDEO_END) - 1;
+const JOINS = [362, 546, 994];
 
-// ---------- kamera tracking (har klip ichida, clip boshiga nisbatan affine) ----------
+// ---------- kamera kuzatuvi: har klip uchun gomografiya (3x3) ----------
 type Clip = { start: number; m: number[][] };
 const clips = (track as { clips: Clip[] }).clips;
-const clipOf = (fr: number) => {
-  let i = 0;
-  while (i + 1 < clips.length && fr >= clips[i + 1].start) i++;
-  return i;
+const clipOf = (fr: number) => { let i = 0; while (i + 1 < clips.length && fr >= clips[i + 1].start) i++; return i; };
+const Hm = (fr: number) => { const c = clips[clipOf(fr)]; return c.m[Math.min(Math.max(fr - c.start, 0), c.m.length - 1)]; };
+const mul = (A: number[], B: number[]) => {
+  const r = new Array(9).fill(0);
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) r[i * 3 + j] += A[i * 3 + k] * B[k * 3 + j];
+  return r;
 };
-const mat = (fr: number): number[] => {
-  const c = clips[clipOf(fr)];
-  const k = Math.min(Math.max(fr - c.start, 0), c.m.length - 1);
-  return c.m[k];
+const inv = (m: number[]) => {
+  const [a, b, c, d, e, g, h, i, k] = m;
+  const A = e * k - g * i, B = -(d * k - g * h), C = d * i - e * h;
+  const det = a * A + b * B + c * C;
+  return [A, -(b * k - c * i), b * g - c * e, B, a * k - c * h, -(a * g - c * d), C, -(a * i - b * h), a * e - b * d].map((x) => x / det);
 };
-// rel = M_t * inv(M_a)  (2x3 affine)
-const rel = (fr: number, anchor: number) => {
-  const [a, b, tx, c, d, ty] = mat(Math.min(fr, f(VIDEO_END) - 1));
-  const [A, B, TX, C, D, TY] = mat(anchor);
-  const det = A * D - B * C;
-  const ia = D / det, ib = -B / det, ic = -C / det, id = A / det;
-  const itx = -(ia * TX + ib * TY), ity = -(ic * TX + id * TY);
-  const ra = a * ia + b * ic, rb = a * ib + b * id, rtx = a * itx + b * ity + tx;
-  const rc = c * ia + d * ic, rd = c * ib + d * id, rty = c * itx + d * ity + ty;
-  const k = clipOf(anchor) >= 2 ? 0.55 : 1; // panel devori klipida kuzatuvni yumshatamiz
-  const L = (v: number, id0: number) => id0 + (v - id0) * k;
-  return `matrix(${L(ra, 1)}, ${L(rc, 0)}, ${L(rb, 0)}, ${L(rd, 1)}, ${L(rtx, 0) + (1 - k) * 0}, ${L(rty, 0)})`;
+// anchor kadrdagi ekran koordinatasidan t kadrga
+const relM = (fr: number, anchor: number) => {
+  const t = Math.min(fr, LAST);
+  if (clipOf(t) !== clipOf(anchor)) return [1, 0, 0, 0, 1, 0, 0, 0, 1];
+  return mul(Hm(t), inv(Hm(anchor)));
+};
+const css = (r: number[]) => `matrix3d(${r[0]},${r[3]},0,${r[6]},${r[1]},${r[4]},0,${r[7]},0,0,1,0,${r[2]},${r[5]},0,${r[8]})`;
+const mapPt = (r: number[], x: number, y: number) => { const w = r[6] * x + r[7] * y + r[8]; return [(r[0] * x + r[1] * y + r[2]) / w, (r[3] * x + r[4] * y + r[5]) / w]; };
+
+// ---------- bosh balandligi (maskadan) ----------
+const HT = (head as { top: number[]; x: number[] }).top, HX = (head as { top: number[]; x: number[] }).x;
+
+type Word = { t: string; size: number; at?: number };
+type Blk = { s: number; e: number; words: Word[]; pre?: string; post?: string; postAt?: number; x?: number; bottom?: number; counter?: boolean; fg?: boolean };
+type Placed = Blk & { yb: number; k: number; anchor: number };
+
+// Matn bloki boshga tegmasligi uchun avtomatik joylash
+const place = (b: Blk): Placed => {
+  const anchor = Math.min(f((b.s + b.e) / 2), LAST), cx = b.x ?? 540;
+  const hgt = (k: number) => (b.pre ? 64 : 0) + b.words.reduce((s, w) => s + w.size * k * 0.92 + 4, 0) + (b.post ? 60 : 0);
+  const wid = (k: number) => Math.max(...b.words.map((w) => [...w.t].length * w.size * k * 0.62), 300);
+  let k = 1, yb = b.bottom ?? 900;
+  for (let it = 0; it < 6; it++) {
+    let worst = -1e9;
+    for (let fr = f(b.s); fr < Math.min(f(b.e), LAST); fr += 2) {
+      const r = relM(fr, anchor);
+      const half = wid(k) / 2;
+      for (const px of [cx - half, cx, cx + half]) {
+        const [sx, sy] = mapPt(r, px, yb);
+        if (Math.abs(sx - HX[fr]) < 210) worst = Math.max(worst, sy - (HT[fr] - 40));
+      }
+    }
+    if (worst > 0) yb -= worst + 4;
+    const top = yb - hgt(k);
+    if (top < 80) { const nk = Math.max(0.62, k * (yb - 80) / hgt(k)); if (nk === k) { yb = 80 + hgt(k); break; } k = nk; }
+    if (worst <= 0 && yb - hgt(k) >= 78) break;
+  }
+  return { ...b, yb, k, anchor };
 };
 
-// ---------- silliq zoom (punch-in har blokda) ----------
-const ZC = [0, 2.85, 7.81, 12.07, 14.08, 18.2, 22.03, 25.71, 27.97, 33.13, 34.81];
-const zoomAt = (t: number) => {
-  let i = 0;
-  while (i + 1 < ZC.length && t >= ZC[i + 1]) i++;
-  const lv = (k: number) => (k % 2 === 0 ? 1.0 : 1.06);
-  const from = i === 0 ? 1.0 : lv(i - 1), to = lv(i);
-  const p = interpolate(t - ZC[i], [0, 0.7], [0, 1], { ...clamp, easing: INOUT });
-  return from + (to - from) * p;
-};
-
-// ---------- matn animatsiyasi ----------
-const Letters: React.FC<{ text: string; d: number; dur: number; size: number; st?: number; style?: React.CSSProperties; outline?: boolean }> = ({ text, d, dur, size, st = 2, style, outline }) => {
+// ---------- silliq matn ----------
+const Reveal: React.FC<{ text: string; d: number; dur: number; size: number; color?: string; weight?: number; ls?: string; stagger?: number }> = ({ text, d, dur, size, color = "#fff", weight = 800, ls = "-0.04em", stagger = 1.1 }) => {
   const fr = useCurrentFrame();
-  const out = interpolate(fr, [dur - 8, dur], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const out = interpolate(fr, [dur - 12, dur], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
   return (
-    <div style={{ display: "flex", justifyContent: "center", whiteSpace: "pre", opacity: 1 - out, filter: `blur(${out * 14}px)`, transform: `translateY(${-out * 30}px)` }}>
+    <div style={{ display: "flex", justifyContent: "center", whiteSpace: "pre", opacity: 1 - out, transform: `translateY(${-out * 18}px)` }}>
       {[...text].map((ch, i) => {
-        const p = interpolate(fr, [d + i * st, d + i * st + 16], [0, 1], { ...clamp, easing: OUT });
+        const p = interpolate(fr, [d + i * stagger, d + i * stagger + 20], [0, 1], { ...clamp, easing: SOFT });
         return (
-          <span key={i} style={{
-            display: "inline-block", fontFamily: F, fontWeight: 800, fontSize: size, lineHeight: 0.9, letterSpacing: "-0.045em",
-            color: outline ? "transparent" : "#fff", WebkitTextStroke: outline ? "3px rgba(255,255,255,0.95)" : undefined,
-            textShadow: outline ? undefined : SH, opacity: p, filter: `blur(${(1 - p) * 12}px)`,
-            transform: `translateY(${(1 - p) * size * 0.45}px) scale(${0.9 + 0.1 * p})`, ...style,
-          }}>{ch}</span>
+          <span key={i} style={{ display: "inline-block", fontFamily: F, fontWeight: weight, fontSize: size, lineHeight: 0.92, letterSpacing: ls, color, textShadow: SH,
+            opacity: p, transform: `translateY(${(1 - p) * size * 0.28}px)` }}>{ch}</span>
         );
       })}
     </div>
   );
 };
-const Line: React.FC<{ text: string; d: number; dur: number; size?: number; color?: string; weight?: number }> = ({ text, d, dur, size = 46, color = "rgba(255,255,255,0.95)", weight = 600 }) => {
-  const fr = useCurrentFrame();
-  const p = interpolate(fr, [d, d + 14], [0, 1], { ...clamp, easing: OUT });
-  const out = interpolate(fr, [dur - 8, dur], [0, 1], clamp);
-  return (
-    <div style={{ fontFamily: F, fontWeight: weight, fontSize: size, letterSpacing: "-0.02em", color, textAlign: "center", textShadow: SH,
-      opacity: p * (1 - out), filter: `blur(${(1 - p) * 8 + out * 10}px)`, transform: `translateY(${(1 - p) * 24}px)`, whiteSpace: "pre" }}>{text}</div>
-  );
-};
-
-// Tracked qatlam: matn kamera bilan birga "devorga yopishgan" holda harakatlanadi
-const Tracked: React.FC<{ start: number; anchor: number; y: number; children: React.ReactNode }> = ({ start, anchor, y, children }) => {
-  const fr = useCurrentFrame();
-  return (
-    <AbsoluteFill style={{ transformOrigin: "0 0", transform: rel(fr + start, anchor) }}>
-      <div style={{ position: "absolute", left: 0, width: W, top: y, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>{children}</div>
-    </AbsoluteFill>
-  );
-};
-
-type Big = { s: number; e: number; y: number; words: { t: string; size: number; outline?: boolean; at?: number }[]; pre?: string; post?: string; preAt?: number; postAt?: number };
-// Orqa fondagi katta matnlar (odam orqasida)
-const BIGS: Big[] = [
-  { s: 0.15, e: 2.85, y: 300, words: [{ t: "TANISHING", size: 190 }] },
-  { s: 2.85, e: 5.9, y: 820, pre: "quyosh panellari va invertorlar", words: [{ t: "IMPORTYOR", size: 200 }], post: "O‘zbekistonda", postAt: 0.9 },
-  { s: 7.81, e: 9.55, y: 520, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 215 }] },
-  { s: 10.95, e: 12.07, y: 560, words: [{ t: "IMPORT", size: 240 }], post: "panel va invertor", postAt: 0.2 },
-  { s: 12.1, e: 14.05, y: 560, pre: "ko‘rib turganingiz", words: [{ t: "OMBORIMIZ", size: 190 }] },
-  { s: 14.08, e: 15.55, y: 520, pre: "bu yerdan", words: [{ t: "BUTUN", size: 250 }] },
-  { s: 17.05, e: 18.2, y: 520, words: [{ t: "O‘ZBEKISTON", size: 165 }], post: "bo‘ylab jo‘natamiz", postAt: 0.15 },
-  { s: 18.4, e: 18.99, y: 420, words: [{ t: "LONGi", size: 260 }] },
-  { s: 18.99, e: 19.75, y: 420, words: [{ t: "Jinko", size: 260 }] },
-  { s: 19.75, e: 20.37, y: 420, words: [{ t: "Deye", size: 280 }] },
-  { s: 20.37, e: 21.41, y: 420, words: [{ t: "ERA", size: 300 }] },
-  { s: 21.41, e: 22.03, y: 420, words: [{ t: "Ronma", size: 260 }] },
-  { s: 22.03, e: 25.68, y: 330, pre: "dunyo brendlarining", words: [{ t: "RASMIY", size: 230 }, { t: "HAMKORI", size: 210, at: 0.35 }], post: "O‘zbekistonda", postAt: 1.2 },
-  { s: 25.71, e: 27.95, y: 400, pre: "biz quyosh panel", words: [{ t: "O‘RNATMAYMIZ", size: 150 }] },
-  { s: 27.97, e: 31.0, y: 300, pre: "biz ta’minlaymiz:", words: [{ t: "USTALAR", size: 170, at: 1.0 }, { t: "KOMPANIYALAR", size: 125, at: 1.5 }, { t: "DILERLAR", size: 165, at: 2.5 }] },
-  { s: 33.2, e: 34.81, y: 360, pre: "quyosh paneliga", words: [{ t: "COUNT30", size: 330 }], post: "kafolat", postAt: 0.4 },
-  { s: 34.81, e: 38.41, y: 360, pre: "invertorga", words: [{ t: "5 YIL", size: 330 }], post: "kafolat", postAt: 0.4 },
-];
 
 const Counter: React.FC<{ size: number; d: number; dur: number }> = ({ size, d, dur }) => {
   const fr = useCurrentFrame();
-  const p = interpolate(fr, [d, d + 22], [0, 1], { ...clamp, easing: OUT });
-  const out = interpolate(fr, [dur - 8, dur], [0, 1], clamp);
-  const n = Math.round(30 * p);
+  const p = interpolate(fr, [d, d + 26], [0, 1], { ...clamp, easing: SOFT });
+  const out = interpolate(fr, [dur - 12, dur], [0, 1], clamp);
   return (
-    <div style={{ fontFamily: F, fontWeight: 800, fontSize: size, lineHeight: 0.9, letterSpacing: "-0.05em", color: "#fff", textShadow: SH,
-      opacity: Math.min(1, p * 3) * (1 - out), filter: `blur(${out * 14}px)`, transform: `scale(${0.85 + 0.15 * p})`, fontVariantNumeric: "tabular-nums" }}>
-      {n} <span style={{ color: GOLD }}>YIL</span>
+    <div style={{ fontFamily: F, fontWeight: 800, fontSize: size, lineHeight: 0.92, letterSpacing: "-0.05em", color: "#fff", textShadow: SH, fontVariantNumeric: "tabular-nums",
+      opacity: Math.min(1, p * 2.5) * (1 - out), transform: `translateY(${(1 - p) * 30 - out * 18}px)` }}>
+      {Math.round(30 * p)} <span style={{ color: GOLD }}>YIL</span>
     </div>
   );
 };
 
-const BigBlock: React.FC<{ b: Big }> = ({ b }) => {
-  const dur = f(b.e - b.s);
-  return (
-    <Tracked start={f(b.s)} anchor={f((b.s + b.e) / 2)} y={b.y}>
-      {b.pre ? <Line text={b.pre} d={0} dur={dur} size={48} /> : null}
-      {b.words.map((w, i) =>
-        w.t === "COUNT30" ? <Counter key={i} size={w.size} d={2} dur={dur} /> :
-          <Letters key={i} text={w.t} d={f(w.at ?? 0) + (b.pre ? 3 : 0)} dur={dur} size={Math.min(w.size, Math.floor(860 / ([...w.t].length * 0.6)))} outline={w.outline} />)}
-      {b.post ? <Line text={b.post} d={f(b.postAt ?? 0.5)} dur={dur} size={46} color={GOLD} weight={700} /> : null}
-    </Tracked>
-  );
-};
-
-// ---------- B-roll kartochka (tiniq, suzuvchi) ----------
-const BRoll: React.FC<{ src: string; trim: number; dur: number; label: string; sub?: string }> = ({ src, trim, dur, label, sub }) => {
+const Block: React.FC<{ b: Placed }> = ({ b }) => {
   const fr = useCurrentFrame();
-  const D = f(dur);
-  const pin = interpolate(fr, [0, 12], [0, 1], { ...clamp, easing: OUT });
-  const pout = interpolate(fr, [D - 9, D], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) });
-  const v = pin * (1 - pout);
-  const drift = interpolate(fr, [0, D], [1.06, 1.0]);
+  const dur = f(b.e - b.s);
+  const r = relM(fr + b.anchor, b.anchor);
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ backdropFilter: `blur(${22 * v}px)`, backgroundColor: `rgba(6,10,8,${0.45 * v})` }} />
-      <div style={{ position: "absolute", left: 60, width: 960, top: 520, height: 600, borderRadius: 36, overflow: "hidden",
-        opacity: v, transform: `translateY(${(1 - pin) * 80 - pout * 40}px) scale(${0.92 + 0.08 * pin})`, filter: `blur(${(1 - pin) * 10 + pout * 10}px)`,
-        boxShadow: "0 30px 80px rgba(0,0,0,0.5)", outline: "1px solid rgba(255,255,255,0.12)" }}>
-        <div style={{ width: "100%", height: "100%", transform: `scale(${drift})` }}>
-          <OffthreadVideo src={staticFile(src)} trimBefore={f(trim)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        </div>
-      </div>
-      <div style={{ position: "absolute", left: 0, width: W, top: 1150, display: "flex", flexDirection: "column", alignItems: "center", opacity: v }}>
-        <Letters text={label} d={4} dur={D} size={label.length > 9 ? 120 : 150} />
-        {sub ? <Line text={sub} d={10} dur={D} size={44} color={GOLD} weight={700} /> : null}
+    <AbsoluteFill style={{ transformOrigin: "0 0", transform: css(r) }}>
+      <div style={{ position: "absolute", left: (b.x ?? 540) - 700, width: 1400, bottom: H - b.yb, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
+        {b.pre ? <Reveal text={b.pre} d={0} dur={dur} size={46 * Math.max(b.k, 0.8)} weight={600} ls="-0.01em" stagger={0.4} /> : null}
+        {b.words.map((w, i) => b.counter
+          ? <Counter key={i} size={w.size * b.k} d={2} dur={dur} />
+          : <Reveal key={i} text={w.t} d={f(w.at ?? 0) + (b.pre ? 4 : 0)} dur={dur} size={w.size * b.k} />)}
+        {b.post ? <Reveal text={b.post} d={f(b.postAt ?? 0.5)} dur={dur} size={44 * Math.max(b.k, 0.8)} color={GOLD} weight={700} ls="-0.01em" stagger={0.4} /> : null}
       </div>
     </AbsoluteFill>
   );
 };
 
-// ---------- yakun: logo + obuna tugmasi ----------
+// ---------- matnlar (vaqtlar ovozga mos) ----------
+const BLOCKS: Blk[] = [
+  { s: 0.15, e: 2.85, bottom: 1010, words: [{ t: "TANISHING", size: 190 }] },
+  { s: 2.85, e: 5.9, bottom: 760, pre: "quyosh paneli va invertor", words: [{ t: "IMPORTYORI", size: 170 }] },
+  { s: 7.81, e: 9.45, bottom: 700, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 190 }] },
+  { s: 12.1, e: 14.05, bottom: 720, pre: "ko‘rib turganingiz", words: [{ t: "OMBORIMIZ", size: 180 }] },
+  { s: 14.08, e: 16.0, bottom: 720, pre: "bu yerdan", words: [{ t: "O‘ZBEKISTON", size: 160 }] },
+  { s: 16.0, e: 18.2, bottom: 720, words: [{ t: "BO‘YLAB", size: 200 }], post: "panel va invertor jo‘natamiz", postAt: 0.3 },
+  { s: 22.03, e: 25.68, bottom: 400, pre: "dunyo brendlarining", words: [{ t: "RASMIY", size: 170 }, { t: "HAMKORI", size: 160, at: 0.3 }] },
+  { s: 25.71, e: 27.95, bottom: 400, pre: "biz quyosh panel", words: [{ t: "O‘RNATMAYMIZ", size: 130 }] },
+  { s: 27.97, e: 31.45, bottom: 400, pre: "biz ta’minlaymiz", words: [{ t: "USTALAR", size: 130, at: 1.0 }, { t: "KOMPANIYALAR", size: 110, at: 1.5 }, { t: "DILERLAR", size: 130, at: 2.4 }] },
+  { s: 33.25, fg: true, e: 34.81, bottom: 400, counter: true, pre: "quyosh paneliga", words: [{ t: "30", size: 240 }], post: "kafolat", postAt: 0.5 },
+  { s: 34.81, fg: true, e: 35.45, bottom: 400, pre: "invertorga", words: [{ t: "5 YIL", size: 240 }], post: "kafolat", postAt: 0.4 },
+  { s: 39.4, fg: true, e: 42.5, bottom: 380, words: [{ t: "OBUNA", size: 200 }, { t: "BO‘LING", size: 180, at: 0.25 }], post: "@premiumsolar.uz", postAt: 0.6 },
+];
+const PLACED = BLOCKS.map(place);
+
+// Brendlar: har biri aytilganda panel devoriga yopishadi
+const BRANDS: Placed[] = ([
+  { s: 18.45, e: 18.99, x: 330, bottom: 380, words: [{ t: "LONGi", size: 150 }] },
+  { s: 18.99, e: 19.75, x: 750, bottom: 380, words: [{ t: "Jinko", size: 150 }] },
+  { s: 19.75, e: 20.37, x: 330, bottom: 380, words: [{ t: "Deye", size: 160 }] },
+  { s: 20.37, e: 21.41, x: 750, bottom: 380, words: [{ t: "ERA", size: 170 }] },
+  { s: 21.41, e: 22.03, x: 540, bottom: 380, words: [{ t: "Ronma", size: 150 }] },
+] as Blk[]).map(place);
+
+// ---------- B-roll (o‘z kadrlarimiz) ----------
+type BR = { s: number; e: number; src: string; trim: number; label?: string; sub?: string };
+const BROLLS: BR[] = [
+  { s: 9.45, e: 11.0, src: "b_C0640.mp4", trim: 0.2, label: "IMPORT", sub: "panel va invertor" },
+  { s: 31.2, e: 33.55, src: "b_C0630.mp4", trim: 0.4, label: "SIFATLI", sub: "original mahsulot" },
+  { s: 35.3, e: 37.1, src: "b_C0637.mp4", trim: 0.3, label: "5 YIL", sub: "invertorga kafolat" },
+  { s: 37.1, e: 38.45, src: "b_C0633.mp4", trim: 0.5 },
+];
+
+const BRoll: React.FC<{ b: BR }> = ({ b }) => {
+  const fr = useCurrentFrame();
+  const D = f(b.e - b.s);
+  const pin = interpolate(fr, [0, 8], [0, 1], { ...clamp, easing: SOFT });
+  const pout = interpolate(fr, [D - 8, D], [0, 1], { ...clamp, easing: INOUT });
+  const z = interpolate(fr, [0, D], [1.08, 1.0]);
+  return (
+    <AbsoluteFill style={{ opacity: pin * (1 - pout) }}>
+      <AbsoluteFill style={{ transform: `scale(${z})` }}>
+        <OffthreadVideo src={staticFile(b.src)} trimBefore={f(b.trim)} muted style={{ width: W, height: H, objectFit: "cover" }} />
+      </AbsoluteFill>
+      {b.label ? (
+        <div style={{ position: "absolute", left: 0, width: W, top: 760, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
+          <Reveal text={b.label} d={3} dur={D} size={b.label.length > 8 ? 150 : 200} />
+          {b.sub ? <Reveal text={b.sub} d={8} dur={D} size={46} color={GOLD} weight={700} ls="-0.01em" stagger={0.4} /> : null}
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+// ---------- klip ulanishlari: silliq zoom-o‘tish ----------
+const joinFx = (fr: number) => {
+  let sc = 1, bl = 0;
+  for (const j of JOINS) {
+    const d = fr - j;
+    if (d >= -5 && d < 0) { const p = interpolate(d, [-5, 0], [0, 1], { easing: Easing.in(Easing.cubic) }); sc *= 1 + 0.12 * p; bl = Math.max(bl, 10 * p); }
+    if (d >= 0 && d < 7) { const p = interpolate(d, [0, 7], [1, 0], { easing: Easing.out(Easing.cubic) }); sc *= 1 + 0.12 * p; bl = Math.max(bl, 10 * p); }
+  }
+  return { sc, bl };
+};
+
+// ---------- yakun: logo ----------
 const EndCard: React.FC = () => {
   const fr = useCurrentFrame();
-  const bg = interpolate(fr, [0, 14], [0, 1], { ...clamp, easing: OUT });
-  const logo = interpolate(fr, [6, 26], [0, 1], { ...clamp, easing: OUT });
-  const btn = interpolate(fr, [18, 34], [0, 1], { ...clamp, easing: OUT });
-  const tap = f(1.9);
-  const hand = interpolate(fr, [26, tap], [0, 1], { ...clamp, easing: INOUT });
-  const press = interpolate(fr, [tap, tap + 4, tap + 10], [1, 0.92, 1], clamp);
-  const done = fr >= tap + 4;
-  const fy = Math.sin(fr / 14) * 4;
+  const bg = interpolate(fr, [0, 16], [0, 1], { ...clamp, easing: INOUT });
+  const lg = interpolate(fr, [6, 30], [0, 1], { ...clamp, easing: SOFT });
   return (
-    <AbsoluteFill>
-      <AbsoluteFill style={{ backdropFilter: `blur(${26 * bg}px)`, background: `radial-gradient(120% 80% at 50% 40%, rgba(16,52,36,${0.82 * bg}), rgba(4,12,8,${0.95 * bg}))` }} />
-      <div style={{ position: "absolute", left: 0, width: W, top: 560, display: "flex", flexDirection: "column", alignItems: "center", gap: 40 }}>
-        <div style={{ width: 360, height: 360, borderRadius: "50%", overflow: "hidden", opacity: logo, transform: `translateY(${fy}px) scale(${0.7 + 0.3 * logo})`, filter: `blur(${(1 - logo) * 14}px)`,
-          boxShadow: `0 0 0 ${10 * logo}px rgba(242,182,50,0.18), 0 30px 90px rgba(0,0,0,0.55)` }}>
-          <Img src={staticFile("ps_doira.png")} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        </div>
-        <div style={{ fontFamily: F, fontWeight: 700, fontSize: 54, color: "#fff", letterSpacing: "-0.02em", opacity: logo }}>@premiumsolar.uz</div>
-        <div style={{ position: "relative", opacity: btn, transform: `translateY(${(1 - btn) * 40}px) scale(${press})` }}>
-          <div style={{ fontFamily: F, fontWeight: 700, fontSize: 56, padding: "30px 74px", borderRadius: 999, letterSpacing: "-0.01em",
-            background: done ? "rgba(255,255,255,0.14)" : "linear-gradient(180deg,#3fc25c,#249a3f)", color: "#fff",
-            border: done ? "2px solid rgba(255,255,255,0.35)" : "2px solid transparent", boxShadow: done ? "none" : "0 18px 50px rgba(47,178,76,0.45)" }}>
-            {done ? "✓  Obuna bo‘lindi" : "Obuna bo‘ling"}
-          </div>
-          <svg width="110" height="110" viewBox="0 0 24 24" style={{ position: "absolute", left: interpolate(hand, [0, 1], [520, 300]), top: interpolate(hand, [0, 1], [260, 70]),
-            opacity: interpolate(fr, [22, 30], [0, 1], clamp), transform: `scale(${press})`, filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.5))" }}>
-            <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l.5-.1V8.5a1.5 1.5 0 0 1 3 0v1.7l.3-.1a1.5 1.5 0 0 1 2.7.9V15c0 3.3-2.2 6-5.5 6h-.9c-1.6 0-3-.7-4-1.9L4.6 15a1.5 1.5 0 0 1 2.2-2L9 15V11z" fill="#fff" stroke="#111" strokeWidth="0.9" />
-          </svg>
-        </div>
-        <div style={{ fontFamily: F, fontWeight: 500, fontSize: 40, color: "rgba(255,255,255,0.7)", opacity: btn }}>Quyosh paneli yangiliklari shu yerda</div>
+    <AbsoluteFill style={{ backgroundColor: `rgba(7,20,14,${bg})`, alignItems: "center", justifyContent: "center" }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 36, opacity: lg, transform: `translateY(${(1 - lg) * 30}px) scale(${0.94 + 0.06 * lg})` }}>
+        <Img src={staticFile("ps_logo.png")} style={{ width: 640 }} />
+        <div style={{ fontFamily: F, fontWeight: 600, fontSize: 46, color: "rgba(255,255,255,0.85)", letterSpacing: "-0.01em" }}>@premiumsolar.uz</div>
       </div>
     </AbsoluteFill>
   );
 };
-
-const BROLLS = [
-  { s: 9.55, e: 10.95, src: "br_port.mp4", trim: 1.0, label: "XITOY", sub: "zavoddan to‘g‘ridan-to‘g‘ri" },
-  { s: 15.55, e: 17.05, src: "br_truck.mp4", trim: 2.0, label: "HAR BIR NUQTAGA", sub: "O‘zbekiston bo‘ylab" },
-  { s: 31.0, e: 33.13, src: "br_panel.mp4", trim: 3.0, label: "SIFATLI", sub: "original mahsulot" },
-];
 
 export const Isx2: React.FC = () => {
   const fr = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = fr / fps;
-  const z = zoomAt(Math.min(t, VIDEO_END));
+  const { sc, bl } = joinFx(fr);
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 40%" }}>
+      <AbsoluteFill style={{ transform: `scale(${sc})`, filter: bl > 0.05 ? `blur(${bl}px)` : undefined }}>
         <Video src={staticFile("isx2_speaker.mp4")} muted style={{ width: W, height: H }} objectFit="cover" />
-        {BIGS.map((b, i) => (
-          <Sequence key={i} name={`Fon matn ${i + 1}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
-            <BigBlock b={b} />
+        {[...PLACED.filter((b) => !b.fg), ...BRANDS].map((b, i) => (
+          <Sequence key={i} name={`Matn: ${b.words.map((w) => w.t).join(" ")}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
+            <Block b={b} />
           </Sequence>
         ))}
         <OffthreadVideo src={staticFile("isx2_person.webm")} transparent muted style={{ position: "absolute", width: W, height: H }} />
+        {PLACED.filter((b) => b.fg).map((b, i) => (
+          <Sequence key={`fg${i}`} name={`Matn (old): ${b.words.map((w) => w.t).join(" ")}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
+            <Block b={b} />
+          </Sequence>
+        ))}
       </AbsoluteFill>
       {BROLLS.map((b, i) => (
         <Sequence key={i} name={`B-roll ${b.src}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
-          <BRoll src={b.src} trim={b.trim} dur={b.e - b.s} label={b.label} sub={b.sub} />
+          <BRoll b={b} />
         </Sequence>
       ))}
-      <Sequence name="Yakun: obuna" from={f(38.45)} layout="none">
+      <Sequence name="Yakun: logo" from={f(VIDEO_END) - 6} layout="none">
         <EndCard />
       </Sequence>
       <Audio src={staticFile("isx2_audio.wav")} />
