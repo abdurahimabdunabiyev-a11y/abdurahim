@@ -243,12 +243,12 @@ VIDEO_TZ = {
                 ["\"Bugun panel olgan mijozlarimiz: [ismlar] — ismlari barabanga tushdi.\"",
                  "\"25-dekabr kechqurun jonli efirda g'oliblarni aniqlaymiz, yanvarda birga Xitoyga uchamiz.\"",
                  "\"Bitta xarid qilsangiz ham, sharigingiz shu yerda bo'ladi.\""],
-                "Baraban yonida. G'olib aka koptokchani (ism yozilgan) kameraga ko'rsatib, barabanga tashlaydi va bir aylantiradi. Umid aka oladi."),
+                "Baraban yonida. Umid aka koptokchani (ism yozilgan) kameraga ko'rsatib, barabanga tashlaydi va bir aylantiradi."),
     "yuk": ("Yuk keldi / yuk ketdi 🚛",
             ["Keldi bo'lsa: \"Fura keldi — [brend], [nechta panel yoki palet].\"",
              "Ketdi bo'lsa: \"Yuk [qaysi viloyatga] ketdi.\" (mijoz ismi — faqat roziligi bilan)",
              "\"Nalichie bor — 📞 +998 78-113-88-33\""],
-            "Fura eshigi ochilayotganda yoki yuklash jarayoni fonida, G'olib aka old planda. Bugun yuk bo'lmasa — bu videoni o'tkazib yuboring."),
+            "Fura eshigi ochilayotganda yoki yuklash jarayoni fonida, Umid aka old planda. Bugun yuk bo'lmasa — bu videoni o'tkazib yuboring."),
 }
 
 
@@ -332,9 +332,9 @@ def cmd_videosoroq():
         qanday += "\n\n🚛 Bugun yuk kelsa yoki ketsa — alohida qisqa video ham oling: fura fonida bitta gap (qaysi brend keldi / qaysi viloyatga ketdi)."
     kun = "Bugun" if "--bugun" in sys.argv else "Ertaga"
     gap = gaplar[0].strip('"')
-    text = (f"Umid aka, G'olib aka, assalomu alaykum 👋 @bro_umka @ashirov0414\n\n"
+    text = (f"Umid aka, assalomu alaykum 👋 @bro_umka\n\n"
             f"{kun} kanalga dumaloq video kerak: <b>{mavzu}</b>\n\n"
-            f"G'olib aka shunaqa bir-ikki gap aytsa bo'ldi: \"{gap}\"\n\n"
+            f"Shunaqa bir-ikki gap aytsangiz bo'ldi: \"{gap}\"\n\n"
             f"20–40 soniya yetadi. 12:00 gacha shu yerga tashlab yuborsangiz 🙏")
     if DRY:
         print(text); return
@@ -345,7 +345,7 @@ def cmd_videosoroq():
 
 
 
-JAMOA = {"bro_umka": "Umid aka", "ashirov0414": "G'olib aka"}
+JAMOA = {"bro_umka": "Umid aka"}
 
 
 def _bugun_dumaloq_bor(today):
@@ -402,10 +402,10 @@ def cmd_videoeslat():
                     _ovoz(ids[un], f"lichka_{un}")
         print("lichka:", ok_dm or "hech kimga (bot bilan /start qilinmagan)")
     if bosqich == "1":
-        text = "@bro_umka @ashirov0414 akalar, bugungi video hali yo'q 🙂 Iloji bo'lsa tashlab yuboringlar, kanalga qo'yamiz 🙏"
+        text = "@bro_umka Umid aka, bugungi video hali yo'q 🙂 Iloji bo'lsa tashlab yuboring, kanalga qo'yamiz 🙏"
     else:
         qolgan = [un for un in JAMOA if un not in ok_dm]
-        text = None if not qolgan else " ".join("@" + u for u in qolgan) + " akalar, video kutyapmiz 🙏 Qisqa bo'lsa ham bo'ladi."
+        text = None if not qolgan else " ".join("@" + u for u in qolgan) + " Umid aka, video kutyapmiz 🙏 Qisqa bo'lsa ham bo'ladi."
     if text:
         r = api("sendMessage", {"chat_id": TEAM_CHAT, "text": text})
         print("guruh:", "OK" if r.get("ok") else r)
