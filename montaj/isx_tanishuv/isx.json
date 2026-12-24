@@ -1,0 +1,96 @@
+{
+ "total": 43.5,
+ "blocks": [
+  {
+   "start": 0.0,
+   "end": 2.67,
+   "pre": "tanishing",
+   "big": "Premium Solar",
+   "small": ""
+  },
+  {
+   "start": 2.67,
+   "end": 7.81,
+   "pre": "quyosh panellari va invertorlar",
+   "big": "importyori",
+   "small": "O‘zbekistonda"
+  },
+  {
+   "start": 7.81,
+   "end": 12.07,
+   "pre": "to‘g‘ridan-to‘g‘ri",
+   "big": "Xitoydan",
+   "small": "import qilamiz"
+  },
+  {
+   "start": 12.07,
+   "end": 15.08,
+   "pre": "ko‘rib turganingiz",
+   "big": "omborimiz",
+   "small": ""
+  },
+  {
+   "start": 15.08,
+   "end": 19.2,
+   "pre": "O‘zbekistonning",
+   "big": "har bir nuqtasiga",
+   "small": "panel va invertor jo‘natamiz"
+  },
+  {
+   "start": 19.2,
+   "end": 26.65,
+   "pre": "LONGi · Jinko · Deye · ERA · Ronma",
+   "big": "rasmiy hamkor",
+   "small": "O‘zbekistonda"
+  },
+  {
+   "start": 26.65,
+   "end": 28.89,
+   "pre": "biz quyosh panel",
+   "big": "o‘rnatmaymiz",
+   "small": ""
+  },
+  {
+   "start": 28.89,
+   "end": 34.13,
+   "pre": "ustalar, kompaniyalar va dilerlarni",
+   "big": "ta’minlaymiz",
+   "small": "sifatli mahsulot bilan"
+  },
+  {
+   "start": 34.13,
+   "end": 35.81,
+   "pre": "quyosh paneliga",
+   "big": "30 yil",
+   "small": "kafolat"
+  },
+  {
+   "start": 35.81,
+   "end": 39.41,
+   "pre": "invertorga",
+   "big": "5 yil",
+   "small": "kafolat"
+  },
+  {
+   "start": 39.41,
+   "end": 43.5,
+   "pre": "yangiliklardan xabardor bo‘lish uchun",
+   "big": "obuna bo‘ling",
+   "small": "@premiumsolar.uz"
+  }
+ ],
+ "zcuts": [
+  0.0,
+  2.67,
+  7.81,
+  12.07,
+  15.08,
+  19.2,
+  26.65,
+  28.89,
+  34.13,
+  35.81,
+  39.41
+ ],
+ "cut": []
+}
