@@ -1,5 +1,5 @@
 {
- "offset": 297689885,
+ "offset": 297689888,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -47,6 +47,14 @@
    "kind": "video_note",
    "caption": "",
    "date": 1798097697,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 956,
+   "kind": "video_note",
+   "caption": "",
+   "date": 1798098477,
    "used": false
   }
  ],
