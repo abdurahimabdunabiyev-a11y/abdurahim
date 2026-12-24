@@ -1,128 +1,137 @@
-# Uysot — 3 ta yangi ssenariy (24.12.2026)
+# Uysot — 3 ta ssenariy, faktlarga asoslangan (24.12.2026)
 
-Har biri ~45–55 soniya. 8 blok + ElevenLabs varianti.
+Har biri ~45–55 soniya. Har bir raqamning manbasi pastda. Manbada yo'q raqam ishlatilmagan.
 
 ---
 
 ## 1. «Uyingiz snosga tushsa — nima olasiz?»
 
-**Hook (0–3 s):** Ertaga eshigingizga «uyingiz buziladi» degan qog'oz yopishtirishsa — nima qilasiz?
-*(Kadr: eski hovli eshigi, qo'lda qog'oz)*
+**Hook (0–3 s):** Uyingiz buziladigan bo'lsa, sizga qancha to'lashlari kerak? Ko'pchilik buni bilmay, arzonga rozi bo'lib qo'yadi.
+*(Kadr: eski hovli, buldozer)*
 
-**Lead (3–10 s):** Ko'pchilik qo'rqib, birinchi taklif qilingan pulga rozi bo'ladi. Aslida qonun sizga ancha ko'p huquq beradi.
+**Lead (3–10 s):** Odamlarni og'zaki ko'ndirib, qurilish materiali narxida baholagan holatlar bo'lgan. Endi qonun nima deyishini eshiting.
 
-**Body 1:** 2024-yildan boshlab qonun aniq: sud qarorisiz va pulni OLDINDAN to'lamasdan uyingizni buzish mumkin emas.
+**Body 1:** 2024-yil avgustdagi qonun bo'yicha: sud qarorisiz va pulni OLDINDAN, TO'LIQ to'lamasdan uyingizni buzish mumkin emas.
 
-**Open loop 1:** Lekin eng muhimi — qancha to'lashlari kerak?
+**Open loop 1:** Lekin «to'liq» — bu qancha?
 
-**Body 2:** Sizda ikki yo'l bor. Birinchisi — o'sha qiymatdagi boshqa uy. Ikkinchisi — uyingiz va yer huquqining BOZOR narxi, to'liq pulda. Eski uyingiz qimmatroq bo'lsa, farqini ham to'lashadi.
+**Body 2:** Uy-joy kodeksi bo'yicha sizda ikki yo'l bor: o'sha qiymatdagi boshqa uy YOKI uyingiz va yer huquqining BOZOR narxi. Eski uyingiz qimmat bo'lsa — farqini ham to'lashadi. 2025-yil 1-martdan renovatsiyada ham bozor narxi to'liq qoplanadi.
 
-**Open loop 2:** Xo'sh, pulni kim oladi?
+**Open loop 2:** Lekin bitta xato hammasini buzadi.
 
-**Body 3:** Kompensatsiya faqat MULKDORGA beriladi. Uy otangizning nomida, hujjati eski bo'lsa — hozirdan kadastrni to'g'rilab qo'ying. Bahoga rozi bo'lmasangiz, imzo chekishga shoshilmang: e'tiroz bildirish, sudga borish huquqingiz bor.
+**Body 3:** Kompensatsiya faqat MULKDORGA beriladi. Uy marhum otangiz nomida qolgan bo'lsa yoki hujjat yo'q bo'lsa — hozirdan rasmiylashtiring. Bahoga rozi bo'lmasangiz, og'zaki «ha» demang, imzo chekmang — sudga borish huquqingiz bor.
 
-**CTA:** Hovlida yashaydigan tanishingizga yuboring. Uy haqida shunaqa foydali gaplar uchun obuna bo'ling.
+**CTA:** Hovlida yashaydigan tanishingizga yuboring. Obuna bo'ling.
 
 **Caption:**
-Uyingiz buziladigan bo'lsa, shoshilmang. Qonun nima deydi — videoda.
-Hovlida yashaydigan tanishingizga jo'nating 👇
+Uyingiz buziladigan bo'lsa, birinchi taklifga rozi bo'lmang. Qonun nima deydi — videoda 👇
+Hovlida yashaydigan tanishingizga jo'nating.
 👉 @uysot_uz
 
-**Manba:** O'RQ-950 qonuni (29.08.2024) — sud qarorisiz va oldindan to'liq kompensatsiyasiz buzish taqiqlanadi; Uy-joy kodeksi — teng qiymatli uy yoki bozor qiymati + yer huquqi, farqi to'lanadi; kompensatsiya faqat mulkdorga; PF-26 (21.02.2025) — renovatsiyada bozor qiymati to'liq qoplanadi.
-⚠️ «6 oy oldin ogohlantirish» kabi muddatlarni AYTMAYMIZ — joriy matni tasdiqlanmagan.
+**Manbalar:**
+- O'RQ-950 (29.08.2024): sud qarorisiz, oldindan teng kompensatsiyasiz buzish taqiqlanadi — gazeta.uz/oz/2024/09/01/act
+- Uy-joy kodeksi 27–28-moddalar: teng qiymatli uy yoki bozor qiymati + yer huquqi, farqi to'lanadi — norma.uz
+- Faqat mulkdorga kompensatsiya — norma.uz «Uy-joy buzilganda faqat mulkdorga…»
+- PF-26 (21.02.2025), 1.03.2025 dan renovatsiyada bozor qiymati to'liq — gazeta.uz/oz/2025/02/24/renovatsiya, fergana.agency
+- Og'zaki ko'ndirish, materiallar narxida baholash holatlari — hook.report (2025/01)
 
 **ElevenLabs:**
 ```
-[serious] Ertaga eshigingizga «uyingiz BUZILADI» degan qog'oz yopishtirishsa, nima qilasiz? [pause]
-Ko'pchilik qo'rqib, BIRINCHI taklif qilingan pulga rozi bo'ladi. Aslida qonun sizga ancha ko'p huquq beradi. [pause]
-Ikki ming yigirma to'rtinchi yildan boshlab qonun aniq: sud qarorisiz va pulni OLDINDAN to'lamasdan uyingizni buzish mumkin emas. [pause]
-Lekin eng muhimi, qancha to'lashlari kerak? [pause]
-Sizda IKKI yo'l bor. Birinchisi, o'sha qiymatdagi boshqa uy. Ikkinchisi, uyingiz va yer huquqining BOZOR narxi, to'liq pulda. Eski uyingiz qimmatroq bo'lsa, farqini ham to'lashadi. [pause]
-Xo'sh, pulni kim oladi? [pause]
-Kompensatsiya faqat MULKDORGA beriladi. Uy otangizning nomida bo'lsa, hozirdan «кадастр»ni to'g'rilab qo'ying. Bahoga rozi bo'lmasangiz, imzo chekishga SHOSHILMANG. [pause]
+[serious] Uyingiz BUZILADIGAN bo'lsa, sizga qancha to'lashlari kerak? [pause] Ko'pchilik buni bilmay, arzonga rozi bo'lib qo'yadi. [pause]
+Odamlarni og'zaki ko'ndirib, qurilish materiali narxida baholagan holatlar bo'lgan. Endi qonun nima deyishini eshiting. [pause]
+Ikki ming yigirma to'rtinchi yil avgustdagi qonun bo'yicha: sud qarorisiz va pulni OLDINDAN, TO'LIQ to'lamasdan uyingizni buzish mumkin emas. [pause]
+Lekin «to'liq», bu qancha? [pause]
+Sizda IKKI yo'l bor: o'sha qiymatdagi boshqa uy, YOKI uyingiz va yer huquqining BOZOR narxi. Eski uyingiz qimmat bo'lsa, farqini ham to'lashadi. [pause]
+Lekin BITTA xato hammasini buzadi. [pause]
+Kompensatsiya faqat MULKDORGA beriladi. Uy marhum otangiz nomida qolgan bo'lsa, hozirdan rasmiylashtiring. Bahoga rozi bo'lmasangiz, og'zaki «ha» DEMANG. [pause]
 [softly] Hovlida yashaydigan tanishingizga yuboring. Va obuna bo'ling.
 ```
 
 ---
 
-## 2. «Uy olgandan keyin chiqadigan 5 ta kutilmagan xarajat»
+## 2. «Uy olgandan keyin chiqadigan 3 ta katta xarajat»
 
-**Hook (0–3 s):** Uyni oldim, pulim tugadi deb o'ylaysizmi? Asl xarajat endi boshlanadi.
-*(Kadr: kalit qo'lda, keyin bo'sh beton xona)*
+**Hook (0–3 s):** 60 kvadratli uy oldingiz. Ta'mirga yana qancha kerak, bilasizmi? 9 ming dollardan 17 ming dollargacha.
+*(Kadr: bo'sh beton xona, ustida raqam)*
 
-**Lead (3–10 s):** Uy olayotganlarning ko'pi shu 5 ta xarajatni hisobga olmaydi. Oxirgisi har yili keladi.
+**Lead (3–10 s):** Uy olayotganlar narxini hisoblaydi-yu, shu xarajatlarni unutadi. Oxirgisi esa yaqinda oshishi mumkin.
 
-**Body 1:** Birinchisi — ta'mir. Novostroykalarning ko'pi «karopka» holatda topshiriladi: devor, pol, eshik, santexnika — hammasi o'zingizdan.
-Ikkinchisi — mebel va texnika. Bo'sh uyda yashab bo'lmaydi, bu ham alohida pul.
+**Body 1:** Birinchisi — ta'mir. Toshkentda kapital ta'mir 2026-yilda kvadrat metriga o'rtacha 150 dan 280 dollargacha. 60 kvadratli karopka uy — 9 mingdan 17 ming dollargacha.
 
-**Open loop 1:** Uchinchisini ko'pchilik umuman bilmaydi.
+**Open loop 1:** Lekin bu hali smeta. Amalda-chi?
 
-**Body 2:** Uchinchisi — hujjat. Uyni o'z nomingizga rasmiylashtirish, kadastr, notarius — bularning ham to'lovi bor.
-To'rtinchisi — har oylik xizmat to'lovi: lift, podyezd tozaligi, qorovul. Yangi domlarda bu oddiy kommunaldan tashqari keladi.
+**Body 2:** Ikkinchisi — smetadan oshib ketish. Ta'mirchilarning o'zi tan oladi: oxirida xarajat smetadan 1,3–1,5 barobar ko'p chiqadi. Ya'ni 10 ming dollar rejalasangiz — 13–15 ming tayyorlang.
 
-**Open loop 2:** Beshinchisi esa umr bo'yi.
+**Open loop 2:** Uchinchisi esa har yili keladi va oshishi mumkin.
 
-**Body 3:** Mol-mulk solig'i — har yili. Uy narxini hisoblaganda shu 5 tasini ham qo'shing, keyin «pulim yetmay qoldi» demaysiz.
+**Body 3:** Mol-mulk solig'i — kadastr qiymatining 0,36 foizi, har yili. Kadastr qiymati 500 million bo'lsa — yiliga 1,8 million. Toshkentda hozir uylar qaytadan baholanyapti: bozor bahosi kadastrdan o'rtacha 7 barobar yuqori chiqqan va kelajakda soliq shu bo'yicha hisoblanishi rejalashtirilgan.
 
-**CTA:** Uy olmoqchi bo'lgan do'stingizga yuboring. Obuna bo'ling — uy haqida hamma narsani shu yerda aytamiz.
+**CTA:** Uy olmoqchi bo'lgan do'stingizga yuboring — oldindan hisoblab qo'ysin. Obuna bo'ling.
 
 **Caption:**
-Uy narxi — hali hammasi emas. Shu 5 ta xarajatni oldindan hisoblang.
-Uy olmoqchi bo'lgan do'stingizga jo'nating 👇
+Uy narxi — hali hammasi emas. Ta'mir, ortiqcha xarajat va soliqni oldindan hisoblang 👇
+Uy olmoqchi bo'lgan do'stingizga jo'nating.
 👉 @uysot_uz
 
-⚠️ Aniq summalarni AYTMAYMIZ (tarif va bojlar tumanga, uyga qarab farq qiladi). Montajda har bandga ikonka + sarlavha yetarli.
+**Manbalar:**
+- Kapital ta'mir $150–280/m², xarajat smetadan 1,3–1,5 barobar ko'p — spot.uz/ru/2026/11/05/nrg-bi; realting.uz
+- Mol-mulk solig'i 0,36% (200 m² gacha), 500 mln → 1,8 mln misoli — gazeta.uz/oz/2026/01/13/property-tax, calk.uz
+- Toshkentda ommaviy baholash: bozor bahosi kadastrdan ~7,4 barobar yuqori, soliqqa qo'llash rejalashtirilmoqda — spot.uz/oz/2026/09/14/real-estate
+⚠️ «7 barobar» uchun «o'rtacha» va «rejalashtirilgan» so'zlarini olib tashlamang — hali qaror emas.
 
 **ElevenLabs:**
 ```
-[confident] Uyni oldim, pulim tugadi deb o'ylaysizmi? [pause] ASL xarajat endi boshlanadi. [pause]
-Uy olayotganlarning ko'pi shu BESHTA xarajatni hisobga olmaydi. Oxirgisi har yili keladi. [pause]
-Birinchisi, ta'mir. Yangi uylarning ko'pi «каробка» holatda topshiriladi. Devor, pol, eshik, hammasi o'zingizdan. [pause]
-Ikkinchisi, mebel va texnika. Bo'sh uyda yashab bo'lmaydi. [pause]
-Uchinchisini ko'pchilik umuman bilmaydi. [pause]
-Hujjat. Uyni o'z nomingizga rasmiylashtirish, «кадастр», «нотариус». Bularning ham to'lovi bor. [pause]
-To'rtinchisi, har oylik xizmat to'lovi. «Лифт», podyezd tozaligi, qorovul. [pause]
-Beshinchisi esa UMR bo'yi. [pause] Mol-mulk solig'i, har yili. [pause]
+[confident] Oltmish kvadratli uy oldingiz. Ta'mirga yana qancha kerak, bilasizmi? [pause] TO'QQIZ ming dollardan O'N YETTI ming dollargacha. [pause]
+Uy olayotganlar narxini hisoblaydi-yu, shu xarajatlarni unutadi. [pause]
+Birinchisi, ta'mir. Toshkentda kapital ta'mir kvadrat metriga o'rtacha bir yuz ellik dan ikki yuz sakson dollargacha. [pause]
+Lekin bu hali «смета». Amalda-chi? [pause]
+Ikkinchisi. Oxirida xarajat «смета»dan BIR YARIM barobargacha ko'p chiqadi. O'n ming dollar rejalasangiz, o'n besh minggacha tayyorlang. [pause]
+Uchinchisi esa HAR YILI keladi. [pause] Mol-mulk solig'i. Toshkentda hozir uylar qaytadan baholanyapti, bozor bahosi «кадастр»dan o'rtacha YETTI barobar yuqori chiqqan. Kelajakda soliq shu bo'yicha hisoblanishi rejalashtirilgan. [pause]
 [softly] Uy olmoqchi bo'lgan do'stingizga yuboring. Va obuna bo'ling.
 ```
 
 ---
 
-## 3. «2027-yilda uylar qimmatlashadimi?» (eskrou qonuni)
+## 3. «2027-yilda uylar qimmatlashadimi?»
 
-**Hook (0–3 s):** «2027-yildan uylar 15 foizga qimmatlashadi» degan gapni eshitdingizmi? Keling, tekshiramiz.
-*(Kadr: telefonda «uylar qimmatlashadi!» xabari, keyin qizil ❌)*
+**Hook (0–3 s):** Yangi qonundan keyin uylar qimmatlashadimi? Buni hatto Adliya vazirligi ham ochiq aytgan.
+*(Kadr: Senat binosi / qonun matni, keyin narx grafigi)*
 
-**Lead (3–10 s):** Yangi qonun chiqdi, bu rost. Lekin narx haqidagi gap — boshqa masala.
+**Lead (3–10 s):** O'tgan yili qariyb 3 ming kishi qurilishga bergan pulini qaytarib ololmadi — 668 milliard so'm. Shu sabab qonun chiqdi.
 
-**Body 1:** 9-dekabr kuni Senat eskrou qonunini ma'qulladi. Endi pulingiz to'g'ridan-to'g'ri quruvchiga emas, bankdagi maxsus hisobga tushadi. Quruvchi uni uy topshirilgandan keyingina oladi. Prezident imzolagach, 3 oydan keyin kuchga kiradi.
+**Body 1:** 9-dekabr kuni Senat eskrou qonunini ma'qulladi. Endi pulingiz quruvchiga emas, bankdagi maxsus hisobga tushadi. Quruvchi uni faqat uy topshirilgandan keyin oladi. Prezident imzolagach, 3 oydan so'ng kuchga kiradi.
 
 **Open loop 1:** Xo'sh, narx-chi?
 
-**Body 2:** Bu yerda ikki xil fikr bor. Quruvchilar assotsiatsiyasi: quruvchilarda aylanma pul kamayadi, uy kam quriladi, narx oshishi mumkin, deydi. Qurilish vazirligi esa: keskin oshmaydi, quruvchilarga arzonroq kredit beriladi, deydi. «15 foiz» degan raqamga esa hech qanday rasmiy manba yo'q.
+**Body 2:** Adliya vazirligi deputatlarga: eskrou uy narxini oshirishi mumkin, 4 ta tadqiqot tashkiloti bu xavfni tasdiqlagan, degan. Sababi — quruvchida aylanma pul kamayadi. Qurilish vazirligi esa keskin oshmaydi, quruvchilarga arzon kredit beriladi, deydi. Ijtimoiy tarmoqdagi «30 foiz» va «15 foiz» degan raqamlarga esa rasmiy manba yo'q.
 
-**Open loop 2:** Unda sizga nima foyda?
+**Open loop 2:** Unda siz nima qilasiz?
 
-**Body 3:** Foydasi — pulingiz xavfsizligi. Qurilish to'xtab qolsa, pulingiz quruvchi bilan birga g'oyib bo'lmaydi. Uy topshirish 3 oydan ko'p kechiksa — quruvchi javobgar.
+**Body 3:** Narx qancha oshishini hech kim aniq aytmaydi. Lekin aniq narsa bor: endi pulingiz xavfsiz. Uy topshirish 3 oydan ko'p kechiksa — quruvchi javobgar.
 
-**CTA:** Uy olishni rejalashtirayotgan tanishingizga yuboring. Yangi qonunlarni birinchi bo'lib bilish uchun obuna bo'ling.
+**CTA:** Uy olishni rejalashtirayotgan tanishingizga yuboring. Yangi qonunlarni birinchi bilish uchun obuna bo'ling.
 
 **Caption:**
-2027-yilda uylar qimmatlashadimi? Mish-mishni tekshirdik.
-Uy olmoqchi bo'lgan tanishingizga jo'nating 👇
+Yangi qonundan keyin uylar qimmatlashadimi? Rasmiy idoralar nima degan — videoda 👇
+Uy olmoqchi bo'lgan tanishingizga jo'nating.
 👉 @uysot_uz
 
-**Manba:** Senat 9.12.2026 ma'qulladi (gazeta.uz, spot.uz); imzolangandan 3 oy keyin kuchga kiradi; topshirish 3 oydan ko'p kechiksa javobgarlik (spot.uz); Quruvchilar assotsiatsiyasi raisi — narx oshishi mumkin (spot.uz, 18.07.2025); Qurilish vazirligi — keskin oshmaydi, «30%» mish-mishi rad etilgan (spot.uz, daryo.uz, 06.2025).
-⚠️ Qonun hali IMZOLANMAGAN — videoni chiqarishdan oldin lex.uz'da tekshiramiz. Shanba ssenariysi «A» bilan bir haftada qo'ymaslik kerak (mavzu yaqin).
+**Manbalar:**
+- ~3 ming ulushdor 668 mlrd so'm yo'qotgan — spot.uz/ru/2026/06/10/escrow
+- Senat 9.12.2026 ma'qulladi; imzodan 3 oy keyin kuchga kiradi — gazeta.uz/oz/2026/12/09/ulushli-qurilish, spot.uz/oz/2026/12/09/shared-construction
+- Topshirish 3 oydan ortiq kechiksa javobgarlik — spot.uz/oz/2026/12/09/escrow
+- Adliya vazirligi: narx oshishi mumkin, 4 ta tadqiqot tashkiloti xavfni tasdiqlagan — spot.uz/ru/2026/07/27/escrow
+- Qurilish vazirligi: keskin oshmaydi, «30%» mish-mishi rad etilgan — spot.uz/ru/2025/06/26/escrow-prices, daryo.uz
+⚠️ «O'tgan yili» iborasi — manbada «o'tgan yil» deyilgan (2025). Chiqarishdan oldin qonun imzolangan-imzolanmaganini lex.uz'da tekshiramiz. Shanba ssenariysi «A» bilan bir haftada qo'ymang.
 
 **ElevenLabs:**
 ```
-[curious] «Ikki ming yigirma yettinchi yildan uylar O'N BESH foizga qimmatlashadi» degan gapni eshitdingizmi? [pause] Keling, tekshiramiz. [pause]
-Yangi qonun chiqdi, bu rost. Lekin narx haqidagi gap, boshqa masala. [pause]
-To'qqizinchi dekabr kuni Senat «эскроу» qonunini ma'qulladi. Endi pulingiz to'g'ridan-to'g'ri quruvchiga emas, bankdagi MAXSUS hisobga tushadi. Quruvchi uni uy topshirilgandan KEYIN oladi. [pause]
+[curious] Yangi qonundan keyin uylar QIMMATLASHADIMI? [pause] Buni hatto Adliya vazirligi ham ochiq aytgan. [pause]
+O'tgan yili qariyb UCH ming kishi qurilishga bergan pulini qaytarib ololmadi. Olti yuz oltmish sakkiz MILLIARD so'm. [pause]
+To'qqizinchi dekabr kuni Senat «эскроу» qonunini ma'qulladi. Endi pulingiz quruvchiga emas, bankdagi MAXSUS hisobga tushadi. Quruvchi uni faqat uy topshirilgandan KEYIN oladi. [pause]
 Xo'sh, narx-chi? [pause]
-Bu yerda IKKI xil fikr bor. Quruvchilar: narx oshishi mumkin, deyishadi. Qurilish vazirligi esa: KESKIN oshmaydi, deydi. «O'n besh foiz» degan raqamga esa hech qanday rasmiy manba YO'Q. [pause]
-Unda sizga nima foyda? [pause]
-Pulingiz XAVFSIZ. Qurilish to'xtab qolsa, pulingiz quruvchi bilan birga g'oyib bo'lmaydi. [pause]
+Adliya vazirligi deputatlarga: narx OSHISHI mumkin, degan. To'rtta tadqiqot tashkiloti bu xavfni tasdiqlagan. Qurilish vazirligi esa KESKIN oshmaydi, deydi. «O'ttiz foiz» degan gaplarga esa rasmiy manba YO'Q. [pause]
+Unda siz nima qilasiz? [pause]
+Aniq narsa bor: endi pulingiz XAVFSIZ. Uy topshirish uch oydan ko'p kechiksa, quruvchi javobgar. [pause]
 [softly] Uy olmoqchi bo'lgan tanishingizga yuboring. Va obuna bo'ling.
 ```
