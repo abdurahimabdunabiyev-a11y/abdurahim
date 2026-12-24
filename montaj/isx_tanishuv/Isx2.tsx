@@ -54,11 +54,12 @@ const mapPt = (r: number[], x: number, y: number) => { const w = r[6] * x + r[7]
 const HT = (head as { top: number[]; x: number[] }).top, HX = (head as { top: number[]; x: number[] }).x;
 
 type Word = { t: string; size: number; at?: number };
-type Blk = { s: number; e: number; words: Word[]; pre?: string; post?: string; postAt?: number; x?: number; bottom?: number; counter?: boolean; fg?: boolean };
+type Blk = { s: number; e: number; words: Word[]; pre?: string; post?: string; postAt?: number; x?: number; bottom?: number; counter?: boolean; fg?: boolean; fixed?: boolean };
 type Placed = Blk & { yb: number; k: number; anchor: number };
 
 // Matn bloki boshga tegmasligi uchun avtomatik joylash
 const place = (b: Blk): Placed => {
+  if (b.fixed) return { ...b, yb: b.bottom ?? 1600, k: 1, anchor: f(b.s) };
   const anchor = Math.min(f((b.s + b.e) / 2), LAST), cx = b.x ?? 540;
   const hgt = (k: number) => (b.pre ? 64 : 0) + b.words.reduce((s, w) => s + w.size * k * 0.92 + 4, 0) + (b.post ? 60 : 0);
   const wid = (k: number) => Math.max(...b.words.map((w) => [...w.t].length * w.size * k * 0.62), 300);
@@ -75,8 +76,20 @@ const place = (b: Blk): Placed => {
     }
     if (worst > 0) yb -= worst + 4;
     const top = yb - hgt(k);
-    if (top < 80) { const nk = Math.max(0.62, k * (yb - 80) / hgt(k)); if (nk === k) { yb = 80 + hgt(k); break; } k = nk; }
+    if (top < 80) { const nk = Math.max(0.45, k * (yb - 80) / hgt(k)); if (nk === k) { yb = 80 + hgt(k); break; } k = nk; }
     if (worst <= 0 && yb - hgt(k) >= 78) break;
+  }
+  // kamera yaqinlashganda chetlari kesilmasin
+  for (let it = 0; it < 5; it++) {
+    let over = 1;
+    for (let fr = f(b.s); fr < Math.min(f(b.e), LAST); fr += 2) {
+      const r = relM(fr, anchor), half = wid(k) / 2;
+      const [lx] = mapPt(r, cx - half, yb), [rx] = mapPt(r, cx + half, yb);
+      const [, ty] = mapPt(r, cx, yb - hgt(k));
+      over = Math.max(over, (rx - lx) / 960, lx < 50 ? (rx - lx) / Math.max(rx - 50, 1) : 1, rx > 1030 ? (rx - lx) / Math.max(1030 - lx, 1) : 1, ty < 60 ? 1 + (60 - ty) / hgt(k) : 1);
+    }
+    if (over <= 1.01) break;
+    k = k / over;
   }
   return { ...b, yb, k, anchor };
 };
@@ -113,7 +126,7 @@ const Counter: React.FC<{ size: number; d: number; dur: number }> = ({ size, d, 
 const Block: React.FC<{ b: Placed }> = ({ b }) => {
   const fr = useCurrentFrame();
   const dur = f(b.e - b.s);
-  const r = relM(fr + b.anchor, b.anchor);
+  const r = b.fixed ? [1, 0, 0, 0, 1, 0, 0, 0, 1] : relM(fr + b.anchor, b.anchor);
   return (
     <AbsoluteFill style={{ transformOrigin: "0 0", transform: css(r) }}>
       <div style={{ position: "absolute", left: (b.x ?? 540) - 700, width: 1400, bottom: H - b.yb, display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
@@ -129,38 +142,74 @@ const Block: React.FC<{ b: Placed }> = ({ b }) => {
 
 // ---------- matnlar (vaqtlar ovozga mos) ----------
 const BLOCKS: Blk[] = [
-  { s: 0.15, e: 2.85, bottom: 1010, words: [{ t: "TANISHING", size: 190 }] },
-  { s: 2.85, e: 5.9, bottom: 760, pre: "quyosh paneli va invertor", words: [{ t: "IMPORTYORI", size: 170 }] },
-  { s: 7.81, e: 9.45, bottom: 700, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 190 }] },
-  { s: 12.1, e: 14.05, bottom: 720, pre: "ko‘rib turganingiz", words: [{ t: "OMBORIMIZ", size: 180 }] },
-  { s: 14.08, e: 16.0, bottom: 720, pre: "bu yerdan", words: [{ t: "O‘ZBEKISTON", size: 160 }] },
-  { s: 16.0, e: 18.2, bottom: 720, words: [{ t: "BO‘YLAB", size: 200 }], post: "panel va invertor jo‘natamiz", postAt: 0.3 },
+  { s: 0.15, e: 2.85, bottom: 1000, words: [{ t: "TANISHING", size: 150 }] },
+  { s: 2.85, e: 5.9, bottom: 760, pre: "quyosh paneli va invertor", words: [{ t: "IMPORTYORI", size: 140 }] },
+  { s: 7.81, e: 9.45, bottom: 700, pre: "to‘g‘ridan-to‘g‘ri", words: [{ t: "XITOYDAN", size: 170 }] },
+  { s: 12.1, e: 13.45, bottom: 720, pre: "ko‘rib turganingiz", words: [{ t: "OMBORIMIZ", size: 170 }] },
+  { s: 15.15, e: 16.55, bottom: 720, pre: "bu yerdan", words: [{ t: "O‘ZBEKISTON", size: 150 }], post: "bo‘ylab", postAt: 0.3 },
   { s: 22.03, e: 25.68, bottom: 400, pre: "dunyo brendlarining", words: [{ t: "RASMIY", size: 170 }, { t: "HAMKORI", size: 160, at: 0.3 }] },
   { s: 25.71, e: 27.95, bottom: 400, pre: "biz quyosh panel", words: [{ t: "O‘RNATMAYMIZ", size: 130 }] },
   { s: 27.97, e: 31.45, bottom: 400, pre: "biz ta’minlaymiz", words: [{ t: "USTALAR", size: 130, at: 1.0 }, { t: "KOMPANIYALAR", size: 110, at: 1.5 }, { t: "DILERLAR", size: 130, at: 2.4 }] },
   { s: 33.25, fg: true, e: 34.81, bottom: 400, counter: true, pre: "quyosh paneliga", words: [{ t: "30", size: 240 }], post: "kafolat", postAt: 0.5 },
   { s: 34.81, fg: true, e: 35.45, bottom: 400, pre: "invertorga", words: [{ t: "5 YIL", size: 240 }], post: "kafolat", postAt: 0.4 },
-  { s: 39.4, fg: true, e: 42.5, bottom: 380, words: [{ t: "OBUNA", size: 200 }, { t: "BO‘LING", size: 180, at: 0.25 }], post: "@premiumsolar.uz", postAt: 0.6 },
+  { s: 39.4, e: 42.5, fixed: true, fg: true, bottom: 1640, words: [{ t: "OBUNA", size: 170 }, { t: "BO‘LING", size: 160, at: 0.25 }], post: "@premiumsolar.uz", postAt: 0.5 },
 ];
 const PLACED = BLOCKS.map(place);
+const BRANDS: Placed[] = [];
 
-// Brendlar: har biri aytilganda panel devoriga yopishadi
-const BRANDS: Placed[] = ([
-  { s: 18.45, e: 18.99, x: 330, bottom: 380, words: [{ t: "LONGi", size: 150 }] },
-  { s: 18.99, e: 19.75, x: 750, bottom: 380, words: [{ t: "Jinko", size: 150 }] },
-  { s: 19.75, e: 20.37, x: 330, bottom: 380, words: [{ t: "Deye", size: 160 }] },
-  { s: 20.37, e: 21.41, x: 750, bottom: 380, words: [{ t: "ERA", size: 170 }] },
-  { s: 21.41, e: 22.03, x: 540, bottom: 380, words: [{ t: "Ronma", size: 150 }] },
-] as Blk[]).map(place);
-
-// ---------- B-roll (o‘z kadrlarimiz) ----------
-type BR = { s: number; e: number; src: string; trim: number; label?: string; sub?: string };
+// ---------- B-roll (o‘z kadrlarimiz, 60p -> sekin harakat) ----------
+type Row = { src: string; label?: string; at?: number; dur?: number };
+type BR = { s: number; e: number; src?: string; trim?: number; dur?: number; label?: string; sub?: string; rows?: Row[] };
 const BROLLS: BR[] = [
-  { s: 9.45, e: 11.0, src: "b_C0640.mp4", trim: 0.2, label: "IMPORT", sub: "panel va invertor" },
-  { s: 31.2, e: 33.55, src: "b_C0630.mp4", trim: 0.4, label: "SIFATLI", sub: "original mahsulot" },
-  { s: 35.3, e: 37.1, src: "b_C0637.mp4", trim: 0.3, label: "5 YIL", sub: "invertorga kafolat" },
-  { s: 37.1, e: 38.45, src: "b_C0633.mp4", trim: 0.5 },
+  { s: 9.45, e: 11.95, src: "n_A9735.mp4", dur: 2.4, label: "IMPORT", sub: "panel va invertor" },
+  { s: 13.45, e: 15.15, rows: [{ src: "n_A0186.mp4" }, { src: "n_A0188.mp4" }, { src: "n_A0192.mp4" }] },
+  { s: 16.55, e: 18.2, src: "n_A9745.mp4", dur: 2.4, label: "JO‘NATAMIZ", sub: "panel va invertor" },
+  { s: 18.4, e: 20.37, rows: [{ src: "n_A0108.mp4", label: "LONGi", at: 0.05 }, { src: "n_A0112.mp4", label: "Jinko", at: 0.6 }, { src: "n_A0107.mp4", label: "Deye", at: 1.35 }] },
+  { s: 20.37, e: 22.03, rows: [{ src: "n_A0109.mp4", label: "ERA", at: 0.0 }, { src: "n_A0110.mp4", label: "Ronma", at: 1.04 }, { src: "n_A9603.mp4" }] },
+  { s: 31.2, e: 33.55, rows: [{ src: "n_A9672.mp4" }, { src: "n_A0189.mp4" }, { src: "n_A9631.mp4" }], label: "SIFATLI MAHSULOT" },
+  { s: 35.3, e: 37.1, src: "n_A9602.mp4", dur: 2.3, label: "5 YIL", sub: "invertorga kafolat" },
+  { s: 37.1, e: 38.45, src: "n_A9737.mp4", dur: 2.4 },
 ];
+
+const Media: React.FC<{ src: string; slot: number; dur: number; style: React.CSSProperties }> = ({ src, slot, dur, style }) => (
+  <OffthreadVideo src={staticFile(src)} muted playbackRate={Math.min(1, (dur - 0.08) / slot)} style={style} />
+);
+
+const Stack: React.FC<{ b: BR }> = ({ b }) => {
+  const fr = useCurrentFrame();
+  const D = f(b.e - b.s), slot = b.e - b.s;
+  const RH = 600, G = 18, top0 = (H - (RH * 3 + G * 2)) / 2;
+  const fade = interpolate(fr, [D - 7, D], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ backgroundColor: `rgba(8,12,10,${interpolate(fr, [0, 6], [0, 1], clamp) * fade})` }}>
+      {(b.rows ?? []).map((r, i) => {
+        const p = interpolate(fr, [i * 3, i * 3 + 14], [0, 1], { ...clamp, easing: SOFT });
+        const dir = i % 2 === 0 ? -1 : 1;
+        const z = interpolate(fr, [0, D], [1.1, 1.0]);
+        const lab = r.label ? interpolate(fr, [f(r.at ?? 0), f(r.at ?? 0) + 14], [0, 1], { ...clamp, easing: SOFT }) : 0;
+        return (
+          <div key={i} style={{ position: "absolute", left: 0, top: top0 + i * (RH + G), width: W, height: RH, overflow: "hidden", borderRadius: 0,
+            opacity: p * fade, transform: `translateX(${(1 - p) * dir * 120}px)` }}>
+            <div style={{ width: "100%", height: "100%", transform: `scale(${z})` }}>
+              <Media src={r.src} slot={slot} dur={r.dur ?? 1.8} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            </div>
+            {r.label ? (
+              <div style={{ position: "absolute", left: 48, bottom: 40, fontFamily: F, fontWeight: 800, fontSize: 96, letterSpacing: "-0.04em", color: "#fff", textShadow: SH,
+                opacity: lab, transform: `translateY(${(1 - lab) * 30}px)` }}>{r.label}</div>
+            ) : null}
+          </div>
+        );
+      })}
+      {b.label ? (
+        <div style={{ position: "absolute", left: 0, width: W, top: top0 + RH + G + RH / 2 - 70, display: "flex", justifyContent: "center", opacity: fade }}>
+          <div style={{ background: "rgba(8,12,10,0.78)", padding: "22px 44px", borderRadius: 20 }}>
+            <Reveal text={b.label} d={6} dur={D + 20} size={92} />
+          </div>
+        </div>
+      ) : null}
+    </AbsoluteFill>
+  );
+};
 
 const BRoll: React.FC<{ b: BR }> = ({ b }) => {
   const fr = useCurrentFrame();
@@ -171,11 +220,11 @@ const BRoll: React.FC<{ b: BR }> = ({ b }) => {
   return (
     <AbsoluteFill style={{ opacity: pin * (1 - pout) }}>
       <AbsoluteFill style={{ transform: `scale(${z})` }}>
-        <OffthreadVideo src={staticFile(b.src)} trimBefore={f(b.trim)} muted style={{ width: W, height: H, objectFit: "cover" }} />
+        <Media src={b.src!} slot={b.e - b.s} dur={b.dur ?? 2.3} style={{ width: W, height: H, objectFit: "cover" }} />
       </AbsoluteFill>
       {b.label ? (
         <div style={{ position: "absolute", left: 0, width: W, top: 760, display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-          <Reveal text={b.label} d={3} dur={D} size={b.label.length > 8 ? 150 : 200} />
+          <Reveal text={b.label} d={3} dur={D} size={b.label.length > 8 ? 128 : 190} />
           {b.sub ? <Reveal text={b.sub} d={8} dur={D} size={46} color={GOLD} weight={700} ls="-0.01em" stagger={0.4} /> : null}
         </div>
       ) : null}
@@ -230,7 +279,7 @@ export const Isx2: React.FC = () => {
       </AbsoluteFill>
       {BROLLS.map((b, i) => (
         <Sequence key={i} name={`B-roll ${b.src}`} from={f(b.s)} durationInFrames={f(b.e - b.s)} layout="none">
-          <BRoll b={b} />
+          {b.rows ? <Stack b={b} /> : <BRoll b={b} />}
         </Sequence>
       ))}
       <Sequence name="Yakun: logo" from={f(VIDEO_END) - 6} layout="none">
