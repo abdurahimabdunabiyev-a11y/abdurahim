@@ -13,6 +13,14 @@
    "type": "inbox",
    "kind": "video_note",
    "skip": true
+  },
+  {
+   "time": "16:16",
+   "type": "photo",
+   "image": "rasmlar/2026-12-24_stend.jpg",
+   "text": "<b>Akalar, ertaga o'sha kun! 🔥</b>\n\n25-dekabr soat 20:00 da jonli efirda Xitoyga ketadigan 10 kishini aniqlaymiz.\n\nHali ulgursangiz bo'ladi: ertaga soat 18:00 gacha panel olgan har bir mijoz barabanda bor. Har bir xarid — bitta sharik.\n\nKelaman deganlarni kutyapmiz, chiroyli kutib olamiz 🤝\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33",
+   "done": "2026-12-24T16:16+05:00",
+   "mid": 272
   }
  ]
 }
