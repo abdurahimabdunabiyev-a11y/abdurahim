@@ -7,6 +7,92 @@
 
 ---
 
+## YANGILANGAN TARTIB (24.12) — 1 mln ehtimoli bo'yicha
+
+| # | Video | Nega uchadi |
+|---|---|---|
+| **A** | **Endi quruvchi sizning pulingizga uy qura olmaydi** (eskrou qonuni) — YANGI | Yangilik + qo'rquv + hammaga tegishli. Sherzod rieltorning qonun videosi 1,17 mln olgan |
+| **B** | **Boylar uyni yashash uchun emas, pul ishlash uchun oladi** — YANGI | Dilshod formati (2,65 mln), lekin bizning raqamlar bilan |
+| 1 | Toshkentda 10 yil ijara = 660 mln | Pul + og'riq, ijaradagi har bir odamga tegadi |
+| 2 | Markazdagi 1 kvartira = Quvasoyda 5 ta | Shahar g'ururi, izohda bahs, seriya |
+| 3 | Cobalt'ni sotsangiz, qayerda uyli bo'lasiz? | Hammaga tanish narsa |
+| 4 | Shu kvartira qancha turadi? | Izoh rekordi + «javob ertaga» obunasi |
+
+Joylash tartibi: **A → 1 → B → 2 → 3 → 4**, har kuni 17:30.
+
+---
+
+## A-VIDEO. «Endi quruvchi sizning pulingizga uy qura olmaydi»
+
+**Davomiyligi:** ~40 s · **Kim:** boshlovchi qurilish maydoni fonida (real B-roll: kran, tugallanmagan bino, bank, kalit)
+⚠️ Faqat tasdiqlangan faktlar. «2027-yildan» va «15% qimmatlashadi» deb **aytilmaydi** — rasmiy manba yo'q.
+
+| Blok | Matn | Ekranda |
+|---|---|---|
+| Hook | Endi quruvchilar **sizning pulingizga** uy qura olmaydi. | **YANGI QONUN** 🚨 |
+| Lead | Uy olmoqchi bo'lsangiz, buni bilishingiz shart. | — |
+| 1-qiymat | Hozirgacha qanday edi: siz pul to'laysiz, quruvchi o'sha pulga uy quradi. Quruvchi to'xtab qolsa — na pul bor, na uy. Shunday qilib 3 mingga yaqin odam 668 milliard so'm yo'qotgan. | **3 000 kishi · 668 mlrd so'm** |
+| 1-ilmoq | Endi nima o'zgaradi? | — |
+| 2-qiymat | Pulingiz quruvchiga emas, bankdagi maxsus hisobga tushadi. Quruvchi uni faqat uy topshirilgandan keyin oladi. Senat bu qonunni 9-dekabrda ma'qulladi. | Siz → 🏦 → uy bitdi → quruvchi |
+| 2-ilmoq | Xo'sh, uylar qimmatlashadimi? | — |
+| 3-qiymat | Quruvchilar aytyapti: endi uyni o'z pulidan quradi, narx oshishi mumkin. Vazirlik esa: keskin oshmaydi, deydi. Bitta narsa aniq — qonun faqat yangi ruxsat olgan binolarga tegishli. Hozir qurilayotganlar eski tartibda. | **Yangi binolar — yangi tartib** |
+| CTA | Siz-chi: hozir olasizmi yoki kutasizmi? **1 yoki 2**. Uy olmoqchi bo'lgan tanishingizga yuboring. Qonun kuchga kirgan kuni birinchi bo'lib aytamiz — obuna bo'ling. | **1 — hozir · 2 — kutaman** |
+
+**Imzo:**
+> Yangi qonun: quruvchi endi pulni uy bitgandan keyin oladi 🚨
+> Uylar qimmatlashadimi? Siz hozir olasizmi yoki kutasizmi — 1 yoki 2? 👇
+> Qonun kuchga kirgan kuni aytamiz — obuna bo'ling ✅
+> _Manba: Senat, 9.12.2026; Spot.uz, Gazeta.uz._
+
+**ElevenLabs:**
+```
+[excited] Endi quruvchilar SIZNING pulingizga uy qura olmaydi.
+Uy olmoqchi bo'lsangiz — buni bilishingiz shart. [pause]
+Hozirgacha qanday edi: siz pul to'laysiz, quruvchi o'sha pulga uy quradi. Quruvchi to'xtab qolsa — na pul bor, na uy. Shunday qilib uch mingga yaqin odam OLTI YUZ OLTMISH SAKKIZ milliard so'm yo'qotgan.
+[slowly] Endi nima o'zgaradi?
+Pulingiz quruvchiga emas — bankdagi maxsus hisobga tushadi. Quruvchi uni faqat uy topshirilgandan KEYIN oladi. Senat bu qonunni to'qqizinchi dekabrda ma'qulladi.
+Xo'sh, uylar qimmatlashadimi?
+Quruvchilar aytyapti: endi uyni o'z pulidan quradi — narx oshishi mumkin. Vazirlik esa: keskin oshmaydi, deydi. Bitta narsa aniq — qonun faqat YANGI ruxsat olgan binolarga tegishli.
+[excited] Siz-chi: hozir olasizmi yoki kutasizmi? Bir yoki ikki. Qonun kuchga kirgan kuni birinchi bo'lib aytamiz — obuna bo'ling.
+```
+
+---
+
+## B-VIDEO. «Boylar uyni yashash uchun emas, pul ishlash uchun oladi»
+
+**Davomiyligi:** ~38 s · **Kim:** boshlovchi + pul sanash, kalit topshirish, ijarachi ko'chib kirishi (real B-roll)
+
+| Blok | Matn | Ekranda |
+|---|---|---|
+| Hook | Boylar uyni yashash uchun emas — **pul ishlash uchun** oladi. | 🏠 = 💰 |
+| Lead | Hozir oddiy hisob bilan ko'rsataman, nega. | — |
+| 1-qiymat | Toshkentda 2 xonali kvartira o'rtacha 747 million. Ijaraga bersangiz — oyiga 5,5 million, yiliga 66 million. | **747 mln → yiliga 66 mln** |
+| 1-ilmoq | Lekin bu hali hammasi emas… | — |
+| 2-qiymat | Bu — yiliga qariyb 9 foiz. Ustiga uyning o'zi ham qimmatlashib boradi: tahlilchilar Toshkentda yiliga 6–9 foiz o'sish kutyapti. | **ijara ~9% + narx o'sishi** |
+| 2-ilmoq | Xo'sh, oddiy odam nima qiladi? | — |
+| 3-qiymat | Oddiy odam pulni yostiq ostida saqlaydi — pul esa yildan-yilga qadrsizlanadi. Boy odam o'sha pulni devorga aylantiradi, devor esa unga har oy pul to'laydi. | Yostiq 💵 ↔ uy 🏠 |
+| CTA | Siz uy olsangiz — o'zingiz yashaysizmi yoki ijaraga berasizmi? **1 yoki 2**. Keyingi videoda viloyatlarda bu hisob qanday chiqishini ko'rsataman — obuna bo'ling. | **1 — yashayman · 2 — ijaraga** |
+
+**Imzo:**
+> Boylar uyni pul ishlash uchun oladi 💰
+> Siz-chi: o'zingiz yashaysizmi yoki ijaraga berasizmi? 1 yoki 2 👇
+> Keyingi videoda — viloyatlar hisobi. Obuna bo'ling ✅
+> _Hisob: 55 m² 2 xonali, O'zIQMK 4-chorak 2025 o'rtacha narx va ijara._
+
+**ElevenLabs:**
+```
+[excited] Boylar uyni yashash uchun emas — PUL ISHLASH uchun oladi.
+Hozir oddiy hisob bilan ko'rsataman. [pause]
+Toshkentda ikki xonali kvartira o'rtacha yetti yuz qirq yetti million. Ijaraga bersangiz — oyiga besh yarim million, yiliga OLTMISH OLTI million.
+[slowly] Lekin bu hali hammasi emas...
+Bu — yiliga qariyb to'qqiz foiz. Ustiga uyning o'zi ham qimmatlashib boradi: tahlilchilar Toshkentda yiliga olti-to'qqiz foiz o'sish kutyapti.
+Xo'sh, oddiy odam nima qiladi?
+Oddiy odam pulni yostiq ostida saqlaydi. Boy odam esa o'sha pulni DEVORGA aylantiradi — devor unga har oy pul to'laydi.
+[excited] Siz uy olsangiz — o'zingiz yashaysizmi yoki ijaraga berasizmi? Bir yoki ikki. Obuna bo'ling.
+```
+
+---
+
 ## Ertaga olinadigan 4 ta video (tartib bo'yicha)
 
 | # | Video | Format | 1 mln ehtimoli | Obuna olib kirishi |
