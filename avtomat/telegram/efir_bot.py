@@ -14,6 +14,13 @@ JAVOB = ("Ассалому алайкум! Эртага сизни кутами�
          "📅 25 декабрь, соат 19:30 дан келаверишингиз мумкин (эфир 20:00 да бошланади)\n"
          "📍 Манзил — пастдаги локацияда\n"
          "📞 +998 78-113-88-33")
+RAQAM_SOROV = "Эслатма юборишимиз учун рақамингизни қолдиринг 👇"
+TUGMA = {"keyboard": [[{"text": "📞 Рақамни юбориш", "request_contact": True}]], "resize_keyboard": True, "one_time_keyboard": True}
+ESLATMA = ("Ассалому алайкум! Бугун соат 20:00 да барабандан Хитойга кетадиганларни аниқлаймиз 🎲\n"
+           "19:30 дан келаверинг, сизни кутамиз 🙌\n"
+           "📍 Манзил — пастда\n"
+           "📞 +998 78-113-88-33")
+ESLATMA_VAQT = datetime.datetime(2026, 12, 25, 12, 0, tzinfo=datetime.timezone.utc)  # 17:00 Toshkent
 
 
 def api(m, p=None):
@@ -36,6 +43,13 @@ def load(p, d):
 def main():
     roy = load(ROYXAT, {"offset": 0, "odamlar": []})
     while datetime.datetime.now(datetime.timezone.utc) < TUGASH:
+        if not roy.get("eslatildi") and datetime.datetime.now(datetime.timezone.utc) >= ESLATMA_VAQT:
+            for o in roy["odamlar"]:
+                api("sendMessage", {"chat_id": o["id"], "text": ESLATMA})
+                api("sendLocation", {"chat_id": o["id"], "latitude": LAT, "longitude": LON})
+            roy["eslatildi"] = True
+            api("sendMessage", {"chat_id": OWNER, "text": f"🔔 Eslatma yuborildi: {len(roy['odamlar'])} kishi"})
+            ROYXAT.write_text(json.dumps(roy, ensure_ascii=False, indent=1))
         r = api("getUpdates", {"offset": roy["offset"], "timeout": 50, "allowed_updates": ["message"]})
         if not r.get("ok"):
             time.sleep(5); continue
@@ -47,11 +61,22 @@ def main():
                 kun = "Бугун" if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).day == 25 else "Эртага"
                 api("sendMessage", {"chat_id": f["id"], "text": JAVOB.replace("Эртага", kun)})
                 api("sendLocation", {"chat_id": f["id"], "latitude": LAT, "longitude": LON})
+                api("sendMessage", {"chat_id": f["id"], "text": RAQAM_SOROV, "reply_markup": TUGMA})
                 if f["id"] not in [o["id"] for o in roy["odamlar"]]:
                     ism = " ".join(x for x in (f.get("first_name"), f.get("last_name")) if x)
                     roy["odamlar"].append({"id": f["id"], "ism": ism, "username": f.get("username"), "date": m["date"]})
                     un = f"@{f['username']}" if f.get("username") else "(username yo'q)"
                     api("sendMessage", {"chat_id": OWNER, "text": f"✅ Efirga keladi: {ism} {un}\nJami: {len(roy['odamlar'])} kishi"})
+            elif m.get("chat", {}).get("type") == "private" and m.get("contact") and f.get("id") in [o["id"] for o in roy["odamlar"]]:
+                c = m["contact"]
+                o = next(o for o in roy["odamlar"] if o["id"] == f["id"])
+                if c.get("user_id") == f["id"]:
+                    o["tel"] = c.get("phone_number")
+                    api("sendMessage", {"chat_id": f["id"], "text": "Раҳмат! Эфир куни эслатамиз 🙌", "reply_markup": {"remove_keyboard": True}})
+                    un = f"@{f['username']}" if f.get("username") else ""
+                    api("sendMessage", {"chat_id": OWNER, "text": f"📞 {o['ism']} {un}: +{o['tel'].lstrip('+')}"})
+                else:
+                    api("sendMessage", {"chat_id": f["id"], "text": "Пастдаги «📞 Рақамни юбориш» тугмасини босинг 🙏", "reply_markup": TUGMA})
             else:
                 # boshqa xabarlar poster.py inbox'iga saqlanadi (yo'qolmasin)
                 st = load(INBOX, {"offset": 0, "items": []})
