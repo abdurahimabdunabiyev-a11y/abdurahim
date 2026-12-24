@@ -44,7 +44,8 @@ def main():
             m = u.get("message") or {}
             f = m.get("from") or {}
             if m.get("chat", {}).get("type") == "private" and (m.get("text") or "").startswith("/start efir"):
-                api("sendMessage", {"chat_id": f["id"], "text": JAVOB})
+                kun = "Бугун" if datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5))).day == 25 else "Эртага"
+                api("sendMessage", {"chat_id": f["id"], "text": JAVOB.replace("Эртага", kun)})
                 api("sendLocation", {"chat_id": f["id"], "latitude": LAT, "longitude": LON})
                 if f["id"] not in [o["id"] for o in roy["odamlar"]]:
                     ism = " ".join(x for x in (f.get("first_name"), f.get("last_name")) if x)
