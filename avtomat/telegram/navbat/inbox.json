@@ -1,5 +1,5 @@
 {
- "offset": 297689891,
+ "offset": 297689896,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -55,6 +55,22 @@
    "kind": "video_note",
    "caption": "",
    "date": 1798098477,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 958,
+   "kind": "video",
+   "caption": "🎲 Ertaga 20:00 — jonli efir\n\nBugun va ertaga soat 18:00 gacha panel olganlar barabanda. Bitta panel olsangiz ham, ismingiz tushadi.\n\n10 kishi yanvarda biz bilan Xitoyga uchadi ✈️\n\n📞 +998 78-113-88-33",
+   "date": 1798105461,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1860,
+   "kind": "voice",
+   "caption": "",
+   "date": 1798105668,
    "used": false
   }
  ],
@@ -173,6 +189,11 @@
    "from": 812321007,
    "text": "@abdunabiyev_abdurahim montaj qvorin",
    "date": 1798100990
+  },
+  {
+   "from": 6280381890,
+   "text": "@bro_umka kegan mehmonlaga nima sharoit qilamiz qanaqa kutvolamiz shunaqa video oberin",
+   "date": 1798105641
   }
  ]
 }
