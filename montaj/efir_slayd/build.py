@@ -3,27 +3,27 @@ css = f"""@font-face{{font-family:ID;src:url(IDMedium.otf);font-weight:500}}
 @font-face{{font-family:ID;src:url(IDSemiBold.otf);font-weight:600}}
 @font-face{{font-family:ID;src:url(IDBold.otf);font-weight:700}}
 *{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1920px;height:1080px;background:#f7f6f1;color:{G};font-family:ID;overflow:hidden;position:relative}}
+body{{width:960px;height:1080px;background:#f7f6f1;color:{G};font-family:ID;overflow:hidden;position:relative}}
 body.d{{background:{G};color:#f7f6f1}}
-.logo{{position:absolute;left:140px;top:96px;height:88px}}
-.top{{position:absolute;right:140px;top:124px;font-size:20px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.5}}
-.c{{position:absolute;left:140px;right:140px;top:50%;transform:translateY(-42%)}}
-.k{{display:flex;align-items:center;gap:20px;font-size:24px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#b9791a;margin-bottom:40px}}
+.logo{{position:absolute;left:80px;top:80px;height:70px}}
+.top{{position:absolute;right:80px;top:104px;font-size:16px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;opacity:.5}}
+.c{{position:absolute;left:80px;right:80px;top:50%;transform:translateY(-42%)}}
+.k{{display:flex;align-items:center;gap:16px;font-size:19px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#b9791a;margin-bottom:32px}}
 .d .k{{color:{Y}}}
-.k:before{{content:"";width:48px;height:3px;background:{Y}}}
-h1{{font-size:150px;line-height:.98;font-weight:700;letter-spacing:-.05em}}
-h1.q{{font-size:120px;max-width:1450px}}
-.sub{{margin-top:44px;font-size:42px;font-weight:500;letter-spacing:-.015em;opacity:.6}}
-.foot{{position:absolute;left:140px;right:140px;bottom:90px;display:flex;justify-content:space-between;padding-top:28px;border-top:1.5px solid currentColor;font-size:20px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.45}}
-.opt{{display:flex;gap:120px;margin-top:80px}}
-.opt div{{display:flex;align-items:center;gap:36px;font-size:52px;font-weight:600;letter-spacing:-.02em}}
-.opt b{{font-size:170px;font-weight:700;letter-spacing:-.06em;color:{Y};line-height:.8}}
-.rl{{margin-top:60px;max-width:1300px}}
-.rl div{{display:flex;gap:44px;align-items:baseline;padding:30px 0;border-top:1.5px solid rgba(18,58,44,.15);font-size:46px;font-weight:600;letter-spacing:-.02em}}
+.k:before{{content:"";width:36px;height:3px;background:{Y}}}
+h1{{font-size:100px;line-height:.98;font-weight:700;letter-spacing:-.05em}}
+h1.q{{font-size:80px}}
+.sub{{margin-top:32px;font-size:32px;line-height:1.25;font-weight:500;letter-spacing:-.015em;opacity:.6}}
+.foot{{position:absolute;left:80px;right:80px;bottom:72px;display:flex;justify-content:space-between;padding-top:28px;border-top:1.5px solid currentColor;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.45;font-size:15px}}
+.opt{{display:flex;flex-direction:column;gap:30px;margin-top:60px}}
+.opt div{{display:flex;align-items:center;gap:32px;font-size:48px;font-weight:600;letter-spacing:-.02em}}
+.opt b{{font-size:130px;width:90px;font-weight:700;letter-spacing:-.06em;color:{Y};line-height:.8}}
+.rl{{margin-top:44px}}
+.rl div{{display:flex;gap:28px;align-items:baseline;padding:22px 0;border-top:1.5px solid rgba(18,58,44,.15);font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.2}}
 .d .rl div{{border-color:rgba(247,246,241,.18)}}
-.rl i{{font-style:normal;font-size:24px;color:#b9791a;width:40px;flex:none}}
+.rl i{{font-style:normal;font-size:18px;color:#b9791a;width:40px;flex:none}}
 .d .rl i{{color:{Y}}}
-.big{{font-size:300px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:{Y}}}
+.big{{font-size:240px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:{Y}}}
 """
 S = []
 def add(name, body, dark=False, notes=""): S.append((name, body, dark, notes))
@@ -46,7 +46,7 @@ QA=[("Premium Solar nima ish qiladi?", "Quyosh panellari va invertorlarni Xitoyd
  ("Safarga kim boradi va kim to‘laydi?", "Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.")]
 for i,(q,a) in enumerate(QA,1):
     add(f"savol{i}", f"<div class=k>Savol {i:02d}</div><h1 class=q>{q}</h1><div class=sub>Javob beradi: Aziz aka</div>", notes=f"{B}: {q.replace('‘', chr(39))}\n{V}: {a}")
-add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:110px;margin-top:20px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True,
+add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:76px;margin-top:16px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True,
  f"{V}: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.")
 add("qoidalar", "<div class=k>O‘yin qoidalari</div><div class=rl style='margin-top:0'><div><i>01</i>5 g‘olibni xolis mehmonlarimiz tanlaydi</div><div><i>02</i>Bir odamning ismi qayta chiqsa — baraban qayta aylantiriladi</div><div><i>03</i>Doimiy hamkor chiqsa ham — qayta aylantiriladi</div><div><i>04</i>G‘olibga darhol qo‘ng‘iroq qilamiz</div></div>",
  notes=f"{V}: Qoidalar oddiy. Birinchi: 5 ta g'olibni biz emas, xolis mehmonlarimiz tanlaydi — ular Premium Solar'da ishlamaydi. Ikkinchi: agar bir odamning ismi qayta chiqsa, baraban qayta aylantiriladi — bitta odam bitta joy. Uchinchi: doimiy hamkorlarimizdan biri chiqsa ham qayta aylantiramiz. To'rtinchi: g'olibga shu yerning o'zidan qo'ng'iroq qilib, tabriklaymiz.\n{B}: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!")
@@ -54,7 +54,7 @@ add("baraban", "<div class=k>Baraban</div><h1>[N] ta sharik</h1><div class=sub>H
  f"{V}: Barabanda hozir [N] ta sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)")
 for g in range(1,6):
     left = 5-g
-    add(f"golib{g}", f"<div class=k>{g}-g‘olib</div><div class=big style='font-size:200px'>0{g}</div><div class=rl style='margin-top:40px'><div><i>01</i>Mehmon o‘zini tanishtiradi</div><div><i>02</i>Barabanni aylantirib, sharik oladi</div><div><i>03</i>G‘olibga jonli qo‘ng‘iroq</div></div>",
+    add(f"golib{g}", f"<div class=k>{g}-g‘olib</div><div class=big style='font-size:180px'>0{g}</div><div class=rl style='margin-top:32px'><div><i>01</i>Mehmon o‘zini tanishtiradi</div><div><i>02</i>Barabanni aylantirib, sharik oladi</div><div><i>03</i>G‘olibga jonli qo‘ng‘iroq</div></div>",
      notes=(f"{B}: {g}-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?\n"
             f"Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.\n"
             f"{B}: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.\n"
@@ -65,13 +65,13 @@ for g in range(1,6):
             f"{B}: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! " + (f"Yana {left} ta joy qoldi. Keyingi mehmonni chaqiramiz!" if left else "Mana, 5 ta g'olibimiz ham aniqlandi!")))
 add("goliblar", "<div class=k>Bugungi g‘oliblar</div><div class=rl style='margin-top:0'>" + "".join(f"<div><i>0{i}</i>&nbsp;</div>" for i in range(1,6)) + "</div>",
  notes=f"{B}: Mana, bugungi g'oliblarimiz! (5 ta ismni ketma-ket qayta o'qiydi.) Hammangizni tabriklaymiz!")
-add("hujjat", "<div class=k>G‘oliblar uchun</div><h1>27-dekabrgacha</h1><div class=rl><div><i>01</i>Xorijga chiqish pasporti</div><div><i>02</i>Xorijga chiqishga cheklov yo‘qligi haqida ma’lumotnoma</div></div>",
+add("hujjat", "<div class=k>G‘oliblar uchun</div><h1 style='font-size:84px'>27-dekabrgacha</h1><div class=rl><div><i>01</i>Xorijga chiqish pasporti</div><div><i>02</i>Xorijga chiqishga cheklov yo‘qligi haqida ma’lumotnoma</div></div>",
  notes=f"{V}: G'oliblar 27-dekabr kuni Premium Solar xodimlariga hujjatlarini topshirishi kerak: xorijga chiqish pasporti va xorijga chiqishga cheklov yo'qligi haqida ma'lumotnoma. Menejerimiz ertagayoq har biringiz bilan bog'lanadi.")
 add("rahmatmehmon", "<div class=k>Rahmat</div><h1 class=q>Xolis mehmonlarimizga katta rahmat!</h1>", True,
  f"{V}: G'oliblarni tanlab bergan mehmonlarimizga katta rahmat! (Mehmonlar kadrga chiqadi.)\n{B}: Qarsak!")
 add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahifada</h1><div class=sub>Obuna bo‘ling · @premiumsolar.uz</div>",
  notes=f"{V}: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.\n{B}: Bugun biz bilan bo'lganingiz uchun rahmat!")
-add("rahmat", "<div class=k>Rahmat!</div><h1>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
+add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
  f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
 names = []
 for i, (n, body, dark, notes) in enumerate(S, 1):
@@ -79,7 +79,7 @@ for i, (n, body, dark, notes) in enumerate(S, 1):
     logo = "logo_w.png" if dark else "logo.png"
     html = f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{css}</style></head><body class="{'d' if dark else ''}">
 <img class=logo src="{logo}"><div class=top>Jonli efir</div><div class=c>{body}</div>
-<div class=foot><span>Premium Solar · optom quyosh panellari</span><span>{i:02d} / {len(S):02d}</span></div></body></html>"""
+<div class=foot><span>Premium Solar</span><span>{i:02d} / {len(S):02d}</span></div></body></html>"""
     open(f"{name}.html", "w").write(html)
 open("names.txt", "w").write("\n".join(names))
 import json; json.dump([x[3] for x in S], open("notes.json","w"), ensure_ascii=False)
