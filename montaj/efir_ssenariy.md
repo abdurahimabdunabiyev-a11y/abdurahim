@@ -1,7 +1,8 @@
-# Jonli efir ssenariysi: boshlovchi va Premium Solar vakili
+# Jonli efir ssenariysi: boshlovchi va Aziz aka
 
 **Efir:** 25-dekabr, 20:00, taxminan 50 daqiqa.
-**Efirda:** boshlovchi (**B**), Premium Solar vakili (**V**) va kelgan mehmonlar (**M1…M5**).
+**Joy:** Premium Solar ofisi.
+**Efirda:** boshlovchi (**B**), Premium Solar vakili Aziz aka (**V**) va kelgan mehmonlar (**M1…M5**).
 **Asosiy qoida:** har bir mehmon kamera oldida o'zini tanishtiradi, keyin barabandan **1 ta** g'olibni o'zi tortib oladi. 5 mehmon bo'lsa, 5 g'olib.
 
 ---
@@ -22,7 +23,7 @@
 **B:** "Assalomu alaykum, aziz tomoshabinlar! Premium Solar'ning jonli efiridamiz. Bugun shu barabandan Xitoyga uchadiganlarni aniqlaymiz ✈️. Hozir odamlar qo'shilyapti, izohlarga qaysi shahardan ko'rayotganingizni yozing!"
 *(izohlardan 3–4 tasini o'qiydi)*
 
-**B:** "Bugun studiyada men yolg'iz emasman. Yonimda Premium Solar'dan [ism] aka."
+**B:** "Bugun Premium Solar ofisidamiz va men yolg'iz emasman. Yonimda Premium Solar'dan Aziz aka."
 **V:** "Assalomu alaykum hammaga! Bugun ko'pchilik kutgan kun."
 
 **B:** "Yana bir muhim narsa: bugun bizga oddiy odamlar mehmon bo'lib keldi. Ular Premium Solar'da ishlamaydi. G'oliblarni aynan ular tanlaydi. Hozir tanishtiramiz, lekin oldin bir-ikki savol."
@@ -31,7 +32,7 @@
 
 ## 2. Kompaniya haqida (20:04–20:12)
 
-**B:** "Aka, Premium Solar o'zi nima ish qiladi?"
+**B:** "Aziz aka, Premium Solar o'zi nima ish qiladi?"
 **V:** "Quyosh panellari va invertorlarni Xitoydan o'zimiz olib kiramiz va ulgurji narxda tarqatamiz. Mijozlarimiz: ustanovkachilar, do'konlar, dilerlar."
 
 **B:** "Qaysi brendlar bor?"
