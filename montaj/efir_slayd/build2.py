@@ -54,7 +54,12 @@ sl(K("Savol 05"), Q("Nega aynan Xitoy?"), T("Zavodlarni o‘z ko‘zingiz bilan 
 sl(K("Xitoyda 8 kun · 3–4-yanvardan"), ("steps", [("1–2", "LONGi zavodiga ekskursiya"), ("3–4", "Deye zavodiga ekskursiya"), ("5–6", "Ronma zavodiga ekskursiya"), ("7–8", "Sayohat va dam olish")]))
 sl(K("Savol 06 · Kim to‘laydi?"), G("100%", 170), U("Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan"))
 sl(K("Xitoy safari · yanvar 2027"), G("10", 180), T("kishi Xitoyga boradi", 52), U("5 nafari doimiy hamkorlar, 5 nafari bugun barabandan"))
-sl(K("Doimiy hamkorlar · eng ko‘p xarid"), T("Xitoyga boradigan 5 hamkorimiz", 48), L(["Solar Box — Feruz Salomov", "Jinko Energy — Sultamurad Janabayev", "Ipak Yo‘li S Service — Otabek Sotibov", "Qarriboy Giper Stroy — Boburjon Xusayinov", "Xorazm vil. Yashil energetika boshqarmasi — Xasanboy Roximov"]))
+sl(K("Doimiy hamkorlar · eng ko‘p xarid"), G("5", 200), T("hamkorimiz Xitoyga boradi. Ular kimlar?", 56), U("5-o‘rindan boshlab e’lon qilamiz"))
+sl(K("Doimiy hamkor · 5-o‘rin"), G("5-o‘rin", 130), T("Xorazm viloyati Yashil energetika boshqarmasi", 60), U("Xasanboy Roximov"), ("steps", [("Tel", "+998 33 343 •• ••")]))
+sl(K("Doimiy hamkor · 4-o‘rin"), G("4-o‘rin", 130), T("Qarriboy Giper Stroy", 60), U("Boburjon Xusayinov"), ("steps", [("Tel", "+998 90 432 •• ••")]))
+sl(K("Doimiy hamkor · 3-o‘rin"), G("3-o‘rin", 130), T("Ipak Yo‘li S Service", 60), U("Otabek Sotibov"), ("steps", [("Tel", "+998 99 719 •• ••")]))
+sl(K("Doimiy hamkor · 2-o‘rin"), G("2-o‘rin", 130), T("Jinko Energy", 60), U("Sultamurad Janabayev"), ("steps", [("Tel", "+998 94 900 •• ••")]))
+sl(K("Doimiy hamkor · 1-o‘rin"), G("1-o‘rin", 130), T("Solar Box", 60), U("Feruz Salomov"), ("steps", [("Tel", "+998 90 607 •• ••")]))
 sl(K("O‘yin qoidalari"), L(["5 g‘olibni xolis mehmonlar tanlaydi", "Ism qayta chiqsa — baraban qayta aylantiriladi", "Doimiy hamkor chiqsa ham — qayta aylantiriladi", "G‘olibga darhol qo‘ng‘iroq qilamiz"]))
 sl(K("Baraban"), G("400+", 170), U("sharik — har birida mijozning ismi va telefon raqami"))
 for g in range(1, 6):
@@ -195,7 +200,7 @@ def main():
     LIGHT = (BG, TX, AC, MU, LINE, CARD, LOGO)
     DARKG = ("#1B6E45", "#FFFFFF", "#F5AE28", "#BFD9CB", "#3B8A62", "#237A4F", "logo_w.png")
     for i, blocks in enumerate(S, 1):
-        BG, TX, AC, MU, LINE, CARD, LOGO = DARKG if i in (1, 5, 13, 14, 15, 27) else LIGHT
+        BG, TX, AC, MU, LINE, CARD, LOGO = DARKG if i in (1, 5, 13, 14, 15, 20, 32) else LIGHT
         items = layout(blocks)
         name = f"v2/{i:02d}"; names.append(name)
         open(f"{name}.html", "w").write(to_html(i, n, items).replace(f'src="{LOGO}"', f'src="../{LOGO}"').replace("url(p/", "url(../p/"))
