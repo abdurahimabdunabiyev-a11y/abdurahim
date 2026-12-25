@@ -23,25 +23,58 @@ h1.q{{font-size:120px;max-width:1450px}}
 .d .rl div{{border-color:rgba(247,246,241,.18)}}
 .rl i{{font-style:normal;font-size:24px;color:#b9791a;width:40px;flex:none}}
 .d .rl i{{color:{Y}}}
-.big{{font-size:340px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:{Y}}}
+.big{{font-size:300px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:{Y}}}
 """
 S = []
-def add(name, body, dark=False, kick=""): S.append((name, body, dark))
-add("salom", "<div class=k>Jonli efir</div><h1>Assalomu<br>alaykum!</h1><div class=sub>Premium Solar jonli efiriga xush kelibsiz</div>")
-add("chat", "<div class=k>Chatga yozing</div><h1>Qayerdan<br>kuzatyapsiz?</h1><div class=sub>Shahar yoki tumaningizni chatga yozing</div>", True)
-add("taniysizmi", "<div class=k>Chatga yozing</div><h1 class=q>Premium Solar’ni taniysizmi?</h1><div class=opt><div><b>1</b>Taniyman</div><div><b>2</b>Tanimayman</div></div>")
-add("tanishuv", "<div class=k>Qisqacha tanishuv</div><h1>Premium Solar</h1><div class=sub>Mehmonimiz — Aziz aka, Premium Solar vakili</div>", True)
-Q = ["Premium Solar nima ish qiladi?", "Qaysi brendlar bilan ishlaysiz?", "Usta nega aynan sizdan oladi?", "O‘rnatib ham berasizlarmi?", "Nega aynan Xitoy?", "Safarga kim boradi va kim to‘laydi?"]
-for i, q in enumerate(Q, 1):
-    add(f"savol{i}", f"<div class=k>Savol {i:02d}</div><h1 class=q>{q}</h1><div class=sub>Javob beradi: Aziz aka</div>")
-add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:110px;margin-top:20px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True)
-add("qoidalar", "<div class=k>O‘yin qoidalari</div><div class=rl style='margin-top:0'><div><i>01</i>G‘olib nomeri qayta chiqsa — sharik qayta tortiladi</div><div><i>02</i>Doimiy hamkor nomeri chiqsa — sharik qayta tortiladi</div><div><i>03</i>Efir Instagram, YouTube va Telegram’da jonli</div></div>")
-add("mehmon", "<div class=k>Xolis mehmonlar</div><h1 class=q>G‘oliblarni mehmonlarimiz tanlaydi</h1><div class=sub>Ular Premium Solar’da ishlamaydi</div>", True)
-add("goliblar", "<div class=k>Barabandan g‘oliblar</div><div class=rl style='margin-top:0'>" + "".join(f"<div><i>0{i}</i>&nbsp;</div>" for i in range(1,6)) + "</div>")
-add("hujjat", "<div class=k>G‘oliblar uchun</div><h1>27-dekabrgacha</h1><div class=rl><div><i>01</i>Xorijga chiqish pasporti</div><div><i>02</i>Xorijga chiqishga cheklov yo‘qligi haqida ma’lumotnoma</div></div>")
-add("rahmat", "<div class=k>Rahmat!</div><h1>+998 78 113 88 33</h1><div class=sub>Optom quyosh panellari va invertorlar · @premiumsolar.uz</div>", True)
+def add(name, body, dark=False, notes=""): S.append((name, body, dark, notes))
+B="Boshlovchi"; V="Aziz aka"
+add("salom", "<div class=k>Jonli efir</div><h1>Assalomu<br>alaykum!</h1><div class=sub>Premium Solar jonli efiriga xush kelibsiz</div>",
+ notes=f"{B}: Assalomu alaykum, aziz tomoshabinlar! Premium Solar'ning jonli efiridamiz. Bugun shu barabandan Xitoyga uchadiganlarni aniqlaymiz. Odamlar qo'shilyapti, bir daqiqa kutib turamiz.")
+add("chat", "<div class=k>Chatga yozing</div><h1>Qayerdan<br>kuzatyapsiz?</h1><div class=sub>Shahar yoki tumaningizni chatga yozing</div>", True,
+ f"{B}: Qani, chatga yozing: qaysi shahardan, qaysi tumandan kuzatyapsiz? (Chatdan 3-4 tasini ovoz chiqarib o'qiydi: 'Samarqanddan salom, Farg'onadan salom...')")
+add("taniysizmi", "<div class=k>Chatga yozing</div><h1 class=q>Premium Solar’ni taniysizmi?</h1><div class=opt><div><b>1</b>Taniyman</div><div><b>2</b>Tanimayman</div></div>",
+ notes=f"{B}: Endi bir savol. Premium Solar'ni taniydiganlar chatga 1 deb yozsin, birinchi marta eshitayotganlar 2 deb yozsin. (Javoblarga qarab:) Ko'pchilik taniydi ekan! / 2 yozganlar ham ko'p ekan — hozir tanishtiramiz.")
+add("reja", "<div class=k>Bugun efirda</div><div class=rl style='margin-top:0'><div><i>01</i>Premium Solar bilan tanishuv</div><div><i>02</i>Xitoy safari</div><div><i>03</i>5 g‘olibni xolis mehmonlar tanlaydi</div><div><i>04</i>G‘oliblarga jonli qo‘ng‘iroq</div></div>",
+ notes=f"{B}: Bugun efirda nima bo'ladi: avval Premium Solar bilan tanishamiz, keyin Xitoy safari haqida gaplashamiz, keyin mehmonlarimiz barabandan 5 ta g'olibni tanlaydi va g'oliblarga shu yerning o'zidan qo'ng'iroq qilamiz. Oxirigacha qoling!")
+add("tanishuv", "<div class=k>Qisqacha tanishuv</div><h1>Premium Solar</h1><div class=sub>Mehmonimiz — Aziz aka, Premium Solar vakili</div>", True,
+ f"{B}: Bugun Premium Solar ofisidamiz va men yolg'iz emasman. Yonimda Premium Solar'dan Aziz aka. Xush kelibsiz!\n{V}: Assalomu alaykum hammaga! Bugun ko'pchilik kutgan kun.")
+QA=[("Premium Solar nima ish qiladi?", "Quyosh panellari va invertorlarni Xitoydan o'zimiz olib kiramiz va ulgurji narxda tarqatamiz. Mijozlarimiz: ustalar, do'konlar, dilerlar."),
+ ("Qaysi brendlar bilan ishlaysiz?", "Panel: Jinko, LONGi, ERA, Ronma, Trina. Invertor: Deye, FoxESS, SolaX. Hammasi original va kafolati bilan."),
+ ("Usta nega aynan sizdan oladi?", "Ustaning eng katta qo'rquvi: obyekt tayyor, lekin panel topilmaydi. Bizda omborda nalichie bor, kerakli partiyani darrov olib ketadi. Xitoydan o'zimiz olib kirganimiz uchun narx ham optom."),
+ ("O‘rnatib ham berasizlarmi?", "Yo'q, biz ulgurji ombormiz. O'rnatish ustalarning ishi, biz ularning ta'minotchisimiz."),
+ ("Nega aynan Xitoy?", "Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz."),
+ ("Safarga kim boradi va kim to‘laydi?", "Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.")]
+for i,(q,a) in enumerate(QA,1):
+    add(f"savol{i}", f"<div class=k>Savol {i:02d}</div><h1 class=q>{q}</h1><div class=sub>Javob beradi: Aziz aka</div>", notes=f"{B}: {q.replace('‘', chr(39))}\n{V}: {a}")
+add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:110px;margin-top:20px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True,
+ f"{V}: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.")
+add("qoidalar", "<div class=k>O‘yin qoidalari</div><div class=rl style='margin-top:0'><div><i>01</i>5 g‘olibni xolis mehmonlarimiz tanlaydi</div><div><i>02</i>Bir odamning ismi qayta chiqsa — baraban qayta aylantiriladi</div><div><i>03</i>Doimiy hamkor chiqsa ham — qayta aylantiriladi</div><div><i>04</i>G‘olibga darhol qo‘ng‘iroq qilamiz</div></div>",
+ notes=f"{V}: Qoidalar oddiy. Birinchi: 5 ta g'olibni biz emas, xolis mehmonlarimiz tanlaydi — ular Premium Solar'da ishlamaydi. Ikkinchi: agar bir odamning ismi qayta chiqsa, baraban qayta aylantiriladi — bitta odam bitta joy. Uchinchi: doimiy hamkorlarimizdan biri chiqsa ham qayta aylantiramiz. To'rtinchi: g'olibga shu yerning o'zidan qo'ng'iroq qilib, tabriklaymiz.\n{B}: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!")
+add("baraban", "<div class=k>Baraban</div><h1>[N] ta sharik</h1><div class=sub>Har birining ichida mijozning ismi va telefon raqami</div>", True,
+ f"{V}: Barabanda hozir [N] ta sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)")
+for g in range(1,6):
+    left = 5-g
+    add(f"golib{g}", f"<div class=k>{g}-g‘olib</div><div class=big style='font-size:200px'>0{g}</div><div class=rl style='margin-top:40px'><div><i>01</i>Mehmon o‘zini tanishtiradi</div><div><i>02</i>Barabanni aylantirib, sharik oladi</div><div><i>03</i>G‘olibga jonli qo‘ng‘iroq</div></div>",
+     notes=(f"{B}: {g}-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?\n"
+            f"Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.\n"
+            f"{B}: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.\n"
+            f"Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)\n"
+            f"(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: {B}: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)\n"
+            f"{B}: Tabriklaymiz! [Ism] Xitoyga ketyapti!\n"
+            f"{V}: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.\n"
+            f"{B}: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! " + (f"Yana {left} ta joy qoldi. Keyingi mehmonni chaqiramiz!" if left else "Mana, 5 ta g'olibimiz ham aniqlandi!")))
+add("goliblar", "<div class=k>Bugungi g‘oliblar</div><div class=rl style='margin-top:0'>" + "".join(f"<div><i>0{i}</i>&nbsp;</div>" for i in range(1,6)) + "</div>",
+ notes=f"{B}: Mana, bugungi g'oliblarimiz! (5 ta ismni ketma-ket qayta o'qiydi.) Hammangizni tabriklaymiz!")
+add("hujjat", "<div class=k>G‘oliblar uchun</div><h1>27-dekabrgacha</h1><div class=rl><div><i>01</i>Xorijga chiqish pasporti</div><div><i>02</i>Xorijga chiqishga cheklov yo‘qligi haqida ma’lumotnoma</div></div>",
+ notes=f"{V}: G'oliblar 27-dekabr kuni Premium Solar xodimlariga hujjatlarini topshirishi kerak: xorijga chiqish pasporti va xorijga chiqishga cheklov yo'qligi haqida ma'lumotnoma. Menejerimiz ertagayoq har biringiz bilan bog'lanadi.")
+add("rahmatmehmon", "<div class=k>Rahmat</div><h1 class=q>Xolis mehmonlarimizga katta rahmat!</h1>", True,
+ f"{V}: G'oliblarni tanlab bergan mehmonlarimizga katta rahmat! (Mehmonlar kadrga chiqadi.)\n{B}: Qarsak!")
+add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahifada</h1><div class=sub>Obuna bo‘ling · @premiumsolar.uz</div>",
+ notes=f"{V}: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.\n{B}: Bugun biz bilan bo'lganingiz uchun rahmat!")
+add("rahmat", "<div class=k>Rahmat!</div><h1>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
+ f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
 names = []
-for i, (n, body, dark) in enumerate(S, 1):
+for i, (n, body, dark, notes) in enumerate(S, 1):
     name = f"{i:02d}_{n}"; names.append(name)
     logo = "logo_w.png" if dark else "logo.png"
     html = f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{css}</style></head><body class="{'d' if dark else ''}">
@@ -49,3 +82,4 @@ for i, (n, body, dark) in enumerate(S, 1):
 <div class=foot><span>Premium Solar · optom quyosh panellari</span><span>{i:02d} / {len(S):02d}</span></div></body></html>"""
     open(f"{name}.html", "w").write(html)
 open("names.txt", "w").write("\n".join(names))
+import json; json.dump([x[3] for x in S], open("notes.json","w"), ensure_ascii=False)

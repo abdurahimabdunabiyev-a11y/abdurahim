@@ -1,0 +1,187 @@
+# Boshlovchi uchun to'liq ssenariy (slaydlar bo'yicha)
+
+## Slayd 01 — salom
+
+Boshlovchi: Assalomu alaykum, aziz tomoshabinlar! Premium Solar'ning jonli efiridamiz. Bugun shu barabandan Xitoyga uchadiganlarni aniqlaymiz. Odamlar qo'shilyapti, bir daqiqa kutib turamiz.
+
+## Slayd 02 — chat
+
+Boshlovchi: Qani, chatga yozing: qaysi shahardan, qaysi tumandan kuzatyapsiz? (Chatdan 3-4 tasini ovoz chiqarib o'qiydi: 'Samarqanddan salom, Farg'onadan salom...')
+
+## Slayd 03 — taniysizmi
+
+Boshlovchi: Endi bir savol. Premium Solar'ni taniydiganlar chatga 1 deb yozsin, birinchi marta eshitayotganlar 2 deb yozsin. (Javoblarga qarab:) Ko'pchilik taniydi ekan! / 2 yozganlar ham ko'p ekan — hozir tanishtiramiz.
+
+## Slayd 04 — reja
+
+Boshlovchi: Bugun efirda nima bo'ladi: avval Premium Solar bilan tanishamiz, keyin Xitoy safari haqida gaplashamiz, keyin mehmonlarimiz barabandan 5 ta g'olibni tanlaydi va g'oliblarga shu yerning o'zidan qo'ng'iroq qilamiz. Oxirigacha qoling!
+
+## Slayd 05 — tanishuv
+
+Boshlovchi: Bugun Premium Solar ofisidamiz va men yolg'iz emasman. Yonimda Premium Solar'dan Aziz aka. Xush kelibsiz!
+
+Aziz aka: Assalomu alaykum hammaga! Bugun ko'pchilik kutgan kun.
+
+## Slayd 06 — savol1
+
+Boshlovchi: Premium Solar nima ish qiladi?
+
+Aziz aka: Quyosh panellari va invertorlarni Xitoydan o'zimiz olib kiramiz va ulgurji narxda tarqatamiz. Mijozlarimiz: ustalar, do'konlar, dilerlar.
+
+## Slayd 07 — savol2
+
+Boshlovchi: Qaysi brendlar bilan ishlaysiz?
+
+Aziz aka: Panel: Jinko, LONGi, ERA, Ronma, Trina. Invertor: Deye, FoxESS, SolaX. Hammasi original va kafolati bilan.
+
+## Slayd 08 — savol3
+
+Boshlovchi: Usta nega aynan sizdan oladi?
+
+Aziz aka: Ustaning eng katta qo'rquvi: obyekt tayyor, lekin panel topilmaydi. Bizda omborda nalichie bor, kerakli partiyani darrov olib ketadi. Xitoydan o'zimiz olib kirganimiz uchun narx ham optom.
+
+## Slayd 09 — savol4
+
+Boshlovchi: O'rnatib ham berasizlarmi?
+
+Aziz aka: Yo'q, biz ulgurji ombormiz. O'rnatish ustalarning ishi, biz ularning ta'minotchisimiz.
+
+## Slayd 10 — savol5
+
+Boshlovchi: Nega aynan Xitoy?
+
+Aziz aka: Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz.
+
+## Slayd 11 — savol6
+
+Boshlovchi: Safarga kim boradi va kim to'laydi?
+
+Aziz aka: Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.
+
+## Slayd 12 — 10kishi
+
+Aziz aka: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.
+
+## Slayd 13 — qoidalar
+
+Aziz aka: Qoidalar oddiy. Birinchi: 5 ta g'olibni biz emas, xolis mehmonlarimiz tanlaydi — ular Premium Solar'da ishlamaydi. Ikkinchi: agar bir odamning ismi qayta chiqsa, baraban qayta aylantiriladi — bitta odam bitta joy. Uchinchi: doimiy hamkorlarimizdan biri chiqsa ham qayta aylantiramiz. To'rtinchi: g'olibga shu yerning o'zidan qo'ng'iroq qilib, tabriklaymiz.
+
+Boshlovchi: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!
+
+## Slayd 14 — baraban
+
+Aziz aka: Barabanda hozir [N] ta sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)
+
+## Slayd 15 — golib1
+
+Boshlovchi: 1-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?
+
+Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.
+
+Boshlovchi: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.
+
+Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)
+
+(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: Boshlovchi: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)
+
+Boshlovchi: Tabriklaymiz! [Ism] Xitoyga ketyapti!
+
+Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.
+
+Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 4 ta joy qoldi. Keyingi mehmonni chaqiramiz!
+
+## Slayd 16 — golib2
+
+Boshlovchi: 2-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?
+
+Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.
+
+Boshlovchi: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.
+
+Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)
+
+(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: Boshlovchi: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)
+
+Boshlovchi: Tabriklaymiz! [Ism] Xitoyga ketyapti!
+
+Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.
+
+Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 3 ta joy qoldi. Keyingi mehmonni chaqiramiz!
+
+## Slayd 17 — golib3
+
+Boshlovchi: 3-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?
+
+Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.
+
+Boshlovchi: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.
+
+Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)
+
+(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: Boshlovchi: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)
+
+Boshlovchi: Tabriklaymiz! [Ism] Xitoyga ketyapti!
+
+Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.
+
+Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 2 ta joy qoldi. Keyingi mehmonni chaqiramiz!
+
+## Slayd 18 — golib4
+
+Boshlovchi: 4-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?
+
+Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.
+
+Boshlovchi: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.
+
+Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)
+
+(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: Boshlovchi: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)
+
+Boshlovchi: Tabriklaymiz! [Ism] Xitoyga ketyapti!
+
+Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.
+
+Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 1 ta joy qoldi. Keyingi mehmonni chaqiramiz!
+
+## Slayd 19 — golib5
+
+Boshlovchi: 5-mehmonimizni chaqiramiz! Marhamat, oldinga chiqing. O'zingizni tanishtiring: ismingiz, yoshingiz, qayerda yashaysiz, nima ish qilasiz? Premium Solar bilan aloqangiz bormi?
+
+Mehmon: (tanishtiradi) Yo'q, oddiy tomoshabin sifatida keldim.
+
+Boshlovchi: Qo'lingizni kameraga ko'rsating. Barabanni o'zingiz aylantiring! ... Shu daqiqada kimdir Xitoyga ketyapti... Qani, bitta sharik oling! Oching va ismni o'zingiz o'qing.
+
+Mehmon: [Ism], telefon raqami oxiri [12-34]! (raqamni to'liq o'qimang)
+
+(Ism avval chiqqan bo'lsa yoki doimiy hamkor bo'lsa: Boshlovchi: Bu ism allaqachon ro'yxatda — qoidaga ko'ra barabanni qayta aylantiramiz!)
+
+Boshlovchi: Tabriklaymiz! [Ism] Xitoyga ketyapti!
+
+Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! Premium Solar jonli efiridan qo'ng'iroq qilyapmiz. Tabriklaymiz, yanvarda biz bilan Xitoyga ketasiz! (Ko'tarmasa:) Ishda bo'lsa kerak, efirdan keyin menejerimiz o'zi bog'lanadi.
+
+Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Mana, 5 ta g'olibimiz ham aniqlandi!
+
+## Slayd 20 — goliblar
+
+Boshlovchi: Mana, bugungi g'oliblarimiz! (5 ta ismni ketma-ket qayta o'qiydi.) Hammangizni tabriklaymiz!
+
+## Slayd 21 — hujjat
+
+Aziz aka: G'oliblar 27-dekabr kuni Premium Solar xodimlariga hujjatlarini topshirishi kerak: xorijga chiqish pasporti va xorijga chiqishga cheklov yo'qligi haqida ma'lumotnoma. Menejerimiz ertagayoq har biringiz bilan bog'lanadi.
+
+## Slayd 22 — rahmatmehmon
+
+Aziz aka: G'oliblarni tanlab bergan mehmonlarimizga katta rahmat! (Mehmonlar kadrga chiqadi.)
+
+Boshlovchi: Qarsak!
+
+## Slayd 23 — yakun
+
+Aziz aka: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.
+
+Boshlovchi: Bugun biz bilan bo'lganingiz uchun rahmat!
+
+## Slayd 24 — rahmat
+
+Boshlovchi: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!
