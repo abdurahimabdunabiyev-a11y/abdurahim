@@ -2,14 +2,14 @@ css = """@font-face{font-family:ID;src:url(IDMedium.otf);font-weight:500}
 @font-face{font-family:ID;src:url(IDSemiBold.otf);font-weight:600}
 @font-face{font-family:ID;src:url(IDBold.otf);font-weight:700}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:960px;background:#0a0d0b;color:#fff;font-family:ID;overflow:hidden;position:relative}
-.bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
-.sh{position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,8,7,.97) 0%,rgba(6,8,7,.82) 38%,rgba(6,8,7,.25) 75%,rgba(6,8,7,.45) 100%)}
-.logo{position:absolute;left:64px;top:52px;height:72px}
-.cnt{position:absolute;right:64px;top:70px;font-size:18px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.6)}
-.c{position:absolute;left:64px;right:64px;bottom:72px}
+body{width:1920px;height:1080px;background:#0a0d0b;color:#fff;font-family:ID;overflow:hidden;position:relative}
+.bg{position:absolute;left:auto;right:0;top:0;bottom:0;width:46%;background-size:cover;background-position:center}
+.sh{position:absolute;right:0;top:0;bottom:0;width:46%;background:linear-gradient(90deg,#0a0d0b 0%,rgba(10,13,11,.35) 30%,rgba(10,13,11,0) 60%);margin-right:-1px}
+.logo{position:absolute;left:110px;top:80px;height:84px}
+.cnt{position:absolute;left:110px;bottom:80px;font-size:18px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.6)}
+.c{position:absolute;left:110px;width:960px;top:50%;transform:translateY(-44%)}
 .k{font-size:22px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#f0b43c;margin-bottom:22px}
-h1{font-size:112px;line-height:.95;font-weight:700;letter-spacing:-.05em}
+h1{font-size:104px;line-height:.95;font-weight:700;letter-spacing:-.05em}
 .sub{margin-top:26px;font-size:36px;font-weight:500;color:rgba(255,255,255,.72);letter-spacing:-.01em;line-height:1.25}
 .cols{display:flex;margin-top:40px;border-top:1px solid rgba(255,255,255,.22)}
 .col{flex:1;padding-top:26px;padding-right:20px}
@@ -20,11 +20,11 @@ h1{font-size:112px;line-height:.95;font-weight:700;letter-spacing:-.05em}
 .rl{margin-top:20px}
 .rl div{display:flex;gap:30px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.2);font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
 .rl i{font-style:normal;font-size:22px;color:#f0b43c;width:34px;flex:none}
-.big{font-size:430px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:#f0b43c}
+.big{font-size:360px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:#f0b43c}
 """
 N = 12
 def page(i, img, k, inner, sh=True):
-    bg = f'<div class=bg style="background-image:url(p/{img})"></div>' if img else '<div class=bg style="background:radial-gradient(90% 80% at 80% 10%,#17392a,#0a0d0b 70%)"></div>'
+    bg = f'<div class=bg style="background-image:url(p/{img})"></div>' if img else '<div class=bg style="inset:0;width:auto;left:0;background:radial-gradient(70% 90% at 85% 20%,#17392a,#0a0d0b 70%)"></div>'
     return f'{bg}{"<div class=sh></div>" if img else ""}<img class=logo src="logo_w.png"><div class=cnt>{i:02d} / {N}</div><div class=c><div class=k>{k}</div>{inner}</div>'
 S = [
  ("salom", "m31089.jpg", "Jonli efir", "<h1>Bugun Xitoyga<br>uchadiganlar<br>aniqlanadi</h1>"),
