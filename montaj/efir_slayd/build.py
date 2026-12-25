@@ -23,6 +23,7 @@ h1.q{{font-size:80px}}
 .d .rl div{{border-color:rgba(247,246,241,.18)}}
 .rl i{{font-style:normal;font-size:18px;color:#b9791a;width:40px;flex:none}}
 .d .rl i{{color:{Y}}}
+.ph{{margin-top:40px;width:100%;height:430px;border-radius:24px;background-size:cover;background-position:center 35%}}
 .big{{font-size:240px;font-weight:700;letter-spacing:-.07em;line-height:.8;color:{Y}}}
 """
 S = []
@@ -45,6 +46,9 @@ QA=[("Premium Solar nima ish qiladi?", "Quyosh panellari va invertorlarni Xitoyd
  ("Nega aynan Xitoy?", "Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz."),
  ("Safarga kim boradi va kim to‘laydi?", "Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.")]
 for i,(q,a) in enumerate(QA,1):
+    if i==3:
+        add("sertifikat", "<div class=k>Rasmiy diler</div><h1 style='font-size:88px'>Sertifikatlarimiz</h1><div class=sub>Rasmiy diler bo‘lganimiz uchun berilgan</div><div class=ph style=\"background-image:url(p/sertifikat.jpg)\"></div>",
+            notes=f"{B}: Aziz aka, orqangizdagi javonda nimalar turibdi?\\n{V}: Bular bizning sertifikatlarimiz. Zavodlar ularni rasmiy diler bo'lganimiz uchun bergan. (Kamera javonni yaqindan ko'rsatadi; Aziz aka 1-2 ta sertifikatni qo'liga olib, qaysi brenddanligini aytadi.) Demak, bizdan olgan mahsulot original va zavod kafolati bilan.")
     add(f"savol{i}", f"<div class=k>Savol {i:02d}</div><h1 class=q>{q}</h1><div class=sub>Javob beradi: Aziz aka</div>", notes=f"{B}: {q.replace('‘', chr(39))}\n{V}: {a}")
 add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:76px;margin-top:16px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True,
  f"{V}: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.")
@@ -74,7 +78,7 @@ add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahi
 add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
  f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
 T=[("20:00","20:02"),("20:02","20:05"),("20:05","20:07"),("20:07","20:08"),("20:08","20:10"),
-("20:10","20:13"),("20:13","20:16"),("20:16","20:19"),("20:19","20:22"),("20:22","20:25"),("20:25","20:28"),
+("20:10","20:13"),("20:13","20:16"),("20:16","20:18"),("20:18","20:21"),("20:21","20:23"),("20:23","20:26"),("20:26","20:28"),
 ("20:28","20:30"),("20:30","20:33"),("20:33","20:35"),
 ("20:35","20:39"),("20:39","20:43"),("20:43","20:47"),("20:47","20:51"),("20:51","20:55"),
 ("20:55","20:56"),("20:56","20:57"),("20:57","20:58"),("20:58","20:59"),("20:59","21:00")]

@@ -3,7 +3,7 @@
 | Qism | Vaqt |
 |---|---|
 | Salomlashuv, chat, tanishuv | 20:00–20:10 |
-| Aziz akaga 6 savol | 20:10–20:28 |
+| Aziz akaga savollar + sertifikatlar | 20:10–20:28 |
 | Xitoy safari, qoidalar, baraban | 20:28–20:35 |
 | 5 g'olib (har biri 4 daqiqa) | 20:35–20:55 |
 | Yakun | 20:55–21:00 |
@@ -56,45 +56,51 @@ Boshlovchi: Qaysi brendlar bilan ishlaysiz?
 
 Aziz aka: Panel: Jinko, LONGi, ERA, Ronma, Trina. Invertor: Deye, FoxESS, SolaX. Hammasi original va kafolati bilan.
 
-## Slayd 08 — savol3
+## Slayd 08 — sertifikat
 
-[20:16–20:19 · 3 daqiqa]
+[20:16–20:18 · 2 daqiqa]
+
+Boshlovchi: Aziz aka, orqangizdagi javonda nimalar turibdi?\nAziz aka: Bular bizning sertifikatlarimiz. Zavodlar ularni rasmiy diler bo'lganimiz uchun bergan. (Kamera javonni yaqindan ko'rsatadi; Aziz aka 1-2 ta sertifikatni qo'liga olib, qaysi brenddanligini aytadi.) Demak, bizdan olgan mahsulot original va zavod kafolati bilan.
+
+## Slayd 09 — savol3
+
+[20:18–20:21 · 3 daqiqa]
 
 Boshlovchi: Usta nega aynan sizdan oladi?
 
 Aziz aka: Ustaning eng katta qo'rquvi: obyekt tayyor, lekin panel topilmaydi. Bizda omborda nalichie bor, kerakli partiyani darrov olib ketadi. Xitoydan o'zimiz olib kirganimiz uchun narx ham optom.
 
-## Slayd 09 — savol4
+## Slayd 10 — savol4
 
-[20:19–20:22 · 3 daqiqa]
+[20:21–20:23 · 2 daqiqa]
 
 Boshlovchi: O'rnatib ham berasizlarmi?
 
 Aziz aka: Yo'q, biz ulgurji ombormiz. O'rnatish ustalarning ishi, biz ularning ta'minotchisimiz.
 
-## Slayd 10 — savol5
+## Slayd 11 — savol5
 
-[20:22–20:25 · 3 daqiqa]
+[20:23–20:26 · 3 daqiqa]
 
 Boshlovchi: Nega aynan Xitoy?
 
 Aziz aka: Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz.
 
-## Slayd 11 — savol6
+## Slayd 12 — savol6
 
-[20:25–20:28 · 3 daqiqa]
+[20:26–20:28 · 2 daqiqa]
 
 Boshlovchi: Safarga kim boradi va kim to'laydi?
 
 Aziz aka: Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.
 
-## Slayd 12 — 10kishi
+## Slayd 13 — 10kishi
 
 [20:28–20:30 · 2 daqiqa]
 
 Aziz aka: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.
 
-## Slayd 13 — qoidalar
+## Slayd 14 — qoidalar
 
 [20:30–20:33 · 3 daqiqa]
 
@@ -102,13 +108,13 @@ Aziz aka: Qoidalar oddiy. Birinchi: 5 ta g'olibni biz emas, xolis mehmonlarimiz 
 
 Boshlovchi: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!
 
-## Slayd 14 — baraban
+## Slayd 15 — baraban
 
 [20:33–20:35 · 2 daqiqa]
 
 Aziz aka: Barabanda hozir [N] ta sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)
 
-## Slayd 15 — golib1
+## Slayd 16 — golib1
 
 [20:35–20:39 · 4 daqiqa]
 
@@ -128,7 +134,7 @@ Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! P
 
 Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 4 ta joy qoldi. Keyingi mehmonni chaqiramiz!
 
-## Slayd 16 — golib2
+## Slayd 17 — golib2
 
 [20:39–20:43 · 4 daqiqa]
 
@@ -148,7 +154,7 @@ Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! P
 
 Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 3 ta joy qoldi. Keyingi mehmonni chaqiramiz!
 
-## Slayd 17 — golib3
+## Slayd 18 — golib3
 
 [20:43–20:47 · 4 daqiqa]
 
@@ -168,7 +174,7 @@ Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! P
 
 Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 2 ta joy qoldi. Keyingi mehmonni chaqiramiz!
 
-## Slayd 18 — golib4
+## Slayd 19 — golib4
 
 [20:47–20:51 · 4 daqiqa]
 
@@ -188,7 +194,7 @@ Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! P
 
 Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Yana 1 ta joy qoldi. Keyingi mehmonni chaqiramiz!
 
-## Slayd 19 — golib5
+## Slayd 20 — golib5
 
 [20:51–20:55 · 4 daqiqa]
 
@@ -208,19 +214,19 @@ Aziz aka: Hoziroq qo'ng'iroq qilamiz! (Ko'tarsa:) Assalomu alaykum, [ism] aka! P
 
 Boshlovchi: Rahmat, [mehmon ismi]! Siz bugun bir odamni Xitoyga jo'natdingiz. Qarsak! Mana, 5 ta g'olibimiz ham aniqlandi!
 
-## Slayd 20 — goliblar
+## Slayd 21 — goliblar
 
 [20:55–20:56 · 1 daqiqa]
 
 Boshlovchi: Mana, bugungi g'oliblarimiz! (5 ta ismni ketma-ket qayta o'qiydi.) Hammangizni tabriklaymiz!
 
-## Slayd 21 — hujjat
+## Slayd 22 — hujjat
 
 [20:56–20:57 · 1 daqiqa]
 
 Aziz aka: G'oliblar 27-dekabr kuni Premium Solar xodimlariga hujjatlarini topshirishi kerak: xorijga chiqish pasporti va xorijga chiqishga cheklov yo'qligi haqida ma'lumotnoma. Menejerimiz ertagayoq har biringiz bilan bog'lanadi.
 
-## Slayd 22 — rahmatmehmon
+## Slayd 23 — rahmatmehmon
 
 [20:57–20:58 · 1 daqiqa]
 
@@ -228,7 +234,7 @@ Aziz aka: G'oliblarni tanlab bergan mehmonlarimizga katta rahmat! (Mehmonlar kad
 
 Boshlovchi: Qarsak!
 
-## Slayd 23 — yakun
+## Slayd 24 — yakun
 
 [20:58–20:59 · 1 daqiqa]
 
@@ -236,7 +242,7 @@ Aziz aka: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying.
 
 Boshlovchi: Bugun biz bilan bo'lganingiz uchun rahmat!
 
-## Slayd 24 — rahmat
+## Slayd 25 — rahmat
 
 [20:59–21:00 · 1 daqiqa]
 
