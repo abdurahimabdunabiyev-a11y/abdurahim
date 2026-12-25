@@ -55,6 +55,7 @@ for i,(q,a) in enumerate(QA,1):
     add(f"savol{i}", f"<div class=k>Savol {i:02d}</div><h1 class=q>{q}</h1><div class=sub>Javob beradi: Aziz aka</div>", notes=f"{B}: {q.replace('‘', chr(39))}\n{V}: {a}")
 add("10kishi", "<div class=k>Xitoy safari · yanvar 2027</div><div class=big>10</div><h1 style='font-size:76px;margin-top:16px'>kishi Xitoyga boradi</h1><div class=sub>5 nafari doimiy hamkorlar, 5 nafari bugun barabandan</div>", True,
  f"{V}: Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. 10 kishi boradi: 5 nafari kompaniyamizning doimiy hamkorlari, 5 nafari bugun shu barabandan tanlanadi.")
+add("top5", "", True, f"{V}: Endi doimiy hamkorlarimiz. Xitoyga ketadigan 10 kishidan 5 nafari — 2026-yilda bizdan eng ko'p xarid qilgan hamkorlarimiz. 5-o'rindan boshlab e'lon qilamiz.\\n5-o'rin: Xorazm viloyati Yashil energetika boshqarmasi — Xasanboy Roximov.\\n4-o'rin: Qarriboy Giper Stroy — Boburjon Xusayinov.\\n3-o'rin: Ipak Yo'li S Service — Otabek Sotibov.\\n2-o'rin: Jinko Energy — Sultamurad Janabayev.\\n1-o'rin: Solar Box — Feruz Salomov!\\n{B}: Tabriklaymiz! Qarsak! Hammangiz yanvarda Xitoyga ketyapsiz.\\n(Vaqt bo'lsa 1-o'ringa efirda qo'ng'iroq qilinadi. Telefon raqamlari ekranga chiqmaydi va ovoz chiqarib o'qilmaydi.)")
 add("qoidalar", "<div class=k>O‘yin qoidalari</div><div class=rl style='margin-top:0'><div><i>01</i>5 g‘olibni xolis mehmonlarimiz tanlaydi</div><div><i>02</i>Bir odamning ismi qayta chiqsa — baraban qayta aylantiriladi</div><div><i>03</i>Doimiy hamkor chiqsa ham — qayta aylantiriladi</div><div><i>04</i>G‘olibga darhol qo‘ng‘iroq qilamiz</div></div>",
  notes=f"{V}: Qoidalar oddiy. Birinchi: 5 ta g'olibni biz emas, xolis mehmonlarimiz tanlaydi — ular Premium Solar'da ishlamaydi. Ikkinchi: agar bir odamning ismi qayta chiqsa, baraban qayta aylantiriladi — bitta odam bitta joy. Uchinchi: doimiy hamkorlarimizdan biri chiqsa ham qayta aylantiramiz. To'rtinchi: g'olibga shu yerning o'zidan qo'ng'iroq qilib, tabriklaymiz.\n{B}: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!")
 add("baraban", "<div class=k>Baraban</div><h1>[N] ta sharik</h1><div class=sub>Har birining ichida mijozning ismi va telefon raqami</div>", True,
@@ -82,7 +83,7 @@ add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 
  f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
 T=[("20:00","20:02"),("20:02","20:05"),("20:05","20:07"),("20:07","20:08"),("20:08","20:10"),
 ("20:10","20:13"),("20:13","20:16"),("20:16","20:18"),("20:18","20:21"),("20:21","20:23"),("20:23","20:25"),("20:25","20:27"),("20:27","20:28"),
-("20:28","20:30"),("20:30","20:33"),("20:33","20:35"),
+("20:28","20:29"),("20:29","20:32"),("20:32","20:34"),("20:34","20:35"),
 ("20:35","20:39"),("20:39","20:43"),("20:43","20:47"),("20:47","20:51"),("20:51","20:55"),
 ("20:55","20:56"),("20:56","20:57"),("20:57","20:58"),("20:58","20:59"),("20:59","21:00")]
 assert len(T)==len(S)
