@@ -1,5 +1,5 @@
 {
- "offset": 297689917,
+ "offset": 297689968,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -143,6 +143,506 @@
    "kind": "photo",
    "caption": "🛂 Qizil pasportingizni tayyorlab qo'ying!\n\nErtaga soat 20:00 da barabandan 10 kishi chiqadi. Ular yanvar boshida biz bilan Xitoyga uchadi ✈️\n\nBugun va ertaga 18:00 gacha Premium Solar'dan panel olsangiz, sizning ismingiz ham barabanda bo'ladi. Bitta panel bo'lsa ham.\n\nKim biladi, ertaga g'olib siz bo'lishingiz mumkin 😉\n\n📞 +998 78-113-88-33",
    "date": 1798122617,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 6,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0629.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 7,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0628.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 8,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0634.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 9,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0630.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 10,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0636.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 11,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0633.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 12,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0637.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 13,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0631.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 14,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0640.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 15,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0635.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 16,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0632.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 17,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0638.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 18,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0639.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 19,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0619.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 20,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "C0620.MP4",
+   "date": 1798135702,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 21,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9735.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 22,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9737.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 23,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9745.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 24,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9602.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 25,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9603.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 26,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9631.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 27,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9670.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 28,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9672.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 29,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9699.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 30,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9700.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 31,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9704.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 32,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9710.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 33,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9711.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 34,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9712.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 35,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9713.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 36,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9715.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 37,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9716.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 38,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9718.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 39,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A9722.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 40,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0107.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 41,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0108.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 42,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0109.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 43,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0110.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 44,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0112.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 45,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0186.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 46,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0188.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 47,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0189.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 48,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0192.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 49,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0195.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 50,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0197.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 51,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0199.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 52,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0201.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 53,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0203.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1005869091683,
+   "message_id": 54,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "isxodnik",
+   "file_name": "A0205.MP4",
+   "date": 1798141653,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 963,
+   "kind": "photo",
+   "caption": "💬 Мижоз \"қиммат экан\" деса нима дейсиз?\n\nАкалар, бу гапни ҳар бир уста эшитган. Кўп учрайдиган ҳолат: уста нархни айтади, мижоз \"ўйлаб кўраман\" дейди ва қайтмайди.\n\nШундай қилиб кўринг:\n\n1. Аввал ҳисобни сўранг. \"Ойига токка қанча тўлайсиз?\" — рақамни ўзи айтсин.\n2. Солиштиринг. Стансия шу тўловнинг қанча қисмини ёпишини кўрсатинг.\n3. Арзон вариантнинг фарқини айтинг. Кафолати йўқ панел арзон, лекин бузилса — алмаштириб берадиган одам йўқ.\n\nМижоз нархни эмас, фойдани кўрса — қарор тезроқ бўлади.\n\n💬 Саволингиз бўлса — изоҳда ёзинг, жавоб берамиз 👇\n\nPremium Solar — оптом қуёш панеллари\n📞 +998 78-113-88-33",
+   "chat_title": "PREMIUM SOLAR CHAT",
+   "file_name": null,
+   "date": 1798171210,
    "used": false
   }
  ],
