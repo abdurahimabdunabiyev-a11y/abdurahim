@@ -73,6 +73,15 @@ add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahi
  notes=f"{V}: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.\n{B}: Bugun biz bilan bo'lganingiz uchun rahmat!")
 add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
  f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
+T=[("20:00","20:02"),("20:02","20:05"),("20:05","20:07"),("20:07","20:08"),("20:08","20:10"),
+("20:10","20:13"),("20:13","20:16"),("20:16","20:19"),("20:19","20:22"),("20:22","20:25"),("20:25","20:28"),
+("20:28","20:30"),("20:30","20:33"),("20:33","20:35"),
+("20:35","20:39"),("20:39","20:43"),("20:43","20:47"),("20:47","20:51"),("20:51","20:55"),
+("20:55","20:56"),("20:56","20:57"),("20:57","20:58"),("20:58","20:59"),("20:59","21:00")]
+assert len(T)==len(S)
+def mins(a,b):
+    h1,m1=map(int,a.split(":")); h2,m2=map(int,b.split(":")); return h2*60+m2-h1*60-m1
+S=[(n,b,d,f"[{a}–{e} · {mins(a,e)} daqiqa]\n"+nt) for (n,b,d,nt),(a,e) in zip(S,T)]
 names = []
 for i, (n, body, dark, notes) in enumerate(S, 1):
     name = f"{i:02d}_{n}"; names.append(name)
