@@ -158,8 +158,6 @@ Boshlovchi: Qarsak!
 
 [20:35–20:37 · 2 daqiqa]
 
-Boshlovchi: 1-o'rin...
-
 Boshlovchi: Va nihoyat... 1-o'rin!
 
 Aziz aka: Solar Box — Feruz Salomov! Tabriklaymiz, siz Xitoyga ketyapsiz!
