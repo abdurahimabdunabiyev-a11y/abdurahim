@@ -18,7 +18,7 @@ def send(text):
     q = urllib.parse.urlencode({"chat_id": CHAT, "text": text}).encode()
     with urllib.request.urlopen(f"https://api.telegram.org/bot{T}/sendMessage", q, timeout=30) as r:
         return json.load(r)["ok"]
-i = 0
+i = 3
 while True:
     now = datetime.datetime.utcnow() + datetime.timedelta(hours=5)
     if now.hour >= 21: break
