@@ -9,6 +9,14 @@
    "done": "2026-12-25T09:00+05:00"
   },
   {
+   "time": "09:39",
+   "type": "photo",
+   "image": "rasmlar/2026-12-25_bugun.jpg",
+   "text": "<b>🔴 Akalar, bugun o'sha kun!</b>\n\nSoat 20:00 da jonli efirda Xitoyga ketadigan 10 kishini e'lon qilamiz.\n\nHammasi ko'z oldingizda bo'lishi uchun mehmonlarni chaqiramiz: barabandan g'oliblarni kelgan mehmonlarning o'zi tortadi.\n\nKelmoqchi bo'lsangiz, qo'ng'iroq qilib \"kelaman\" deng, kutamiz 🤝\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33",
+   "done": "2026-12-25T09:39+05:00",
+   "mid": 277
+  },
+  {
    "time": "12:00",
    "type": "inbox",
    "kind": "video_note",
@@ -16,15 +24,9 @@
   },
   {
    "time": "17:45",
-   "type": "poll",
-   "question": "Akalar, mijoz eng ko'p nima deydi?",
-   "options": [
-    "Qimmat ekan",
-    "O'ylab ko'raman",
-    "Qishda ishlaydimi?",
-    "Necha yilda o'zini oqlaydi?",
-    "Izohda o'zim yozaman 👇"
-   ]
+   "type": "text",
+   "text": "<b>⏰ Efirgacha 2 soat qoldi!</b>\n\nPanel olish uchun oxirgi muddat — soat 18:00. Hali 15 daqiqa bor 😉\n\n20:00 da Instagram, Telegram va YouTube'da jonli efir. Kelaman deganlar — kutyapmiz!\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33",
+   "done": null
   }
  ]
 }
