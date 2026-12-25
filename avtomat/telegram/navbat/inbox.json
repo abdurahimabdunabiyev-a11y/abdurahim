@@ -1,5 +1,5 @@
 {
- "offset": 297689968,
+ "offset": 297689969,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -643,6 +643,16 @@
    "chat_title": "PREMIUM SOLAR CHAT",
    "file_name": null,
    "date": 1798171210,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1877,
+   "kind": "video",
+   "caption": "",
+   "chat_title": "Premium Solar + AR media",
+   "file_name": "IMG_3301.mp4",
+   "date": 1798171317,
    "used": false
   }
  ],
