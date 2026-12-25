@@ -63,7 +63,7 @@ sl(K("Bugungi g‘oliblar"), ("blank", 5))
 sl(K("G‘oliblar uchun"), G("27-dekabr", 120), L(["Xorijga chiqish pasporti", "Xorijga chiqishga cheklov yo‘qligi haqida ma’lumotnoma"]))
 sl(K("Rahmat"), T("Xolis mehmonlarimizga katta rahmat!", 64))
 sl(K("Kuzatib boring"), T("Safardan videolar shu sahifada", 64), U("Obuna bo‘ling — @premiumsolar.uz"))
-sl(K("Bog‘lanish"), G("+998 78 113 88 33", 64), U("Premium Solar · optom quyosh panellari va invertorlar"))
+sl(K("Jonli efir yakuni"), T("Efirga kirgan har biringizga rahmat!", 76), U("Xitoydan ko‘rishguncha"))
 
 # ---------- joylashuv ----------
 def layout(blocks):

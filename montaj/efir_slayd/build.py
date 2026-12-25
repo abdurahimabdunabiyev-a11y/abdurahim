@@ -78,9 +78,9 @@ add("hujjat", "<div class=k>G‘oliblar uchun</div><h1 style='font-size:84px'>27
 add("rahmatmehmon", "<div class=k>Rahmat</div><h1 class=q>Xolis mehmonlarimizga katta rahmat!</h1>", True,
  f"{V}: G'oliblarni tanlab bergan mehmonlarimizga katta rahmat! (Mehmonlar kadrga chiqadi.)\n{B}: Qarsak!")
 add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahifada</h1><div class=sub>Obuna bo‘ling · @premiumsolar.uz</div>",
- notes=f"{V}: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.\n{B}: Bugun biz bilan bo'lganingiz uchun rahmat!")
-add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
- f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
+ notes=f"{V}: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.\n{B}: Endi xayrlashamiz.")
+add("rahmat", "", True,
+ f"{B}: Aziz aka, sizga rahmat!\n{V}: Sizlarga ham rahmat. Efirga kirgan har bir insonga katta rahmat — chatga yozganlar, savol berganlar, oxirigacha kuzatganlar. G'oliblarni yana bir bor tabriklaymiz!\n{B}: Bugun biz bilan bo'lganingiz uchun rahmat. Xitoydan ko'rishguncha, xayr!")
 T=[("20:00","20:02"),("20:02","20:05"),("20:05","20:07"),("20:07","20:08"),("20:08","20:10"),
 ("20:10","20:13"),("20:13","20:16"),("20:16","20:18"),("20:18","20:21"),("20:21","20:23"),("20:23","20:25"),("20:25","20:27"),("20:27","20:28"),
 ("20:28","20:29"),("20:29","20:32"),("20:32","20:34"),("20:34","20:35"),

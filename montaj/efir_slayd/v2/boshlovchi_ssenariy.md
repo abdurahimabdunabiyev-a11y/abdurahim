@@ -116,7 +116,7 @@ Boshlovchi: Hammasi ochiq, jonli efirda. Kamera barabanni yaqindan ko'rsatsin!
 
 [20:34–20:35 · 1 daqiqa]
 
-Aziz aka: Barabanda hozir [N] ta sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)
+Aziz aka: Barabanda hozir 400 tadan ko‘p sharik bor. Har birining ichida mijozimizning ismi va telefon raqami. (Barabanni bir-ikki marta aylantiradi.)
 
 ## Slayd 18
 
@@ -244,10 +244,14 @@ Boshlovchi: Qarsak!
 
 Aziz aka: Xitoydan videolarni shu sahifada ko'rsatamiz — obuna bo'lib qo'ying. Yutolmaganlar xafa bo'lmang, siz bilan ishlashda davom etamiz.
 
-Boshlovchi: Bugun biz bilan bo'lganingiz uchun rahmat!
+Boshlovchi: Endi xayrlashamiz.
 
 ## Slayd 27
 
 [20:59–21:00 · 1 daqiqa]
 
-Boshlovchi: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!
+Boshlovchi: Aziz aka, sizga rahmat!
+
+Aziz aka: Sizlarga ham rahmat. Efirga kirgan har bir insonga katta rahmat — chatga yozganlar, savol berganlar, oxirigacha kuzatganlar. G'oliblarni yana bir bor tabriklaymiz!
+
+Boshlovchi: Bugun biz bilan bo'lganingiz uchun rahmat. Xitoydan ko'rishguncha, xayr!
