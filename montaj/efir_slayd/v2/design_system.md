@@ -4,14 +4,17 @@
 - Slayd: 960 × 1080 px (8:9), efir ekrani 1920 × 1080 ning yarmi
 - Ichki margin: 60 px; bloklar oralig'i: 28–36 px
 
-## Ranglar
-| Rol | HEX |
-|---|---|
-| Fon | #101010 |
-| Asosiy matn | #F5F5F5 |
-| Aksent (raqam, kalit so'z, kicker) | #C8A96B |
-| Izoh, footer | #858585 |
-| Nozik chiziq / kartochka chegarasi | #2A2A2A (kartochka foni #161616) |
+## Ranglar (logoga mos)
+| Rol | Oq slayd | Yashil slayd |
+|---|---|---|
+| Fon | #FFFFFF | #1B6E45 |
+| Sarlavha, matn | #0E2E22 | #FFFFFF |
+| Aksent (kicker, katta raqam) | #1E7A4C | #F5AE28 |
+| Izoh, footer | #7C8B84 | #BFD9CB |
+| Chiziq / kartochka | #E2E8E4 / #F2F6F3 | #3B8A62 / #237A4F |
+| Quyosh rangi (kicker chizig'i, tepa polosa) | #F5AE28 | #F5AE28 |
+
+Yashil slaydlar — muqova, tanishuv, katta raqamlar va yakun (urg'u uchun). Qolganlari oq.
 
 ## Tipografika — Inter
 | Element | O'lcham | Qalinlik |

@@ -9,8 +9,8 @@ from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 from pptx.enum.shapes import MSO_SHAPE
 
 W, H, M = 960, 1080, 60
-BG, TX, AC, MU = "#101010", "#F5F5F5", "#C8A96B", "#858585"
-LINE = "#2A2A2A"
+BG, TX, AC, MU = "#FFFFFF", "#0E2E22", "#1E7A4C", "#7C8B84"
+LINE = "#E2E8E4"; CARD = "#F2F6F3"; SUN = "#F5AE28"; LOGO = "logo.png"
 FD = "/usr/share/fonts/opentype/inter/"
 WT = {500: "Inter-Medium.otf", 600: "Inter-SemiBold.otf", 700: "Inter-Bold.otf"}
 CW = W - 2 * M
@@ -72,7 +72,7 @@ def layout(blocks):
         if prev: y += gap.get(prev, 36)
         k = b[0]
         if k == "kick":
-            items.append(("text", y, b[1].upper(), 22, 600, AC, 22 * 1.2, 0.18)); y += 27
+            items.append(("bar", y + 9)); items.append(("textx", y, b[1].upper(), 22, 600, AC, 22 * 1.2, 0.18, 52)); y += 27
         elif k == "title":
             lines = wrap(b[1], b[2], 700, CW); lh = b[2] * 1.08
             items.append(("text", y, "\n".join(lines), b[2], 700, TX, lh, -0.03)); y += lh * len(lines)
@@ -120,15 +120,17 @@ def to_html(i, n, items):
         if k in ("text", "textx"):
             _, y, t, sz, wt, col, lh, ls = it[:8]; x = M + (it[8] if k == "textx" else 0)
             out.append(f'<div style="position:absolute;left:{x}px;top:{y:.0f}px;width:{W-M-x}px;font-size:{sz}px;font-weight:{wt};color:{col};line-height:{lh:.1f}px;letter-spacing:{ls}em;white-space:pre-line">{html.escape(t)}</div>')
+        elif k == "bar":
+            out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;width:36px;height:4px;border-radius:2px;background:{SUN}"></div>')
         elif k == "rule":
             out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;width:{CW}px;height:1px;background:{LINE}"></div>')
         elif k == "num":
             out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;font-size:22px;font-weight:600;color:{AC};letter-spacing:.06em">{it[2]}</div>')
         elif k == "card":
-            out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;width:{CW}px;height:{it[2]}px;border-radius:16px;border:1px solid {LINE};background:#161616"></div>')
+            out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;width:{CW}px;height:{it[2]}px;border-radius:16px;border:1px solid {LINE};background:{CARD}"></div>')
         elif k == "img":
             out.append(f'<div style="position:absolute;left:{M}px;top:{it[1]:.0f}px;width:{CW}px;height:{it[3]}px;border-radius:16px;background:url({it[2]}) center 35%/cover"></div>')
-    chrome = f'''<img src="logo_w.png" style="position:absolute;left:{M}px;top:{M}px;height:48px">
+    chrome = f'''<div style="position:absolute;left:0;top:0;width:{W}px;height:10px;background:{AC}"></div><div style="position:absolute;left:0;top:0;width:180px;height:10px;background:{SUN}"></div><img src="{LOGO}" style="position:absolute;left:{M}px;top:{M}px;height:48px">
 <div style="position:absolute;right:{M}px;top:{M+12}px;font-size:22px;font-weight:600;letter-spacing:.18em;color:{MU}">JONLI EFIR</div>
 <div style="position:absolute;left:{M}px;top:{H-M-62}px;width:{CW}px;height:1px;background:{LINE}"></div>
 <div style="position:absolute;left:{M}px;top:{H-M-26}px;font-size:22px;font-weight:500;color:{MU}">Premium Solar</div>
@@ -165,7 +167,8 @@ def rect(s, x, y, w, h, fill=None, line=None, radius=None):
 def to_pptx(prs, i, n, items, note):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     s.background.fill.solid(); s.background.fill.fore_color.rgb = rgb(BG)
-    s.shapes.add_picture("logo_w.png", Emu(M*PX), Emu(M*PX), height=Emu(48*PX))
+    rect(s, 0, 0, W, 10, fill=AC); rect(s, 0, 0, 180, 10, fill=SUN)
+    s.shapes.add_picture(LOGO, Emu(M*PX), Emu(M*PX), height=Emu(48*PX))
     t = tb(s, W-M-300, M+12, 300, 30, "JONLI EFIR", 22, 600, MU, 26, 0.18); t.text_frame.paragraphs[0].alignment = PP_ALIGN.RIGHT
     rect(s, M, H-M-62, CW, 1, fill=LINE)
     tb(s, M, H-M-26, 400, 30, "Premium Solar", 22, 500, MU, 26, 0)
@@ -176,20 +179,28 @@ def to_pptx(prs, i, n, items, note):
             _, y, txt, sz, wt, col, lh, ls = it[:8]; x = M + (it[8] if k == "textx" else 0)
             tb(s, x, y, W-M-x, lh*(txt.count("\n")+1)+10, txt, sz, wt, col, lh, ls)
         elif k == "rule": rect(s, M, it[1], CW, 1, fill=LINE)
+        elif k == "bar": rect(s, M, it[1], 36, 4, fill=SUN)
         elif k == "num": tb(s, M, it[1], 60, 30, it[2], 22, 600, AC, 26, 0)
-        elif k == "card": rect(s, M, it[1], CW, it[2], fill="#161616", line=LINE, radius=16)
+        elif k == "card": rect(s, M, it[1], CW, it[2], fill=CARD, line=LINE, radius=16)
         elif k == "img": s.shapes.add_picture(it[2], Emu(M*PX), Emu(int(it[1]*PX)), Emu(CW*PX), Emu(it[3]*PX))
     s.notes_slide.notes_text_frame.text = note
 
-if __name__ == "__main__":
+def main():
+    global BG, TX, AC, MU, LINE, CARD, LOGO
     notes = json.load(open("notes.json"))
     assert len(notes) == len(S), (len(notes), len(S))
     n = len(S); names = []
     prs = Presentation(); prs.slide_width = Emu(W*PX); prs.slide_height = Emu(H*PX)
+    LIGHT = (BG, TX, AC, MU, LINE, CARD, LOGO)
+    DARKG = ("#1B6E45", "#FFFFFF", "#F5AE28", "#BFD9CB", "#3B8A62", "#237A4F", "logo_w.png")
     for i, blocks in enumerate(S, 1):
+        BG, TX, AC, MU, LINE, CARD, LOGO = DARKG if i in (1, 5, 13, 14, 26) else LIGHT
         items = layout(blocks)
         name = f"v2/{i:02d}"; names.append(name)
-        open(f"{name}.html", "w").write(to_html(i, n, items).replace('src="logo_w.png"', 'src="../logo_w.png"').replace("url(p/", "url(../p/"))
+        open(f"{name}.html", "w").write(to_html(i, n, items).replace(f'src="{LOGO}"', f'src="../{LOGO}"').replace("url(p/", "url(../p/"))
         to_pptx(prs, i, n, items, notes[i-1])
     prs.save("v2/Premium_Solar_efir_slayd.pptx")
     open("v2/names.txt", "w").write("\n".join(names))
+
+if __name__ == "__main__":
+    main()
