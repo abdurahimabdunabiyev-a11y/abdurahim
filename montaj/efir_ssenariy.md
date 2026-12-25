@@ -52,7 +52,7 @@
 **V:** "Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz."
 
 **B:** "Necha kun, kim to'laydi?"
-**V:** "7 kun: 3 kun zavodlarda, 4 kun sayohat va dam olish. Samolyot, mehmonxona, ovqat, hammasi Premium Solar hisobidan. Yanvar boshida uchamiz."
+**V:** "8 kun. 3-4-yanvar kunlari uchamiz. LONGi, Deye va Ronma zavodlarida 2 kundan bo'lamiz, keyin 2 kun Xitoyni aylanib dam olamiz. Hamma xarajatni Premium Solar 100% to'laydi."
 
 ---
 

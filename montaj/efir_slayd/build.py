@@ -43,9 +43,12 @@ QA=[("Premium Solar nima ish qiladi?", "Quyosh panellari va invertorlarni Xitoyd
  ("Qaysi brendlar bilan ishlaysiz?", "Panel: Jinko, LONGi, ERA, Ronma, Trina. Invertor: Deye, FoxESS, SolaX. Hammasi original va kafolati bilan."),
  ("Usta nega aynan sizdan oladi?", "Ustaning eng katta qo'rquvi: obyekt tayyor, lekin panel topilmaydi. Bizda omborda nalichie bor, kerakli partiyani darrov olib ketadi. Xitoydan o'zimiz olib kirganimiz uchun narx ham optom."),
  ("O‘rnatib ham berasizlarmi?", "Yo'q, biz ulgurji ombormiz. O'rnatish ustalarning ishi, biz ularning ta'minotchisimiz."),
- ("Nega aynan Xitoy?", "Mijozlarimiz panel qayerda va qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. LONGi, Ronma, Deye zavodlariga boramiz."),
- ("Safarga kim boradi va kim to‘laydi?", "Yanvar oyida 10 kishi boradi. Samolyot, mehmonxona, ovqat — hammasi Premium Solar hisobidan.")]
+ ("Nega aynan Xitoy?", "Mijozlarimiz panel va invertor qayerda, qanday ishlab chiqarilishini o'z ko'zi bilan ko'rsin. Xitoydagi 3 ta zavodga boramiz: LONGi, Deye va Ronma. Har bir zavodda 2 kundan bo'lamiz, ishlab chiqarishni to'liq o'rganamiz. Keyin 2 kun Xitoyni aylanib, dam olamiz."),
+ ("Safarga kim boradi va kim to‘laydi?", "10 kishi boradi, yanvar boshida — 3-4-yanvar kunlari uchamiz. Hamma xarajatni Premium Solar 100% to'laydi: samolyot, mehmonxona, ovqat, hammasi.")]
 for i,(q,a) in enumerate(QA,1):
+    if i==6:
+        add("dastur", "<div class=k>Xitoyda 8 kun · 3–4-yanvardan</div><div class=rl style='margin-top:0'><div><i style='width:64px'>1–2</i>LONGi zavodi</div><div><i style='width:64px'>3–4</i>Deye zavodi</div><div><i style='width:64px'>5–6</i>Ronma zavodi</div><div><i style='width:64px'>7–8</i>Xitoy bo‘ylab sayohat va dam olish</div></div><div class=sub>Hamma xarajat 100% Premium Solar hisobidan</div>", True,
+            notes=f"{B}: Aziz aka, Xitoyda aynan nima qilamiz, kunma-kun aytib bering.\\n{V}: 3-4-yanvar kunlari uchamiz. Birinchi 2 kun — LONGi zavodi, keyingi 2 kun — Deye, keyin 2 kun — Ronma. Har bir zavodda ishlab chiqarish liniyasini, panel va invertor qanday yasalishini, qanday sinovdan o'tishini o'z ko'zimiz bilan ko'ramiz. Zavodlarni to'liq o'rganib bo'lgandan keyin 2 kun Xitoyni aylanamiz, dam olamiz, mazza qilamiz. Samolyot, mehmonxona, ovqat — hammasini Premium Solar 100% to'laydi.\\n{B}: Ana endi ko'rdingizmi, nima uchun bugungi baraban muhim!")
     if i==3:
         add("sertifikat", "<div class=k>Rasmiy diler</div><h1 style='font-size:88px'>Sertifikatlarimiz</h1><div class=sub>Rasmiy diler bo‘lganimiz uchun berilgan</div><div class=ph style=\"background-image:url(p/sertifikat.jpg)\"></div>",
             notes=f"{B}: Aziz aka, orqangizdagi javonda nimalar turibdi?\\n{V}: Bular bizning sertifikatlarimiz. Zavodlar ularni rasmiy diler bo'lganimiz uchun bergan. (Kamera javonni yaqindan ko'rsatadi; Aziz aka 1-2 ta sertifikatni qo'liga olib, qaysi brenddanligini aytadi.) Demak, bizdan olgan mahsulot original va zavod kafolati bilan.")
@@ -78,7 +81,7 @@ add("yakun", "<div class=k>Kuzatib boring</div><h1>Safardan videolar<br>shu sahi
 add("rahmat", "<div class=k>Rahmat!</div><h1 style='font-size:72px'>+998 78 113 88 33</h1><div class=sub>Premium Solar · optom quyosh panellari va invertorlar</div>", True,
  f"{B}: Premium Solar: optom quyosh panellari va invertorlar. Telefon: +998 78 113 88 33. Efirni ko'rganingiz uchun rahmat, xayr!")
 T=[("20:00","20:02"),("20:02","20:05"),("20:05","20:07"),("20:07","20:08"),("20:08","20:10"),
-("20:10","20:13"),("20:13","20:16"),("20:16","20:18"),("20:18","20:21"),("20:21","20:23"),("20:23","20:26"),("20:26","20:28"),
+("20:10","20:13"),("20:13","20:16"),("20:16","20:18"),("20:18","20:21"),("20:21","20:23"),("20:23","20:25"),("20:25","20:27"),("20:27","20:28"),
 ("20:28","20:30"),("20:30","20:33"),("20:33","20:35"),
 ("20:35","20:39"),("20:39","20:43"),("20:43","20:47"),("20:47","20:51"),("20:51","20:55"),
 ("20:55","20:56"),("20:56","20:57"),("20:57","20:58"),("20:58","20:59"),("20:59","21:00")]
