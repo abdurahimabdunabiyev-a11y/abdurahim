@@ -1,5 +1,5 @@
 {
- "offset": 297689969,
+ "offset": 297689978,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -654,6 +654,56 @@
    "file_name": "IMG_3301.mp4",
    "date": 1798171317,
    "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1879,
+   "kind": "video",
+   "caption": "",
+   "chat_title": "Premium Solar + AR media",
+   "file_name": "IMG_3301.mp4",
+   "date": 1798173218,
+   "used": false
+  },
+  {
+   "chat_id": -1003112759127,
+   "message_id": 276,
+   "kind": "video_note",
+   "caption": "",
+   "chat_title": "PREMIUM SOLAR",
+   "file_name": null,
+   "date": 1798173537,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 964,
+   "kind": "video_note",
+   "caption": "",
+   "chat_title": "PREMIUM SOLAR CHAT",
+   "file_name": null,
+   "date": 1798173541,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 965,
+   "kind": "photo",
+   "caption": "🔴 Акалар, бугун ўша кун!\n\nСоат 20:00 да жонли эфирда Хитойга кетадиган 10 кишини эълон қиламиз.\n\nҲаммаси кўз олдингизда бўлиши учун меҳмонларни чақирамиз: барабандан ғолибларни келган меҳмонларнинг ўзи тортади.\n\nКелмоқчи бўлсангиз, қўнғироқ қилиб \"келаман\" денг, кутамиз 🤝\n\n💬 Саволингиз бўлса — изоҳда ёзинг, жавоб берамиз 👇\n\nPremium Solar — оптом қуёш панеллари\n📞 +998 78-113-88-33",
+   "chat_title": "PREMIUM SOLAR CHAT",
+   "file_name": null,
+   "date": 1798173579,
+   "used": false
+  },
+  {
+   "chat_id": -1003977481616,
+   "message_id": 1880,
+   "kind": "document",
+   "caption": "",
+   "chat_title": "Premium Solar + AR media",
+   "file_name": "efir_ssenariy.md",
+   "date": 1798174013,
+   "used": false
   }
  ],
  "notes": [
@@ -821,6 +871,21 @@
    "from": 777000,
    "text": "⏳ Эртага 20:00 — жонли эфир\n\nЭртага Хитойга борадиган 10 кишини жонли эфирда аниқлаймиз: Instagram, Telegram, YouTube.\n\nБарабанга шарик тушиши учун эртага соат 18:00 гача вақт бор.\n\n7 кун: 3 кун заводлар, 4 кун саёҳат ва дам олиш. Чипта, меҳмонхона, овқат — Premium Solar-дан ✈️\n\nPremium Solar — оптом қуёш панеллари\n📞 +998 78-113-88-33",
    "date": 1798124208
+  },
+  {
+   "from": 6280381890,
+   "text": "tiniqro osa bomidimi hiraku keyin oldi camerada olish kere",
+   "date": 1798173181
+  },
+  {
+   "from": 812321007,
+   "text": "Сиз Келин тезро",
+   "date": 1798175218
+  },
+  {
+   "from": 6280381890,
+   "text": "yoldaman",
+   "date": 1798178845
   }
  ],
  "kanallar": {
