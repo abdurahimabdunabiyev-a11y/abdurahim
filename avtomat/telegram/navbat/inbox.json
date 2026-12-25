@@ -1,5 +1,5 @@
 {
- "offset": 297689989,
+ "offset": 297689990,
  "items": [
   {
    "chat_id": -1003752105753,
@@ -713,6 +713,16 @@
    "chat_title": "PREMIUM SOLAR CHAT",
    "file_name": null,
    "date": 1798182058,
+   "used": false
+  },
+  {
+   "chat_id": -1003752105753,
+   "message_id": 976,
+   "kind": "photo",
+   "caption": "⏰ 1 soat qoldi.\n\nSoat 18:00 da baraban yopiladi. Xitoyga 10 kishi ketadi, 5 tasi barabandan. Hozir panel olsangiz, ulardan biri bo'lish imkoniyatingiz hali bor.\n\n20:00 — Instagram'da jonli efir.\n\n📞 +998 78-113-88-33",
+   "chat_title": "PREMIUM SOLAR CHAT",
+   "file_name": null,
+   "date": 1798200069,
    "used": false
   }
  ],
