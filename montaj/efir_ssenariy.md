@@ -58,13 +58,16 @@
 
 ## 4. Qoidalar (20:17–20:20)
 
-**V:** "Yanvarda Xitoyga 10 kishi uchadi: 5 tasi — eng ko'p panel olgan mijozlarimiz, 5 tasi — bugun shu barabandan chiqadi."
+**V:** "Premium Solar 2027-yil yanvar oyida mijozlari uchun Xitoyga sayohat tashkil qilyapti. Xitoyga 10 kishi boradi: 5 nafari — kompaniyamizning doimiy hamkorlari, 5 nafari — bugun shu barabandan tanlanadi."
 
-**V:** "Qoida oddiy: 25-dekabr soat 18:00 gacha bizdan panel olgan har bir mijozning har bir xaridi bitta sharik. Bitta panel olgan ham shu yerda."
+**V:** "Barabandagi 5 g'olibni biz emas, xolis mehmonlarimiz tanlaydi. Ular Premium Solar'da ishlamaydi."
 
 **V:** "Barabanda hozir [N] ta sharik bor. Har sharikning ichida mijozning ismi va telefon raqami."
 
-**V:** "Agar bir odamning ismi ikkinchi marta chiqsa, sharik qayta tortiladi. Bitta odam bitta joy oladi."
+**V:** "Qoidalar:
+1) G'olib bo'lgan ishtirokchining nomeri ikkinchi marta chiqsa, sharik qaytadan tortiladi.
+2) 5 doimiy hamkorimizdan birining nomeri chiqsa ham, sharik qaytadan tortiladi — ular allaqachon ro'yxatda.
+3) Shaffoflik uchun o'yin jonli efirda Instagram, YouTube va Telegram'da ko'rsatiladi."
 
 **B:** "Hammasi ochiq. Kamera barabanni yaqindan ko'rsatsin!"
 *(V barabanni bir-ikki marta aylantiradi)*
@@ -123,7 +126,7 @@ Har bir mehmon uchun taxminan 4–5 daqiqa. Tartib 5 marta takrorlanadi.
 ## 6. Yakun (20:45–20:50)
 
 **B:** "Mana, g'oliblarimiz aniqlandi!" *(hamma ismlarni ketma-ket qayta o'qiydi)*
-**V:** "Hamma g'oliblarni tabriklaymiz! Menejerimiz ertagayoq har biringiz bilan bog'lanib, hujjatlar haqida gaplashadi. Safardan videolarni shu sahifada ko'rsatamiz, obuna bo'lib qo'ying."
+**V:** "Hamma g'oliblarni tabriklaymiz! G'oliblar 27-dekabr kuni Premium Solar xodimlariga hujjatlarini topshirishi kerak: xorijga chiqish pasporti (zagranpasport) va xorijga chiqishga cheklov yo'qligi haqida ma'lumotnoma. Menejerimiz ertagayoq har biringiz bilan bog'lanadi. Safardan videolarni shu sahifada ko'rsatamiz, obuna bo'lib qo'ying."
 **V:** "G'oliblarni tanlab bergan mehmonlarimizga katta rahmat!" *(mehmonlar kadrga chiqadi)*
 **B:** "Premium Solar: optom quyosh panellari. 📞 +998 78-113-88-33. Efirni ko'rganingiz uchun rahmat, xayr!"
 
@@ -135,5 +138,6 @@ Har bir mehmon uchun taxminan 4–5 daqiqa. Tartib 5 marta takrorlanadi.
 |---|---|
 | Mehmon 5 tadan kam keldi | Oldin kelganlar yana bir marta chiqib tortadi (B: "[Ism] aka, yana bir marta omadingizni sinab ko'rasizmi?") |
 | Bir xil ism ikkinchi marta chiqdi | Sharik chetga qo'yiladi va qayta tortiladi |
+| Doimiy hamkorlardan biri chiqdi | Sharik chetga qo'yiladi va qayta tortiladi |
 | Mehmon yuzi ko'rinishini xohlamadi | Kamera faqat qo'lini va barabanni ko'rsatadi, ismini aytadi |
 | Internet uzildi | Darhol qayta efir ochiladi. Shu paytgacha chiqqan g'oliblar qayta e'lon qilinadi |
