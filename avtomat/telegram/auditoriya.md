@@ -14,6 +14,15 @@ Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika`
 > 5. Real rasm (foto_baza/, rasmlar/) bo'lsa — haftada 2 post rasm bilan. Dumaloq video eng kuchli format — 12:00 slot jamoa videosi uchun.
 > 6. Har shanba: o'tgan haftadagi qarorlar ishladimi — raqam bilan tekshir, ishlamasa o'zgartir va sababini shu faylga yoz.
 
+## 2026-12-26 (shanba tahlili)
+- Eng ko'p (20–26-dek): 20-dek "Xitoy safari: kim boradi?" 493, 22-dek "25-dekabr, 20:00 — jonli efir" 473, 20-dek poll "Xitoy zavodida nimani so'raysiz" 453.
+- Eng kam: 25-dek efir kuni kechki postlar — "10 daqiqa!" 169, "Efirni ko'rganlarga rahmat" 171, "20 daqiqa qoldi" 176 (efir kuni 30+ post chiqdi, har biri kam ko'rildi).
+- O'rtacha ko'rish 20–23-dek ~400 → 24–25-dek ~250: kuniga 2 tadan ortiq post chiqqanda har bir post ko'rishi tushadi.
+- So'rovnomalar: invertor (50 ovoz) — on-grid 46%, gibrid 30%; efir vaqti — 20:00 44%; efirga kelish — 55–64% "efirdan ko'raman"; mavzu — invertor tanlash 36%, mijozga narx tushuntirish 32%.
+- Xulosa: Xitoy mavzusi eng ko'p ko'riladi; ko'p post ko'rishni bo'ladi.
+- Qarorlar: 1) kuniga 2 post qoidasiga qaytish (efir kabi kunlardan keyin ham); 2) yanvarda Xitoy zavodidan haqiqiy video/rasm — auditoriya "yangi texnologiya" (43%) va "panel sinovi"ni so'ragan; 3) "mijozga narxni tushuntirish" mavzusida post — 32% so'ragan, hali yozilmagan.
+- Tuzatildi: 27-dek posti (safar 8 kun: zavodlarga 2 kundan + 2 kun sayohat, 3–4-yanvar) va 28-dek posti (dushanba bo'lgani uchun "bugun yakshanba" olib tashlandi). Navbat 1–3-yanvar yozildi.
+
 ## 2026-12-20 (shanba tahlili, kechikib bajarildi)
 - Eng ko'p (oxirgi 60 post): 1-dek video 2210, 26-noy "Cobaltning puli" 2190, 2-dek video 2000.
 - Eng kam (shu hafta): 18-dek "Ombor: nima bor" 280, 17-dek "Qum" 295, 17-dek Xitoy "Tasavvur qiling" 301.

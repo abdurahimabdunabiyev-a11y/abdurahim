@@ -1,0 +1,27 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📰 Soha yangiliklari</b>\n\nAkalar, yil oxiridagi 3 ta yangilik:\n\n<b>1. Sug'orishga quyosh.</b> 25-dekabr Prezident 1 milliard dollarlik loyihani e'lon qildi: nasos stansiyalari uchun 800 MW quyosh stansiyasi va 400 MW akkumulyator.\n\n<b>2. Quyosh ko'paydi.</b> 17-dekabr quyosh stansiyalari 16 million kVt·soat tok berdi — o'tgan yilning shu kunidan 7 baravar ko'p.\n\n<b>3. Xitoyda panel narxi.</b> Dekabr o'rtasida deyarli o'zgarmadi, xomashyo arzonlashdi.\n\nUstaga xulosa: quyoshga talab o'syapti, ish ko'payadi.\n\n<i>Manba: Trend.Az, Energetika vazirligi, InfoLink</i>\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, 2027-yilda mijozlar ko'proq nima so'raydi deb o'ylaysiz?",
+   "options": [
+    "Uy uchun kichik stansiya",
+    "Do'kon, sex uchun katta stansiya",
+    "Akkumulyatorli tizim",
+    "Fermerlar: nasos, sug'orish",
+    "Hozircha bilmayman 🤔"
+   ]
+  }
+ ]
+}

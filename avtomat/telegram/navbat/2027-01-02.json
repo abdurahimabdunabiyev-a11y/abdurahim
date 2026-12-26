@@ -1,0 +1,28 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🇨🇳 Xitoy: 3–4-yanvar uchamiz</b>\n\nAkalar, safar yaqinlashdi. 10 kishi bilan 8 kunga boramiz:\n\n• <b>1–2-kun</b> — LONGi zavodi\n• <b>3–4-kun</b> — Deye zavodi\n• <b>5–6-kun</b> — Ronma zavodi\n• <b>7–8-kun</b> — Xitoy bo'ylab sayohat va dam olish\n\nHamma xarajat — Premium Solar hisobidan.\n\nZavoddan nimani ko'rsataylik? Panel qanday sinovdan o'tadi, invertor qanday yig'iladi — savolingizni izohga yozing, o'zimiz so'rab, shu kanalda ko'rsatamiz 👇\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, Xitoy zavodidan qanday video ko'rmoqchisiz?",
+   "options": [
+    "Panel qanday yasaladi",
+    "Panel sinovi (flash-test)",
+    "Invertor yig'ish liniyasi",
+    "Ombor va yuklash",
+    "Zavod ishchilari bilan suhbat",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}
