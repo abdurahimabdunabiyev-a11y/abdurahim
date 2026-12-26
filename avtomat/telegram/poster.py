@@ -275,7 +275,7 @@ XITOY_KUN = {
     "12-24": "<b>⏳ Ertaga 20:00 — jonli efir</b>\n\nErtaga Xitoyga boradigan 10 kishini jonli efirda aniqlaymiz: Instagram, Telegram, YouTube.\n\nBarabanga sharik tushishi uchun ertaga soat 18:00 gacha vaqt bor.\n\n7 kun: 3 kun zavodlar, 4 kun sayohat va dam olish. Chipta, mehmonxona, ovqat — Premium Solar'dan ✈️",
     "12-25": "<b>🔴 Bugun 20:00 — jonli efir!</b>\n\nBugun Xitoyga ketadigan 10 kishi aniqlanadi. Instagram, Telegram va YouTube'da jonli.\n\nPanel olish uchun oxirgi muddat — <b>bugun 18:00</b>. Har bir xarid = barabanda bitta sharik 🎲\n\nEfirda ko'rishguncha!",
     "12-26": "<b>🎉 10 g'olib aniqlandi!</b>\n\nKecha jonli efirda Xitoyga boradigan 10 kishi aniqlandi. Hammasini tabriklaymiz!\n\nJamoamiz g'oliblar bilan bog'lanib, safarga tayyorgarlikni boshladi. Yanvarda — Ronma, Deye va LONGi zavodlari ✈️",
-    "12-28": "<b>🗓 Safar rejasi: 7 kun</b>\n\n• 3 kun — Ronma, Deye va LONGi zavodlariga ekskursiya 🏭\n• 4 kun — sayohat va dam olish 🌃\n\nChipta, mehmonxona, ovqat — hammasi Premium Solar'dan. G'oliblarimiz yanvarda yo'lga chiqadi.",
+    "12-28": "<b>🗓 Safar rejasi: 8 kun, 3–4-yanvardan</b>\n\n• 6 kun — LONGi, Deye va Ronma zavodlariga ekskursiya, har biriga 2 kundan 🏭\n• 2 kun — sayohat va dam olish 🌃\n\nChipta, mehmonxona, ovqat — hammasi Premium Solar'dan. G'oliblarimiz yanvarda yo'lga chiqadi.",
     "12-29": "<b>✈️ Bulutlar ustida</b>\n\nYanvarda 10 g'olibimiz samolyot oynasidan bulutlarga qarab Xitoyga uchadi.\n\nSafardan lavhalarni shu kanalda ko'rsatamiz — zavod ichidan ham 📸 Kuzatib boring!",
     "12-30": "<b>🙏 Rahmat, akalar!</b>\n\nDekabrda aksiyada qatnashgan har bir mijozimizga rahmat. Bu safar Xitoyga 10 kishi boradi.\n\nPremium Solar'da bu oxirgi aksiya emas — kanalni kuzatib boring 🤝",
 }
