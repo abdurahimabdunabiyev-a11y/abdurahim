@@ -2,7 +2,7 @@
 import { Audio, Video } from "@remotion/media";
 import { loadFont } from "@remotion/fonts";
 import React from "react";
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import data from "./data_r3.json";
 import { E_IN, E_MOVE, E_OUT, clamp, ease, softIn, softOut } from "./Silliq";
 
@@ -23,7 +23,7 @@ const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig
 const SH = "0 3px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)";
 const FLASH = ["#FF7BA9", "#DDF56B"];
 
-const camAt = (t: number) => { let i = 0; d.cam.forEach((k, j) => { if (t >= k[0]) i = j; }); return i % 2 ? 1.18 : 1.0; };
+const camAt = (_t: number) => 1;
 const camAtOld = (t: number) => {
   const K = d.cam; let i = 0; K.forEach((k, j) => { if (t >= k[0]) i = j; });
   const [t0, z0] = K[i]; const prev = i > 0 ? K[i - 1][1] + 0.03 : 1.1; const nxt = K[i + 1]?.[0] ?? d.total;
@@ -226,8 +226,8 @@ export const HookCard: React.FC = () => {
 // ===== DhC-7nWICX1 uslubi (30 fps'da o'lchangan) =====
 const SAGE = "#7E9B69";
 const DW: React.FC<{ w: WT; s: number; style?: React.CSSProperties }> = ({ w, s, style }) => {
-  const { f, fps } = useT(); const q = ease(f, (w[1] - s) * fps, 6); const g = Math.round(170 + 85 * q);
-  return <span style={{ display: "inline-block", whiteSpace: "pre", marginRight: "0.24em", opacity: q, color: `rgb(${g},${g},${g})`, filter: q < 0.99 ? `blur(${(1 - q) * 12}px)` : undefined, ...style }}>{w[0]}</span>;
+  const { f, fps } = useT(); const L = (w[1] - s) * fps; const q = interpolate(f, [L, L + 11], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }); const g = Math.round(200 + 55 * q);
+  return <span style={{ display: "inline-block", whiteSpace: "pre", marginRight: "0.24em", opacity: Math.min(1, q * 1.3), color: `rgb(${g},${g},${g})`, transform: `translateY(${(1 - q) * 34}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 9}px)` : undefined, ...style }}>{w[0]}</span>;
 };
 const Circle: React.FC<{ n: string; L: number; x: number; y: number }> = ({ n, L, x, y }) => {
   const { f } = useT(); const a = ease(f, L, 5); const sc = interpolate(f - L, [0, 5, 9], [0.2, 1.08, 1], clamp);
@@ -276,8 +276,29 @@ const HookBox: React.FC = () => {
       <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 108, color: SAGE, letterSpacing: "-0.05em", lineHeight: 0.98 }}>IJARADAMISIZ?</div>
     </div></div>;
 };
+const Btn: React.FC<{ L: number; press: number; a: string; b: string; icon?: React.ReactNode; dark?: boolean }> = ({ L, press, a, b, icon, dark }) => {
+  const { f } = useT(); const q = interpolate(f, [L, L + 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
+  const pr = interpolate(f, [press, press + 4, press + 10], [1, 0.9, 1], clamp); const done = f >= press + 4;
+  return <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 34px", borderRadius: 999, background: done ? "#4AA287" : (dark ? "#4AA287" : "white"), color: done || dark ? "white" : "#111", fontFamily: "IN", fontWeight: 700, fontSize: 40, letterSpacing: "-0.03em", boxShadow: "0 10px 28px rgba(0,0,0,.28)", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${pr})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined, whiteSpace: "nowrap" }}>{icon}{done ? b : a}</div>;
+};
+const Plane = ({ c }: { c: string }) => <svg width={40} height={40} viewBox="0 0 24 24"><path d="M22 3 L2 10.5 L9.5 13.5 L12.5 21 Z M9.5 13.5 L22 3" fill="none" stroke={c} strokeWidth={2.2} strokeLinejoin="round" /></svg>;
+const Cta: React.FC = () => {
+  const { f, fps } = useT(); const T = (s: number) => (s - 40.0) * fps;
+  const lq = interpolate(f, [0, 14], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }); const ring = interpolate((f % 45) / 45, [0, 1], [0, 1]);
+  return <div style={{ position: "absolute", top: 1390, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+    <div style={{ position: "relative", width: 190, height: 190, opacity: lq, transform: `translateY(${(1 - lq) * 50}px) scale(${0.7 + 0.3 * lq})`, filter: lq < 0.99 ? `blur(${(1 - lq) * 10}px)` : undefined }}>
+      <div style={{ position: "absolute", inset: -10, borderRadius: "50%", border: "4px solid rgba(255,255,255,.8)", transform: `scale(${1 + ring * 0.35})`, opacity: 1 - ring }} />
+      <Img src={staticFile("uysot_logo.png")} style={{ width: 190, height: 190, borderRadius: "50%", border: "6px solid white", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }} />
+    </div>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, marginTop: -6 }}>
+      <Btn L={T(40.3)} press={T(41.9)} a="Obuna bo‘ling" b="Obunasiz ✓" />
+      <Btn L={T(42.7)} press={T(44.5)} a="Yuborish" b="Yuborildi ✓" icon={<Plane c={f >= T(44.5) + 4 ? "white" : "#111"} />} />
+    </div>
+  </div>;
+};
+
 const Dhc: React.FC<{ g: any }> = ({ g }) => {
-  const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 3);
+  const { f, fps } = useT(); const end = (g.e - g.s) * fps; const oq = interpolate(f, [end - 7, end], [1, 0], clamp); const o = { opacity: oq, filter: oq < 1 ? `blur(${(1 - oq) * 8}px)` : undefined, transform: `translateY(${(1 - oq) * -16}px)` } as React.CSSProperties;
   if (g.x === "hook") return <HookBox />;
   if (g.x === "label") return <div style={o}><LabelBox g={g} /></div>;
   const bigTxt = g.big.map((w: WT) => w[0]).join(" "); const fs = Math.min(136, Math.floor(1750 / Math.max(5, bigTxt.length)));
@@ -396,7 +417,7 @@ export const Ref3: React.FC = () => {
     {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}
     {d.groups.map((g0, i) => { const g = g0.k === "sub" ? { ...g0, side: d.groups.filter((x: any, j: number) => j < i && x.k === "sub").length % 2 === 1 } : g0; return <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>; })}
     {false && <Sequence name="Izoh" from={F(40.3)} durationInFrames={F(42.6) - F(40.3)} layout="none"><CommentBox txt="izohga fikringizni yozing" dur={2.3} /></Sequence>}
-    <Sequence name="Avatar" from={F(40.2)} layout="none"><Avatar /></Sequence>
+    <Sequence name="Obuna va yuborish" from={F(40.0)} layout="none"><Cta /></Sequence>
     <Audio src={staticFile("audio_r3.wav")} />
   </AbsoluteFill>);
 };
