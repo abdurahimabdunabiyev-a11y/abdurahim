@@ -57,7 +57,7 @@ const Hook: React.FC = () => {
     return <div style={{ fontFamily: "IT", fontWeight: 900, fontSize: fs, color: c, letterSpacing: "-0.035em", lineHeight: 1.0, whiteSpace: "nowrap", opacity: q, transform: `translateY(${(1 - q) * 26}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{txt}</div>; };
   return (<AbsoluteFill style={{ overflow: "hidden", background: "black" }}>
     <AbsoluteFill style={{ transform: `scale(${1.04 + 0.11 * interpolate(p, [0, 1], [0, 1], { easing: E_MOVE })}) translateY(${-24 * p}px)`, filter: o > 0.01 ? `blur(${o * 12}px)` : undefined }}>
-      <Video src={staticFile("u_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
+      <Video src={staticFile("v_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
       <AbsoluteFill style={{ background: "rgba(0,0,0,.12)" }} />
       <div style={{ position: "absolute", top: 1470 + fl, width: W, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "white", borderRadius: 18, padding: "20px 30px 24px", textAlign: "center", boxShadow: "0 22px 60px rgba(0,0,0,.45)",
@@ -150,6 +150,66 @@ const TwoTier: React.FC<{ g: any; big: WT[]; small: WT[]; top: number }> = ({ g,
   </div>);
 };
 
+// ===== DhVfxJnooy9 yozuv animatsiyalari (30 fps'da o'lchangan) =====
+const rnd = (i: number, k: number) => { const x = Math.sin((i + 1) * 91.17 * k) * 43758.5453; return x - Math.floor(x); };
+const BIG = { fontFamily: "IT", fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1 } as React.CSSProperties;
+const SMALL = { fontFamily: "IN", fontWeight: 600, letterSpacing: "-0.02em" } as React.CSSProperties;
+// 1) so'z tepadan tushadi (xira, kulrangdan oqqa)
+const Drop: React.FC<{ ws: WT[]; s: number; size: number; red?: string[]; style?: React.CSSProperties }> = ({ ws, s, size, red = [], style }) => {
+  const { f, fps } = useT();
+  return <div style={{ ...SMALL, fontSize: size, ...style }}>{ws.map((w, i) => { const L = (w[1] - s) * fps; const q = ease(f, L, 5); const g = Math.round(150 + 105 * ease(f, L + 2, 6));
+    return <span key={i} style={{ display: "inline-block", marginRight: "0.28em", color: red.includes(w[0]) ? "#F0294B" : `rgb(${g},${g},${g})`, opacity: q, transform: `translateY(${(1 - q) * -26}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{w[0]}</span>; })}</div>;
+};
+// 2) harflar aralash tartibda: avval kontur/xira, keyin oq to'ladi
+const Scramble: React.FC<{ txt: string; L: number; size: number; spread?: number; style?: React.CSSProperties }> = ({ txt, L, size, spread = 9, style }) => {
+  const { f } = useT();
+  return <div style={{ whiteSpace: "nowrap", fontSize: size, ...style }}>{[...txt].map((c, i) => { const st = L + rnd(i, txt.length + 3) * spread; const a = ease(f, st, 3); const b = ease(f, st + 3, 5);
+    return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", color: `rgba(255,255,255,${0.15 + 0.85 * b})`, WebkitTextStroke: b < 0.95 ? `${Math.max(1, size / 70)}px rgba(255,255,255,${a * (1 - b)})` : undefined, opacity: a, filter: a < 0.99 ? `blur(${(1 - a) * 4}px)` : undefined }}>{c}</span>; })}</div>;
+};
+// 3) o'ngdan kuchli harakat xiraligi bilan sirpanadi
+const Slide: React.FC<{ ws: WT[]; s: number; size: number; style?: React.CSSProperties }> = ({ ws, s, size, style }) => {
+  const { f, fps } = useT();
+  return <div style={{ whiteSpace: "nowrap", fontSize: size, ...style }}>{ws.map((w, i) => { const q = ease(f, (w[1] - s) * fps, 7);
+    return <span key={i} style={{ display: "inline-block", marginRight: "0.25em", opacity: Math.min(1, q * 1.6), transform: `translateX(${(1 - q) * 160}px) skewX(${(1 - q) * -12}deg)`, filter: q < 0.98 ? `blur(${(1 - q) * 14}px)` : undefined }}>{w[0]}</span>; })}</div>;
+};
+const sizeFor = (txt: string, max: number, k: number) => Math.min(max, Math.floor(k / Math.max(4, txt.length)));
+
+const Animated: React.FC<{ g: any; top: number }> = ({ g, top }) => {
+  const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 4);
+  const sh = { textShadow: "0 3px 18px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4)", color: "white" };
+  const big: WT[] = g.big ? [g.big] : (g.l1 || []); const small: WT[] = g.big ? [...(g.pre || []), ...(g.l2 || [])] : (g.l2 || []);
+  const bigTxt = big.map((w) => w[0]).join(" "); const L = big.length ? (big[0][1] - g.s) * fps : 0;
+  if (g.a === "stack") { const ws: WT[] = [...(g.l1 || []), ...(g.l2 || [])];
+    return <div style={{ position: "absolute", top: 560, left: 705, ...sh, ...o }}>{ws.map((w, i) => { const q = ease(f, (w[1] - g.s) * fps, 7);
+      return <div key={i} style={{ ...BIG, fontSize: 58, marginBottom: 2, opacity: Math.min(1, q * 1.5), transform: `translateX(${(1 - q) * 90}px)`, filter: q < 0.98 ? `blur(${(1 - q) * 10}px)` : undefined, color: q > 0.9 ? "white" : "#ddd" }}>{w[0]}</div>; })}</div>; }
+  if (g.a === "scramble") return <div style={{ position: "absolute", top, width: W, textAlign: "center", ...sh, ...o }}>
+    <Scramble txt={bigTxt} L={L} size={sizeFor(bigTxt, 200, 1500)} style={BIG} />
+    {small.length ? <Scramble txt={small.map((w) => w[0]).join(" ")} L={(small[0][1] - g.s) * fps} size={44} spread={10} style={{ ...SMALL, marginTop: 8 }} /> : null}</div>;
+  if (g.a === "slide") { const up = `“${bigTxt.toUpperCase()}”`;
+    return <div style={{ position: "absolute", top, width: W, textAlign: "center", ...sh, ...o }}>
+      <Slide ws={[[up, big[0][1]]]} s={g.s} size={sizeFor(up, 96, 1700)} style={BIG} />
+      {small.length ? <Drop ws={small} s={g.s} size={40} style={{ marginTop: 10 }} /> : null}</div>; }
+  if (g.a === "rise") { const q = ease(f, L, 9); const hud = ease(f, L + 6, 8); const up = bigTxt.toUpperCase(); const fs = sizeFor(up, 150, 1500);
+    const dot = (x: string, y: string) => <div style={{ position: "absolute", [x]: -14, [y]: -14, width: 14, height: 14, background: "#F2E21B", opacity: hud, transform: `scale(${hud})` } as React.CSSProperties} />;
+    return <div style={{ position: "absolute", top, width: W, display: "flex", justifyContent: "center", ...sh, ...o }}>
+      <div style={{ position: "relative", padding: "10px 40px 18px", textAlign: "center" }}>
+        <div style={{ position: "absolute", left: "8%", right: "8%", top: "34%", height: fs * 0.32, background: "linear-gradient(90deg, rgba(232,38,74,0), rgba(232,38,74,.85) 30%, rgba(232,38,74,.6) 80%, rgba(232,38,74,0))", filter: "blur(10px)", transform: `scaleX(${ease(f, L + 2, 10)}) rotate(-4deg)`, transformOrigin: "0 50%" }} />
+        {dot("left", "top")}{dot("right", "top")}{dot("left", "bottom")}{dot("right", "bottom")}
+        <div style={{ ...BIG, fontSize: fs, position: "relative", opacity: q, transform: `translateY(${(1 - q) * 70}px) scale(${0.45 + 0.55 * q + 0.03 * Math.min(1, Math.max(0, f - L) / end)})`, filter: q < 0.98 ? `blur(${(1 - q) * 12}px)` : undefined }}>{up}</div>
+        {small.length ? <Drop ws={small} s={g.s} size={42} style={{ marginTop: 8, position: "relative" }} /> : null}
+      </div></div>; }
+  if (g.a === "cascade") { const ws: WT[] = [...big.flatMap((w) => w[0].split(" ").map((x) => [x, w[1]] as WT))]; const drift = interpolate(f, [L, end], [0, -60], clamp);
+    return <div style={{ position: "absolute", top: top - 80, left: 0, width: W, height: 500, transform: `translateY(${drift}px)`, ...sh, ...o }}>
+      {ws.map((w, i) => { const q = ease(f, L + i * 6, 8); const x = 150 + i * 150, y = i * (sizeFor(bigTxt, 140, 1300) * 0.95);
+        return <div key={i} style={{ position: "absolute", left: x, top: y, ...BIG, fontSize: sizeFor(bigTxt, 140, 1300), opacity: Math.min(1, q * 1.4), transform: `translate(${(1 - q) * -70}px, ${(1 - q) * -60}px)`, filter: q < 0.98 ? `blur(${(1 - q) * 12}px)` : undefined }}>{w[0]}</div>; })}
+      {small.length ? <Drop ws={small} s={g.s} size={42} style={{ position: "absolute", left: 150 + ws.length * 150 - 60, top: ws.length * sizeFor(bigTxt, 140, 1300) * 0.95 + 4 }} /> : null}
+    </div>; }
+  // drop (asosiy): kichik so'zlar tepadan tushadi, 2 qator
+  return <div style={{ position: "absolute", top, width: W, textAlign: "center", ...sh, ...o }}>
+    <Drop ws={g.l1 || big} s={g.s} size={54} red={g.red} />
+    {small.length ? <Drop ws={small} s={g.s} size={44} red={g.red} style={{ marginTop: 4 }} /> : null}</div>;
+};
+
 const Group: React.FC<{ g: any }> = ({ g }) => {
   const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 4);
   if (g.k === "odo") return <Odo g={g} />;
@@ -158,6 +218,7 @@ const Group: React.FC<{ g: any }> = ({ g }) => {
     return <div style={{ position: "absolute", top: 1110, width: W, textAlign: "center" }}>
       <span style={{ display: "inline-block", background: "rgba(90,90,90,.55)", backdropFilter: "blur(10px)", borderRadius: 14, padding: "8px 22px 10px", fontFamily: "IN", fontWeight: 600, fontSize: 46, color: "white", letterSpacing: "-0.02em",
         opacity: 0.4 + 0.6 * q, transform: `scale(${0.94 + 0.06 * q})` }}>{cur[0]}</span></div>; }
+  if (g.a && (g.k === "sub" || g.k === "key" || g.k === "brw")) return <Animated g={g} top={g.k === "brw" ? 1080 : 1150} />;
   if (g.k === "sub") return <TwoTier g={g} big={g.l1 || []} small={g.l2 || []} top={1110} />;
   if (g.k === "key") return <TwoTier g={g} big={[g.big]} small={g.l2 || []} top={1110} />;
   if (g.k === "brw") return <TwoTier g={g} big={[g.big]} small={[...(g.pre || []), ...(g.l2 || [])]} top={1140} />;
@@ -207,7 +268,7 @@ const CardScene: React.FC = () => {
 
 const Avatar: React.FC = () => {
   const { f } = useT(); const q = ease(f, 0, 12);
-  return (<div style={{ position: "absolute", top: 1220, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${0.85 + 0.15 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>
+  return (<div style={{ position: "absolute", top: 1330, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${0.85 + 0.15 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>
     <div style={{ width: 170, height: 170, borderRadius: "50%", padding: 6, background: "conic-gradient(#F9B90F, #E8263C, #B832C9, #F9B90F)", transform: `rotate(${f * 0.6}deg)` }}>
       <Img src={staticFile("avatar.jpg")} style={{ width: 158, height: 158, borderRadius: "50%", border: "5px solid white", transform: `rotate(${-f * 0.6}deg)` }} /></div>
     <div style={{ marginTop: -16, background: "white", borderRadius: 22, padding: "4px 16px 6px", fontFamily: "IN", fontWeight: 700, fontSize: 26, color: "#111", boxShadow: "0 6px 16px rgba(0,0,0,.3)" }}>@uysot</div></div>);
@@ -245,8 +306,8 @@ export const Ref3: React.FC = () => {
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
     <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>
     {d.groups.map((g0, i) => { const g = g0.k === "sub" ? { ...g0, side: d.groups.filter((x: any, j: number) => j < i && x.k === "sub").length % 2 === 1 } : g0; return <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>; })}
-    <Sequence name="Izoh" from={F(40.3)} durationInFrames={F(42.6) - F(40.3)} layout="none"><CommentBox txt="izohga fikringizni yozing" dur={2.3} /></Sequence>
-    <Sequence name="Ulashish kartasi" from={F(43.0)} layout="none"><ShareCard /></Sequence>
+    {false && <Sequence name="Izoh" from={F(40.3)} durationInFrames={F(42.6) - F(40.3)} layout="none"><CommentBox txt="izohga fikringizni yozing" dur={2.3} /></Sequence>}
+    <Sequence name="Avatar" from={F(40.2)} layout="none"><Avatar /></Sequence>
     <Audio src={staticFile("audio_r3.wav")} />
   </AbsoluteFill>);
 };

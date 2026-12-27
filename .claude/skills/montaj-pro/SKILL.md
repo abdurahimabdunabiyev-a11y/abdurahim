@@ -27,6 +27,8 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 
 - 2026-12-27: foydalanuvchi o'zi yaxshi deb bilgan Uysot videosi — instagram.com/reel/DhSuCDEsuGW (qavatlar haqida). Uslubi: tabiiy rang (grade yo'q), hamma joyda bitta yozuv: katta qalin Inter Bold (≤124 px, kichik harf) + ostida Inter Regular 44 px qator, so'zlar xiralikdan 4 kadrda aniqlashadi; B-roll ko'p, to'liq ekran; oxirida izoh qutisi (yozilayotgan matn) + shisha karta (logo, "Yuborish"→"Yuborildi ✓", "Obuna bo'lish"). Uysot Ref3 v4'da: uchadigan pul olib tashlandi, yaqin-uzoq zoom QO'SHILMAYDI (spiker qimirlamaydi, B-roll faqat 4% sekin surilish).
 
+- 2026-12-27: DhVfxJnooy9 yozuv animatsiyalari (30 fps o'lchangan, Ref3.tsx `Animated`): drop — so'zlar tepadan 26 px xiralik bilan tushadi, kulrangdan oqqa; scramble — harflar aralash tartibda kontur→oq (~9 kadr); slide — "QO'SHTIRNOQLI" so'z o'ngdan 160 px harakat xiraligi bilan; rise — katta so'z pastdan 0.45→1 o'sadi + qizil xira chiziq + 4 sariq burchak nuqta; stack — so'zlar ustma-ust o'ngdan kiradi; cascade — so'zlar zinapoya bo'lib chap-tepadan tushadi. Foydalanuvchi yangi qo'pol montajni isxodnik kanalga tashlaydi (IMG_9554) — B-roll'ni undan kes.
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.
