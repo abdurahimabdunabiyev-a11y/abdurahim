@@ -58,12 +58,12 @@ const Hook: React.FC = () => {
     <AbsoluteFill style={{ transform: `scale(${1.04 + 0.11 * interpolate(p, [0, 1], [0, 1], { easing: E_MOVE })}) translateY(${-24 * p}px)`, filter: o > 0.01 ? `blur(${o * 12}px)` : undefined }}>
       <Video src={staticFile("u_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
       <AbsoluteFill style={{ background: "rgba(0,0,0,.12)" }} />
-      <div style={{ position: "absolute", top: 760 + fl, width: W, display: "flex", justifyContent: "center" }}>
-        <div style={{ background: "white", borderRadius: 26, padding: "34px 44px 38px", textAlign: "center", boxShadow: "0 22px 60px rgba(0,0,0,.45)",
+      <div style={{ position: "absolute", top: 1470 + fl, width: W, display: "flex", justifyContent: "center" }}>
+        <div style={{ background: "white", borderRadius: 18, padding: "20px 30px 24px", textAlign: "center", boxShadow: "0 22px 60px rgba(0,0,0,.45)",
           opacity: a * (1 - o), transform: `scale(${0.86 + 0.14 * a + 0.025 * Math.sin(f / 34)}) rotate(${rot}deg)`, filter: a < 0.99 ? `blur(${(1 - a) * 12}px)` : undefined }}>
-          {line(d.hook.l1, "#111", 6, 76)}
-          <div style={{ height: 10 }} />
-          {line(d.hook.l2, "#E0262E", 11, 96)}
+          {line(d.hook.l1, "#111", 6, 46)}
+          <div style={{ height: 6 }} />
+          {line(d.hook.l2, "#E0262E", 11, 60)}
         </div>
       </div>
     </AbsoluteFill>
@@ -89,9 +89,12 @@ const Bills: React.FC<{ dur: number }> = ({ dur }) => {
 
 // ---------- yozuvlar ----------
 const Word: React.FC<{ w: WT; s: number; flash?: boolean; idx: number; style?: React.CSSProperties }> = ({ w, s, flash, idx, style }) => {
-  const { f, fps } = useT(); const L = (w[1] - s) * fps; const q = ease(f, L, 6);
+  const { f, fps } = useT(); const L = (w[1] - s) * fps; const q = ease(f, L, 5);
   const c = flash ? (f < L + 10 ? FLASH[idx % 2] : f < L + 16 ? `color-mix(in srgb, ${FLASH[idx % 2]} ${100 - (f - L - 10) * 16}%, white)` : "white") : "white";
-  return <span style={{ display: "inline-block", marginRight: "0.26em", color: c, opacity: q, transform: `translateY(${(1 - q) * 14}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 7}px)` : undefined, ...style }}>{w[0]}</span>;
+  return <span style={{ position: "relative", display: "inline-block", marginRight: "0.42em", color: c, ...style }}>
+    <span style={{ display: "inline-block", opacity: q, transform: `scale(${1.12 - 0.12 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 9}px)` : undefined }}>{w[0]}</span>
+    {q > 0.02 && q < 0.98 ? <span style={{ position: "absolute", left: 0, top: 0, opacity: (1 - q) * 0.45, transform: `scale(${1.35 - 0.2 * q}) translateY(-6%)`, filter: "blur(3px)" }}>{w[0]}</span> : null}
+  </span>;
 };
 const Line: React.FC<{ ws?: WT[]; s: number; flash?: string[]; size: number; weight: number; fam?: string; op?: number }> = ({ ws, s, flash = [], size, weight, fam = "IN", op = 1 }) =>
   ws ? <div style={{ fontFamily: fam, fontWeight: weight, fontSize: size, letterSpacing: "-0.03em", lineHeight: 1.15, opacity: op }}>{ws.map((w, i) => <Word key={i} w={w} s={s} idx={i} flash={flash.includes(w[0])} />)}</div> : null;
@@ -100,7 +103,7 @@ const Line: React.FC<{ ws?: WT[]; s: number; flash?: string[]; size: number; wei
 const Reveal: React.FC<{ txt: string; L: number; fam: string; weight: number; size: number; italic?: boolean }> = ({ txt, L, fam, weight, size }) => {
   const { f } = useT(); const ch = [...txt];
   return <div style={{ fontFamily: fam, fontWeight: weight, fontSize: size, letterSpacing: "-0.045em", lineHeight: 1.02, whiteSpace: "nowrap" }}>
-    {ch.map((c, i) => { const q = ease(f, L + i * 1.3, 7); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: q, transform: `translateX(${(1 - q) * -22}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{c}</span>; })}</div>;
+    {ch.map((c, i) => { const q = ease(f, L + i * 1.4, 5); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: q, transform: `scale(${1.18 - 0.18 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 10}px)` : undefined }}>{c}</span>; })}</div>;
 };
 
 const Odo: React.FC<{ g: any }> = ({ g }) => {
@@ -139,16 +142,20 @@ const Group: React.FC<{ g: any }> = ({ g }) => {
     return <div style={{ position: "absolute", top: 1250, width: W, textAlign: "center" }}>
       <span style={{ display: "inline-block", background: "rgba(90,90,90,.55)", backdropFilter: "blur(10px)", borderRadius: 14, padding: "8px 22px 10px", fontFamily: "IN", fontWeight: 600, fontSize: 46, color: "white", letterSpacing: "-0.02em",
         opacity: 0.4 + 0.6 * q, transform: `scale(${0.94 + 0.06 * q})` }}>{cur[0]}</span></div>; }
-  if (g.k === "sub") return (<div style={{ position: "absolute", top: 1240, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
-    <Line ws={g.l1} s={g.s} flash={g.flash} size={64} weight={600} /><Line ws={g.l2} s={g.s} flash={g.flash} size={48} weight={400} op={0.95} /></div>);
+  if (g.k === "sub") return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
+    <Line ws={g.l1} s={g.s} flash={g.flash} size={52} weight={500} /><Line ws={g.l2} s={g.s} flash={g.flash} size={44} weight={400} op={0.95} /></div>);
   const L = (g.big[1] - g.s) * fps;
   if (g.k === "key") return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
     <div style={{ display: "inline-block", transform: `scale(${1 + 0.03 * Math.min(1, Math.max(0, f - L) / end)})` }}><Reveal txt={g.big[0]} L={L} fam="INI" weight={800} size={Math.min(128, Math.floor(1500 / g.big[0].length))} /></div>
     <Line ws={g.l2} s={g.s} flash={g.flash} size={46} weight={500} /></div>);
-  return (<div style={{ position: "absolute", top: 1140, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
-    <Line ws={g.pre} s={g.s} size={44} weight={500} />
-    <Reveal txt={g.big[0]} L={L} fam="IN" weight={700} size={Math.min(140, Math.floor(1700 / g.big[0].length))} />
-    <Line ws={g.l2} s={g.s} size={44} weight={500} /></div>);
+  const sl = ease(f, L, 6); const sl2 = ease(f, L + 4, 6); const fs = Math.min(205, Math.floor(1900 / g.big[0].length));
+  return (<div style={{ position: "absolute", top: 1060, width: W, display: "flex", justifyContent: "center", color: "white", textShadow: SH, ...o }}>
+    <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end" }}>
+      {g.pre ? <div style={{ alignSelf: "flex-start", marginBottom: -8 }}><Line ws={g.pre} s={g.s} size={46} weight={500} /></div> : null}
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: fs, letterSpacing: "-0.05em", lineHeight: 1, whiteSpace: "nowrap", opacity: Math.min(1, sl * 2),
+        transform: `translateX(${(1 - sl) * 460}px)`, filter: sl < 0.99 ? `blur(${(1 - sl) * 10}px)` : undefined }}>{g.big[0]}</div>
+      {g.l2 ? <div style={{ marginTop: 4, transform: `translateX(${(1 - sl2) * 300}px)`, opacity: Math.min(1, sl2 * 2), filter: sl2 < 0.99 ? `blur(${(1 - sl2) * 8}px)` : undefined }}><Line ws={g.l2} s={g.s} size={50} weight={500} /></div> : null}
+    </div></div>);
 };
 
 // ---------- karta sahnasi (referens 21 s: kadr oq kvadratga kichrayib, katakli fonda karta o'sadi) ----------

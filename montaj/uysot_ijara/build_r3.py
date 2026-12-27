@@ -5,8 +5,8 @@ total=json.load(open(P+'src/data2.json'))['total']
 cam0=[[0,1.0],[4.1,1.22],[5.28,1.0],[7.75,1.25],[9.45,1.06],[14.7,1.25],[16.64,1.0],[18.27,1.04],[19.95,1.28],[21.3,1.06],
      [29.29,1.25],[34.04,1.06],[34.87,1.28],[36.73,1.04],[39.82,1.2],[42.62,1.02]]
 # kamera: har ~1.5 s da navbatma-navbat keng/yaqin (silliq), kesimlarda ham
-keys=sorted(set([4.1,5.28,7.75,9.45,11.75,14.7,16.64,18.27,19.95,21.3,24.15,26.1,29.29,30.73,32.99,34.04,34.87,36.73,38.6,39.82,41.0,42.62,43.7]))
-cam=[[0,1.0]]; z=[1.0,1.24,1.08,1.3]
+keys=[4.1,5.28,7.75,9.45,14.7,18.27,19.95,21.3,29.29,34.04,34.87,36.73,39.82,42.62]  # faqat kesimlarda (o'rtada ko'p edi)
+cam=[[0,1.0]]; z=[1.0,1.2,1.05,1.16]
 for i,k in enumerate(keys): cam.append([k,z[i%4]])
 br=[("u_hook.mp4",0,4.1,0),("u_city.mp4",11.9,14.7,0.05),("u_drone.mp4",16.64,18.27,1.0),("u_build.mp4",22.04,24.39,0.05),
     ("u_guy.mp4",24.39,25.24,0),("u_girl.mp4",25.24,26.14,0),("u_cash.mp4",26.14,29.29,0.05),("u_model.mp4",30.69,32.39,0.05),("u_door.mp4",32.39,34.04,0.0)]
@@ -39,15 +39,15 @@ json.dump(dict(total=total,cam=cam,br=br,groups=G,card=card,hook=hook,bills=[5.7
 SF='/home/user/abdurahim/.claude/skills/ref-montaj/shablon/sfx_real/'
 # tick = 2356 popning boshidagi 30 ms, yuqori chastotali (haqiqiy yozuvdan)
 subprocess.run(['ffmpeg','-v','error','-y','-i',SF+'2356.mp3','-af','atrim=0:0.045,highpass=f=1800,afade=t=out:st=0.02:d=0.025','-ar','48000',U+'tick.wav'],check=True)
-cues=[(SF+'772.mp3',0.02,0.13,-17),(SF+'3120.mp3',0.15,0.05,-22)]
-for s,a,b,_ in br[1:]: cues.append((SF+'3115.mp3',a,0.12,-21))
-cues+= [(SF+'168.mp3',5.75,0.1,-15),(SF+'164.mp3',6.4,0.1,-19),(SF+'168.mp3',6.9,0.1,-19)]   # pul uchishi
+cues=[]
+for s,a,b,_ in []: cues.append((SF+'3115.mp3',a,0.12,-21))
+cues=[]; _x=[(SF+'168.mp3',5.75,0.1,-15),(SF+'164.mp3',6.4,0.1,-19),(SF+'168.mp3',6.9,0.1,-19)]   # pul uchishi
 import math
-for i in range(14): cues.append((U+'tick.wav',7.98+0.7*(1-math.cos(i/13*math.pi/2))*1.0,0,-14))  # odometr
-for i in range(16): cues.append((U+'tick.wav',10.15+0.95*(1-(1-i/15)**2),0,-15))   # hisoblagich
+for i in range(0): cues.append((U+'tick.wav',7.98+0.7*(1-math.cos(i/13*math.pi/2))*1.0,0,-14))  # odometr
+for i in range(0): cues.append((U+'tick.wav',10.15+0.95*(1-(1-i/15)**2),0,-15))   # hisoblagich
 for g in G:
-    if g['k'] in ('key','brw'): cues.append((SF+'2356.mp3',g['big'][1],0.035,-19))
-cues+=[(SF+'1481.mp3',37.4,0.25,-17),(SF+'2357.mp3',38.7,0.03,-16),(SF+'3115.mp3',39.82,0.12,-21),(SF+'2357.mp3',40.2,0.03,-15)]
+    if False: cues.append((SF+'2356.mp3',g['big'][1],0.035,-19))
+_y=[(SF+'1481.mp3',37.4,0.25,-17),(SF+'2357.mp3',38.7,0.03,-16),(SF+'3115.mp3',39.82,0.12,-21),(SF+'2357.mp3',40.2,0.03,-15)]
 ins=['-i',U+'voice2.wav']
 fc="[0:a]pan=mono|c0=0.5*c0+0.5*c1,highpass=f=80,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-2:LRA=7,aresample=48000,pan=stereo|c0=c0|c1=c0[voice];"
 mix=['[voice]']
