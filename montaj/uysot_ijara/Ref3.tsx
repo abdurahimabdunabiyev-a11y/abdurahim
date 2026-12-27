@@ -211,7 +211,7 @@ const Animated: React.FC<{ g: any; top: number }> = ({ g, top }) => {
 };
 
 // DhVfxJnooy9 hook: oq karta, qizil katta + qora qator, darz chiziqlar, o'ngda bino kadri
-const HookCard: React.FC = () => {
+export const HookCard: React.FC = () => {
   const { f, fps } = useT(); const q = ease(f, 0, 7); const out = 1 - ease(f, 3.75 * fps, 6);
   const cracks = [[430,120,0,40],[430,120,180,0],[430,120,90,250],[430,120,300,250],[430,120,620,0],[430,120,560,250],[430,120,860,70],[430,120,760,250]];
   return <div style={{ position: "absolute", top: 1180, left: 95, width: 890, height: 250, opacity: q * out, transform: `scale(${0.92 + 0.08 * q})`, filter: q < 0.98 ? `blur(${(1 - q) * 8}px)` : undefined }}>
