@@ -23,6 +23,8 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 - Ref3 v2 tuzatishlari (foydalanuvchi): SFX UMUMAN ishlatma (so'ralmaguncha). Hook kartasi KICHIK: ~640 px kenglik, 1-qator 46 px qora, 2-qator 60 px qizil, padding 20/30, radius 18; yuzlarni yopmasin — yuz.py bilan kadrdagi yuzlarni top, kartani bo'sh joyga qo'y (bu safar top 1470). Zoom faqat kesimlarda (1.0/1.2/1.05/1.16), o'rtada ko'p bo'lmasin.
 - DhA4Ujuogfb yozuv o'lchamlari (1080 px'da): kichik subtitr Inter Medium 52/44 px, top ~1180, so'z JOYIDA xira "arvoh"dan aniqlashadi (5 kadr, blur 9→0, scale 1.12→1) — siljimaydi. B-roll katta so'z Inter Bold ≤205 px, o'ngdan 6 kadrda sirpanib kiradi, kichik qator o'ng chetga tekis, 4 kadr keyin. Kalit so'z Inter ExtraBold Italic, harflar chapdan o'ngga joyida chiqadi (1.4 kadr oralig'i).
 
+- 1:1 nusxa so'ralganda: AVVAL referens va o'zingnikini bir xil daqiqalarda yonma-yon kadr qilib solishtir (cmp/side.jpg) va farqlar ro'yxatini tuz. Ref3 v3'da topilgan farqlar: rang (referens qorong'i kino: brightness .8 contrast 1.14 saturate .82 sepia .1 + vinyetka), kichik yozuv bosh YONIDA chapga tekis (left 668, top 640, 50 px) va ko'krakda navbatma-navbat, uzun ibora B-rollda Medium 96 px (qisqa so'z Bold ≤205), pul 6 ta katta xira kupyura, kartochka kichik (~450 px) va kataklar katta (300 px).
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.

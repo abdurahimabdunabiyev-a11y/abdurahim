@@ -30,7 +30,7 @@ const camAt = (t: number) => {
   return prev + (z0 - prev) * m + 0.05 * Math.min(1, (t - t0) / Math.max(0.5, nxt - t0)) * (i % 2 ? -1 : 1);
 };
 const SpeakerLayer: React.FC<{ t: number }> = ({ t }) => (
-  <AbsoluteFill style={{ transform: `scale(${camAt(t)})`, transformOrigin: "50% 27%" }}>
+  <AbsoluteFill style={{ transform: `scale(${camAt(t)})`, transformOrigin: "50% 27%", filter: "brightness(0.8) contrast(1.14) saturate(0.82) sepia(0.1)" }}>
     <Video src={staticFile("speaker2.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
   </AbsoluteFill>);
 const Speaker: React.FC = () => { const { t } = useT(); return <AbsoluteFill style={{ overflow: "hidden", background: "black" }}><SpeakerLayer t={t} /></AbsoluteFill>; };
@@ -40,7 +40,7 @@ const Broll: React.FC<{ src: string; dur: number; trim: number; first?: boolean;
   const { f, fps } = useT(); const end = dur * fps; const a = first ? 1 : ease(f, 0, 7); const b = interpolate(f, [end - 4, end], [0, 1], { ...clamp, easing: E_OUT });
   const pr = interpolate(f, [0, end], [0, 1], { ...clamp, easing: E_MOVE }); const zz = idx % 2 ? 1.2 - 0.18 * pr : 1.0 + 0.2 * pr; const sc = zz + 0.1 * (1 - a) + 0.05 * b; const bl = (1 - a) * 14 + b * 10;
   return (<AbsoluteFill style={{ overflow: "hidden", background: "black", opacity: first || chain ? 1 : Math.min(1, a * 1.6) }}>
-    <AbsoluteFill style={{ transform: `scale(${sc})`, filter: bl > 0.3 ? `blur(${bl}px)` : undefined }}>
+    <AbsoluteFill style={{ transform: `scale(${sc})`, filter: `brightness(0.8) contrast(1.14) saturate(0.82) sepia(0.1)` + (bl > 0.3 ? ` blur(${bl}px)` : '') }}>
       <Video src={staticFile(src)} trimBefore={Math.round(trim * fps)} muted style={{ width: W, height: H, objectFit: "cover" }} />
     </AbsoluteFill>
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 80%)" }} />
@@ -56,7 +56,7 @@ const Hook: React.FC = () => {
     return <div style={{ fontFamily: "IT", fontWeight: 900, fontSize: fs, color: c, letterSpacing: "-0.035em", lineHeight: 1.0, whiteSpace: "nowrap", opacity: q, transform: `translateY(${(1 - q) * 26}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{txt}</div>; };
   return (<AbsoluteFill style={{ overflow: "hidden", background: "black" }}>
     <AbsoluteFill style={{ transform: `scale(${1.04 + 0.11 * interpolate(p, [0, 1], [0, 1], { easing: E_MOVE })}) translateY(${-24 * p}px)`, filter: o > 0.01 ? `blur(${o * 12}px)` : undefined }}>
-      <Video src={staticFile("u_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
+      <Video src={staticFile("u_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover", filter: "brightness(0.8) contrast(1.14) saturate(0.82) sepia(0.1)" }} />
       <AbsoluteFill style={{ background: "rgba(0,0,0,.12)" }} />
       <div style={{ position: "absolute", top: 1470 + fl, width: W, display: "flex", justifyContent: "center" }}>
         <div style={{ background: "white", borderRadius: 18, padding: "20px 30px 24px", textAlign: "center", boxShadow: "0 22px 60px rgba(0,0,0,.45)",
@@ -72,17 +72,17 @@ const Hook: React.FC = () => {
 
 // ---------- uchadigan dollarlar ----------
 const Bills: React.FC<{ dur: number }> = ({ dur }) => {
-  const { f, fps } = useT(); const N = 16; const out = [];
+  const { f, fps } = useT(); const N = 6; const out = [];
   for (let i = 0; i < N; i++) {
     const r = (k: number) => { const x = Math.sin((i + 1) * 12.9898 * k) * 43758.5453; return x - Math.floor(x); };
-    const st = r(1) * 0.75 * fps, life = (0.9 + r(2) * 0.5) * fps; const q = (f - st) / life; if (q < 0 || q > 1) continue;
-    const front = i % 4 === 0; const w = front ? 760 + r(3) * 200 : 300 + r(3) * 220;
+    const st = r(1) * 1.0 * fps, life = (0.8 + r(2) * 0.4) * fps; const q = (f - st) / life; if (q < 0 || q > 1) continue;
+    const front = i % 3 === 0; const w = front ? 820 + r(3) * 160 : 460 + r(3) * 240;
     const x0 = r(4) * W - w / 2 + (r(5) - 0.5) * 300, x = x0 + (r(6) - 0.5) * 500 * q;
     const y = -w * 0.6 + (H + w * 1.2) * (q * (0.75 + 0.25 * q));
     const rz = (r(7) - 0.5) * 120 + (r(8) - 0.5) * 300 * q; const rx = Math.cos(q * (3 + r(9) * 6)) ;
-    const bl = front ? 7 : 1.2 + r(10) * 2.5;
+    const bl = front ? 9 : 3.5 + r(10) * 3;
     out.push(<Img key={i} src={staticFile("bill.png")} style={{ position: "absolute", left: x, top: y, width: w, transform: `rotate(${rz}deg) scaleY(${0.25 + 0.75 * Math.abs(rx)}) skewX(${rx * 12}deg)`,
-      filter: `blur(${bl}px) brightness(${0.85 + 0.3 * Math.abs(rx)}) saturate(1.15) drop-shadow(0 10px 20px rgba(0,0,0,.35))`, opacity: front ? 0.92 : 1 }} />);
+      filter: `blur(${bl}px) brightness(${0.85 + 0.3 * Math.abs(rx)}) saturate(1.15) drop-shadow(0 10px 20px rgba(0,0,0,.35))`, opacity: front ? 0.75 : 0.88 }} />);
   }
   return <AbsoluteFill style={{ pointerEvents: "none" }}>{out}</AbsoluteFill>;
 };
@@ -139,22 +139,24 @@ const Group: React.FC<{ g: any }> = ({ g }) => {
   if (g.k === "odo") return <Odo g={g} />;
   if (g.k === "count") return <Count g={g} />;
   if (g.k === "pill") { let cur = g.w[0]; g.w.forEach((w: WT) => { if (g.s + f / fps >= w[1]) cur = w; }); const L = (cur[1] - g.s) * fps; const q = ease(f, L, 5);
-    return <div style={{ position: "absolute", top: 1250, width: W, textAlign: "center" }}>
+    return <div style={{ position: "absolute", top: 1110, width: W, textAlign: "center" }}>
       <span style={{ display: "inline-block", background: "rgba(90,90,90,.55)", backdropFilter: "blur(10px)", borderRadius: 14, padding: "8px 22px 10px", fontFamily: "IN", fontWeight: 600, fontSize: 46, color: "white", letterSpacing: "-0.02em",
         opacity: 0.4 + 0.6 * q, transform: `scale(${0.94 + 0.06 * q})` }}>{cur[0]}</span></div>; }
+  if (g.k === "sub" && g.side) return (<div style={{ position: "absolute", top: 640, left: 668, width: 400, textAlign: "left", color: "white", textShadow: SH, ...o }}>
+    <Line ws={g.l1} s={g.s} flash={g.flash} size={50} weight={500} /><Line ws={g.l2} s={g.s} flash={g.flash} size={50} weight={500} /></div>);
   if (g.k === "sub") return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
     <Line ws={g.l1} s={g.s} flash={g.flash} size={52} weight={500} /><Line ws={g.l2} s={g.s} flash={g.flash} size={44} weight={400} op={0.95} /></div>);
   const L = (g.big[1] - g.s) * fps;
   if (g.k === "key") return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
     <div style={{ display: "inline-block", transform: `scale(${1 + 0.03 * Math.min(1, Math.max(0, f - L) / end)})` }}><Reveal txt={g.big[0]} L={L} fam="INI" weight={800} size={Math.min(128, Math.floor(1500 / g.big[0].length))} /></div>
     <Line ws={g.l2} s={g.s} flash={g.flash} size={46} weight={500} /></div>);
-  const sl = ease(f, L, 6); const sl2 = ease(f, L + 4, 6); const fs = Math.min(205, Math.floor(1900 / g.big[0].length));
+  const sl = ease(f, L, 6); const sl2 = ease(f, L + 4, 6); const longP = g.big[0].length > 9; const fs = longP ? 96 : Math.min(205, Math.floor(1900 / g.big[0].length));
   return (<div style={{ position: "absolute", top: 1060, width: W, display: "flex", justifyContent: "center", color: "white", textShadow: SH, ...o }}>
     <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "flex-end" }}>
-      {g.pre ? <div style={{ alignSelf: "flex-start", marginBottom: -8 }}><Line ws={g.pre} s={g.s} size={46} weight={500} /></div> : null}
-      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: fs, letterSpacing: "-0.05em", lineHeight: 1, whiteSpace: "nowrap", opacity: Math.min(1, sl * 2),
+      {g.pre ? <div style={{ alignSelf: "flex-end", marginBottom: -4 }}><Line ws={g.pre} s={g.s} size={38} weight={500} /></div> : null}
+      <div style={{ fontFamily: "IN", fontWeight: longP ? 500 : 700, fontSize: fs, letterSpacing: longP ? "-0.035em" : "-0.05em", lineHeight: 1, whiteSpace: "nowrap", opacity: Math.min(1, sl * 2),
         transform: `translateX(${(1 - sl) * 460}px)`, filter: sl < 0.99 ? `blur(${(1 - sl) * 10}px)` : undefined }}>{g.big[0]}</div>
-      {g.l2 ? <div style={{ marginTop: 4, transform: `translateX(${(1 - sl2) * 300}px)`, opacity: Math.min(1, sl2 * 2), filter: sl2 < 0.99 ? `blur(${(1 - sl2) * 8}px)` : undefined }}><Line ws={g.l2} s={g.s} size={50} weight={500} /></div> : null}
+      {g.l2 ? <div style={{ marginTop: 4, alignSelf: longP ? "center" : "flex-end", transform: `translateX(${(1 - sl2) * 300}px)`, opacity: Math.min(1, sl2 * 2), filter: sl2 < 0.99 ? `blur(${(1 - sl2) * 8}px)` : undefined }}><Line ws={g.l2} s={g.s} size={longP ? 40 : 50} weight={500} /></div> : null}
     </div></div>);
 };
 
@@ -163,11 +165,11 @@ const CardScene: React.FC = () => {
   const { f, fps } = useT(); const c = d.card; const t = c.s + f / fps; const end = (c.e - c.s) * fps; const L = (x: number) => (x - c.s) * fps;
   const sh = interpolate(f, [0, 10], [0, 1], { ...clamp, easing: E_MOVE }); const g = ease(f, 8, 16); const out = interpolate(f, [end - 6, end], [0, 1], { ...clamp, easing: E_OUT });
   const tiles = []; const drift = f * 1.2;
-  for (let r = -1; r < 9; r++) for (let k = -1; k < 6; k++) { const x = k * 230 + ((r % 2) * 115) - (drift % 230), y = r * 250 + 40;
+  for (let r = -1; r < 6; r++) for (let k = -1; k < 4; k++) { const x = k * 380 + 40 - (drift % 380), y = r * 400 + 60;
     const q = ease(f, 6 + ((r * 7 + k * 3) % 9), 10);
-    tiles.push(<div key={`${r}_${k}`} style={{ position: "absolute", left: x, top: y, width: 180, height: 200, borderRadius: 28, background: "#C9C9C9", opacity: q * 0.9, transform: `scale(${0.7 + 0.3 * q})` }} />); }
-  const cw = 160 + 520 * g, chh = cw * 1.12;
-  return (<AbsoluteFill style={{ background: "#DEDEDE", opacity: 1 - out, filter: out > 0.01 ? `blur(${out * 12}px)` : undefined }}>
+    tiles.push(<div key={`${r}_${k}`} style={{ position: "absolute", left: x, top: y, width: 300, height: 320, borderRadius: 44, background: "#D3D3D3", opacity: q * 0.9, transform: `scale(${0.7 + 0.3 * q})` }} />); }
+  const cw = 120 + 330 * g, chh = cw * 0.9;
+  return (<AbsoluteFill style={{ background: "#E8E8E8", opacity: 1 - out, filter: out > 0.01 ? `blur(${out * 12}px)` : undefined }}>
     {tiles}
     {sh < 1 || f < 12 ? <div style={{ position: "absolute", left: W * 0.5 * sh * 0.62, top: H * 0.5 * sh * 0.72, width: W * (1 - 0.62 * sh), height: H * (1 - 0.72 * sh), borderRadius: 80 * sh, overflow: "hidden",
       opacity: 1 - interpolate(f, [7, 13], [0, 1], clamp), boxShadow: `0 0 ${60 * sh}px ${30 * sh}px rgba(255,255,255,.9)`, filter: `blur(${sh * 6}px) brightness(${1 + sh * 0.6})` }}>
@@ -176,20 +178,17 @@ const CardScene: React.FC = () => {
       boxShadow: "0 0 0 3px #111, 0 30px 70px rgba(0,0,0,.35)", opacity: Math.min(1, g * 3) }}>
       <Video src={staticFile(c.src)} trimBefore={0} playbackRate={0.68} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.05 + 0.08 * (f / end)})` }} />
       <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "38%", background: "linear-gradient(180deg, rgba(10,40,34,0), rgba(10,40,34,.92) 60%)" }} />
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 26 * g, textAlign: "center", color: "white", transform: `scale(${cw / 680})`, transformOrigin: "50% 100%" }}>
-        <div style={{ fontFamily: "IT", fontWeight: 700, fontSize: 70, letterSpacing: "-0.04em", ...softIn(f, L(c.lab[1]), 8) }}>{c.lab[0]}</div>
-        <div style={{ fontFamily: "IN", fontWeight: 500, fontSize: 34, marginTop: -2, ...softIn(f, L(c.sub[1]), 6) }}>{c.sub[0]}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 26 * g, textAlign: "center", color: "white", transform: `scale(${cw / 680 * 1.0})`, transformOrigin: "50% 100%" }}>
+        <div style={{ fontFamily: "IT", fontWeight: 700, fontSize: 96, letterSpacing: "-0.04em", ...softIn(f, L(c.lab[1]), 8) }}>{c.lab[0]}</div>
+        <div style={{ fontFamily: "IN", fontWeight: 500, fontSize: 46, marginTop: -2, ...softIn(f, L(c.sub[1]), 6) }}>{c.sub[0]}</div>
       </div>
-    </div>
-    <div style={{ position: "absolute", top: 1330, width: W, textAlign: "center", color: "#111" }}>
-      <div style={{ fontFamily: "IN", fontWeight: 600, fontSize: 50, letterSpacing: "-0.03em" }}>{c.top.map((w: WT, i: number) => { const q = ease(f, L(w[1]), 6); return <span key={i} style={{ display: "inline-block", marginRight: 14, opacity: q, transform: `translateY(${(1 - q) * 12}px)` }}>{w[0]}</span>; })}</div>
     </div>
   </AbsoluteFill>);
 };
 
 const Avatar: React.FC = () => {
   const { f } = useT(); const q = ease(f, 0, 12);
-  return (<div style={{ position: "absolute", top: 1430, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${0.85 + 0.15 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>
+  return (<div style={{ position: "absolute", top: 1220, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${0.85 + 0.15 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>
     <div style={{ width: 170, height: 170, borderRadius: "50%", padding: 6, background: "conic-gradient(#F9B90F, #E8263C, #B832C9, #F9B90F)", transform: `rotate(${f * 0.6}deg)` }}>
       <Img src={staticFile("avatar.jpg")} style={{ width: 158, height: 158, borderRadius: "50%", border: "5px solid white", transform: `rotate(${-f * 0.6}deg)` }} /></div>
     <div style={{ marginTop: -16, background: "white", borderRadius: 22, padding: "4px 16px 6px", fontFamily: "IN", fontWeight: 700, fontSize: 26, color: "#111", boxShadow: "0 6px 16px rgba(0,0,0,.3)" }}>@uysot</div></div>);
@@ -200,10 +199,11 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
+    <AbsoluteFill style={{ pointerEvents: "none", background: "radial-gradient(ellipse 78% 62% at 50% 44%, rgba(0,0,0,0) 45%, rgba(0,0,0,.62) 100%), linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(0,0,0,.5) 100%)" }} />
     <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>
     <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>
     <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>
-    {d.groups.map((g, i) => <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>)}
+    {d.groups.map((g0, i) => { const g = g0.k === "sub" ? { ...g0, side: d.groups.filter((x: any, j: number) => j < i && x.k === "sub").length % 2 === 1 } : g0; return <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>; })}
     <Sequence name="Avatar" from={F(d.avatar)} layout="none"><Avatar /></Sequence>
     <Audio src={staticFile("audio_r3.wav")} />
   </AbsoluteFill>);
