@@ -93,7 +93,7 @@ const BigScene: React.FC<{ s: Sc }> = ({ s }) => {
 };
 
 // yupqa ulkan raqam + «sarlavha» va so'zma-so'z tavsif
-const ListScene: React.FC<{ s: Sc }> = ({ s }) => {
+export const ListScene: React.FC<{ s: Sc }> = ({ s }) => {
   const { f, fps } = useT(); const loc = s.at! - s.s;
   const p = fadeIn(f, 9);
   const words = s.desc!.split(" ");
@@ -153,7 +153,7 @@ const City: React.FC = () => {
     <rect x={640} y={300} width={16} height={520} fill="#4B2227" /><rect x={622} y={430} width={52} height={40} fill="#4B2227" />
     <rect x={646} y={170} width={4} height={140} fill="#4B2227" /></g>);
 };
-const SerifScene: React.FC<{ s: Sc }> = ({ s }) => {
+export const SerifScene: React.FC<{ s: Sc }> = ({ s }) => {
   const { f, fps, t } = useT(); const T = s.s + t;
   const pts = [[0, 1500], [150, 1180], [260, 1330], [420, 1000], [520, 1150], [680, 760], [780, 950], [960, 470], [1080, 600]];
   const prog = interpolate(f, [0, (s.e - s.s - 0.6) * fps], [0.15, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
