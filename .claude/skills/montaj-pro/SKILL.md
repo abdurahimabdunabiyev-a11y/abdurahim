@@ -25,6 +25,8 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 
 - 1:1 nusxa so'ralganda: AVVAL referens va o'zingnikini bir xil daqiqalarda yonma-yon kadr qilib solishtir (cmp/side.jpg) va farqlar ro'yxatini tuz. Ref3 v3'da topilgan farqlar: rang (referens qorong'i kino: brightness .8 contrast 1.14 saturate .82 sepia .1 + vinyetka), kichik yozuv bosh YONIDA chapga tekis (left 668, top 640, 50 px) va ko'krakda navbatma-navbat, uzun ibora B-rollda Medium 96 px (qisqa so'z Bold ≤205), pul 6 ta katta xira kupyura, kartochka kichik (~450 px) va kataklar katta (300 px).
 
+- 2026-12-27: foydalanuvchi o'zi yaxshi deb bilgan Uysot videosi — instagram.com/reel/DhSuCDEsuGW (qavatlar haqida). Uslubi: tabiiy rang (grade yo'q), hamma joyda bitta yozuv: katta qalin Inter Bold (≤124 px, kichik harf) + ostida Inter Regular 44 px qator, so'zlar xiralikdan 4 kadrda aniqlashadi; B-roll ko'p, to'liq ekran; oxirida izoh qutisi (yozilayotgan matn) + shisha karta (logo, "Yuborish"→"Yuborildi ✓", "Obuna bo'lish"). Uysot Ref3 v4'da: uchadigan pul olib tashlandi, yaqin-uzoq zoom QO'SHILMAYDI (spiker qimirlamaydi, B-roll faqat 4% sekin surilish).
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.
