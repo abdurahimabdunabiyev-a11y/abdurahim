@@ -1,0 +1,41 @@
+---
+name: montaj-pro
+description: Kameraga gapiradigan (talking-head) Reels/target videoni to'liq tsikl bilan montaj qilish — qayta aytilgan gaplarni avtomatik topib kesish (takror.py), yuzni topib yozuvni yuzga tushirmaslik (yuz.py, MediaPipe lokal), ritm/ushlab turish qoidalari, va tayyor videoni bitta buyruq bilan tekshirish (tekshir.py: LUFS, qora kadr, silliqlik, harakat, yozuv joyi). Har qanday "montaj qil", xom video, "montajni yaxshila/kuchaytir" so'rovida ref-montaj va silliq-montaj bilan BIRGA ishlat.
+---
+
+# Montaj pro — to'liq tsikl
+
+Bu skill IT Reelsmaker plaginining asosiy imkoniyatlarini lokal qiladi (plagin o'rnatilmagan bo'lsa ham ishlaydi).
+Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan raqamlarni ayt.
+
+## 0. Foydalanuvchi didi (tarix — takrorlama)
+- Uysot "Ijara yoki uy?" (2026-12): v1 Valixonov uslubi, v2 referens Dgc5s0stUIF, v3/v4 ko'p B-roll + grafikalar + rangli qutilar —
+  hammasi RAD: "did yo'q, plavnilik yo'q, textlar yuzga chiqib qolgan, arzon ko'rinadi"; stok B-roll, grafik sahnalar, rangli qutilar yoqmadi.
+- Shundan keyin tanlangan yo'nalish: **toza, minimal** (v5): faqat spiker, silliq kamera, 2–4 so'zli iboralar bilan oq Montserrat subtitr, yuzdan pastda.
+- Qoida: avval eng sodda, toza versiya. Effektni faqat foydalanuvchi so'rasa qo'sh. "Ko'p narsa" = "arzon".
+- Kesish: "suxoy kadr" — takror/qayta boshlangan gaplar 100% kesilishi shart (foydalanuvchi buni ikki marta tanqid qilgan).
+
+## 1. Tsikl
+1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
+   Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.
+2. **Takrorlarni top:** `python3 scripts/takror.py chunks.txt` — "KES" qatorlari xato dubllar, "QOLADIGAN" — oxirgi to'g'ri dubl.
+   Ssenariy (PDF) bo'lsa, tartibni ssenariy bo'yicha tekshir: hook → asosiy qism → CTA; ikkinchi hook dubli alohida A/B variant.
+3. **SEGS** — qoladigan bo'laklar (0.06 s zaxira), so'zlar orasida 0.05–0.15 s havo.
+4. **Yuz:** `python3 scripts/yuz.py speaker.mp4 --fps 1` → "yozuv top >= N". Kamera zoom'i bo'lsa N ni zoom bilan qayta hisobla
+   (origin 50% 28%: y' = 538 + (y−538)·zoom). Yozuv hech qachon yuzga tushmaydi; pastdan 300 px bo'sh.
+5. **Montaj** — Remotion, `silliq-montaj/shablon/Silliq.tsx` bilan (cameraZoom, softIn/softOut, SmoothScene).
+6. **Tekshir:** `python3 scripts/tekshir.py out.mp4 --caption-top N` — hammasi OK bo'lmaguncha yuborma.
+
+## 2. Ritm va ushlab turish (Reels)
+- 0–1.5 s: hook gapi + harakat (kamera kirishi). Birinchi kadrda salomlashish, bo'sh pauza yo'q.
+- Har 2–4 s da ko'rinish o'zgaradi: kesim, kamera yaqinlashishi yoki (kam) kadr. Minimal uslubda — kamera yaqinlashishi bilan.
+- Raqam/urg'u gapida sekin yaqinlashish (+12–16%, 0.6 s), keyin yumshoq qaytish.
+- Subtitr: 2–4 so'zli ibora birdan, 6 kadr fade+blur kirish, 4 kadr chiqish; kalit so'z faqat qalinroq (rang emas). Qatorda ≤ 22 belgi.
+- CTA oxirgi 3–5 s: bitta aniq harakat (izoh yoki ulashish). Ovoz pasaymaydi.
+- Ovoz: −14 LUFS, peak ≤ −1 dBFS. SFX deyarli yo'q (minimalda 2–4 ta juda past whoosh). Musiqa faqat so'ralsa.
+
+## 3. Fayllar
+- `scripts/takror.py` — takror/dubl topish
+- `scripts/yuz.py` — yuz qutisi va xavfsiz yozuv joyi (model: `~/montaj-models/blaze_face_short_range.tflite`, `pip install mediapipe`)
+- `scripts/tekshir.py` — yakuniy tekshiruv (LUFS, qora kadr, silliq.py, motion.py, yuz)
+- Namuna: `montaj/uysot_ijara/` (V5.tsx, build5.py — minimal; V4/V3 — rad etilgan variantlar)
