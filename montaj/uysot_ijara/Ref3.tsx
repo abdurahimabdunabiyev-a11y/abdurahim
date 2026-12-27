@@ -210,6 +210,20 @@ const Animated: React.FC<{ g: any; top: number }> = ({ g, top }) => {
     {small.length ? <Drop ws={small} s={g.s} size={44} red={g.red} style={{ marginTop: 4 }} /> : null}</div>;
 };
 
+// DhVfxJnooy9 hook: oq karta, qizil katta + qora qator, darz chiziqlar, o'ngda bino kadri
+const HookCard: React.FC = () => {
+  const { f, fps } = useT(); const q = ease(f, 0, 7); const out = 1 - ease(f, 3.75 * fps, 6);
+  const cracks = [[430,120,0,40],[430,120,180,0],[430,120,90,250],[430,120,300,250],[430,120,620,0],[430,120,560,250],[430,120,860,70],[430,120,760,250]];
+  return <div style={{ position: "absolute", top: 1180, left: 95, width: 890, height: 250, opacity: q * out, transform: `scale(${0.92 + 0.08 * q})`, filter: q < 0.98 ? `blur(${(1 - q) * 8}px)` : undefined }}>
+    <div style={{ position: "absolute", inset: 0, background: "#F4F4F2", borderRadius: 14, boxShadow: "0 10px 40px rgba(0,0,0,.45)", overflow: "hidden" }}>
+      <svg width={890} height={250} style={{ position: "absolute", inset: 0 }}>{cracks.map((c, i) => <polyline key={i} points={`${c[0]},${c[1]} ${(c[0] + c[2]) / 2 + (i % 2 ? 14 : -12)},${(c[1] + c[3]) / 2 + (i % 3 ? 9 : -7)} ${c[2]},${c[3]}`} fill="none" stroke="rgba(30,30,30,.55)" strokeWidth={1.6} />)}</svg>
+    </div>
+    <Img src={staticFile("hook_bld.jpg")} style={{ position: "absolute", right: -18, top: -12, width: 140, height: 274, objectFit: "cover", filter: "grayscale(1) contrast(1.1)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 20%)" }} />
+    <div style={{ position: "absolute", left: 40, top: 22, fontFamily: "IT", fontWeight: 900, fontSize: 100, lineHeight: 1, letterSpacing: "-0.03em", color: "#E31E2D", whiteSpace: "nowrap" }}>10 YILDAN KEYIN</div>
+    <div style={{ position: "absolute", left: 42, top: 140, fontFamily: "IT", fontWeight: 900, fontSize: 72, lineHeight: 1, letterSpacing: "-0.03em", color: "#111", whiteSpace: "nowrap" }}>HAM IJARADAMISIZ?</div>
+  </div>;
+};
+
 const Group: React.FC<{ g: any }> = ({ g }) => {
   const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 4);
   if (g.k === "odo") return <Odo g={g} />;
@@ -302,7 +316,7 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
-    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></Sequence>
+    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><AbsoluteFill style={{ filter: "grayscale(1) contrast(1.08)" }}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></AbsoluteFill><HookCard /></Sequence>
     {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
     {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}

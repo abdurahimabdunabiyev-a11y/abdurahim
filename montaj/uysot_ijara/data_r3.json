@@ -144,23 +144,6 @@
  ],
  "groups": [
   {
-   "k": "key",
-   "s": 0.1,
-   "e": 4.05,
-   "pre": [
-    [
-     "10 yildan keyin ham",
-     0.2
-    ]
-   ],
-   "big": [
-    "ijaradamisiz?",
-    0.75
-   ],
-   "a": "rise",
-   "top": 1330
-  },
-  {
    "k": "sub",
    "s": 4.05,
    "e": 5.28,
