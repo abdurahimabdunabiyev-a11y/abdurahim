@@ -15,6 +15,9 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 - Qoida: avval eng sodda, toza versiya. Effektni faqat foydalanuvchi so'rasa qo'sh. "Ko'p narsa" = "arzon".
 - Kesish: "suxoy kadr" — takror/qayta boshlangan gaplar 100% kesilishi shart (foydalanuvchi buni ikki marta tanqid qilgan).
 
+- 2026-12-27: 3 paket (montaj/uysot_ijara/Pro.tsx, build_pro.py) — har paket bitta referensdan; virtual 2-kamera (keng 1.0 / yaqin 1.24–1.3, kesimda 0.42 s silliq zoom), push/whip o'tishlar, Ken Burns, Mixkit'dan qiziqroq kadrlar (pul mashinasi, kechki shahar dron, qurilish timelapse, kalit, ko'chish). Natijani kutyapmiz.
+- yuz.py B-rolldagi portretlarni ham yuz deb oladi (dollar kupyurasidagi Franklin!) — faqat spiker videosida (speaker.mp4) o'lcha.
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.
