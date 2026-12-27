@@ -1,0 +1,297 @@
+{
+ "total": 44.93,
+ "cuts": [
+  0,
+  4.1,
+  5.28,
+  11.75,
+  16.64,
+  18.27,
+  24.15,
+  30.73,
+  32.99,
+  34.87,
+  36.73,
+  39.82
+ ],
+ "ph": [
+  {
+   "s": 0.95,
+   "e": 1.44,
+   "t": "*10 yildan keyin* ham"
+  },
+  {
+   "s": 1.44,
+   "e": 2.2,
+   "t": "ijarada yashashni"
+  },
+  {
+   "s": 2.2,
+   "e": 2.98,
+   "t": "xohlamasangiz,"
+  },
+  {
+   "s": 2.98,
+   "e": 3.46,
+   "t": "bu videoni"
+  },
+  {
+   "s": 3.46,
+   "e": 4.05,
+   "t": "*oxirigacha* ko‘ring"
+  },
+  {
+   "s": 4.05,
+   "e": 4.65,
+   "t": "keling, birga"
+  },
+  {
+   "s": 4.65,
+   "e": 5.37,
+   "t": "*hisoblaymiz*"
+  },
+  {
+   "s": 5.37,
+   "e": 6.67,
+   "t": "oyiga *800 dollardan*"
+  },
+  {
+   "s": 6.67,
+   "e": 7.79,
+   "t": "ijaraga pul to‘laysiz"
+  },
+  {
+   "s": 7.79,
+   "e": 8.21,
+   "t": "bir yilda"
+  },
+  {
+   "s": 8.21,
+   "e": 9.47,
+   "t": "*9 600 dollar*"
+  },
+  {
+   "s": 9.47,
+   "e": 10.15,
+   "t": "10 yilda esa"
+  },
+  {
+   "s": 10.15,
+   "e": 10.47,
+   "t": "bu pul"
+  },
+  {
+   "s": 10.47,
+   "e": 11.83,
+   "t": "*96 000 dollar* degani"
+  },
+  {
+   "s": 11.83,
+   "e": 12.69,
+   "t": "huddi shu pulga"
+  },
+  {
+   "s": 12.69,
+   "e": 13.77,
+   "t": "Toshkentdan *bitta uy*"
+  },
+  {
+   "s": 13.77,
+   "e": 14.63,
+   "t": "olsangiz bo‘ladi"
+  },
+  {
+   "s": 14.63,
+   "e": 15.63,
+   "t": "lekin ijaraga"
+  },
+  {
+   "s": 15.63,
+   "e": 16.68,
+   "t": "to‘lagan pulingizdan"
+  },
+  {
+   "s": 16.68,
+   "e": 17.42,
+   "t": "*bitta g‘isht* ham"
+  },
+  {
+   "s": 17.42,
+   "e": 18.35,
+   "t": "sizniki bo‘lmaydi"
+  },
+  {
+   "s": 18.35,
+   "e": 19.4,
+   "t": "to‘g‘ri, shuncha pulni"
+  },
+  {
+   "s": 19.4,
+   "e": 20.1,
+   "t": "bittada berish"
+  },
+  {
+   "s": 20.1,
+   "e": 20.78,
+   "t": "*juda qiyin*"
+  },
+  {
+   "s": 20.78,
+   "e": 21.32,
+   "t": "shuning uchun"
+  },
+  {
+   "s": 21.32,
+   "e": 21.92,
+   "t": "ko‘p quruvchilar"
+  },
+  {
+   "s": 21.92,
+   "e": 22.74,
+   "t": "odamlarni o‘ylab"
+  },
+  {
+   "s": 22.74,
+   "e": 23.7,
+   "t": "*bo‘lib to‘lashga*"
+  },
+  {
+   "s": 23.7,
+   "e": 24.38,
+   "t": "berishyapti"
+  },
+  {
+   "s": 24.38,
+   "e": 25.3,
+   "t": "oson emas,"
+  },
+  {
+   "s": 25.3,
+   "e": 26.1,
+   "t": "boshida qiyin"
+  },
+  {
+   "s": 26.1,
+   "e": 27.14,
+   "t": "lekin bir *o‘ylab ko‘ring*"
+  },
+  {
+   "s": 27.14,
+   "e": 27.66,
+   "t": "*10 yildan keyin*"
+  },
+  {
+   "s": 27.66,
+   "e": 28.9,
+   "t": "ijarada turgan odam"
+  },
+  {
+   "s": 28.9,
+   "e": 29.66,
+   "t": "*yana ijarada*"
+  },
+  {
+   "s": 29.66,
+   "e": 30.86,
+   "t": "va o‘z uyi bo‘lmaydi"
+  },
+  {
+   "s": 30.86,
+   "e": 31.6,
+   "t": "bo‘lib to‘lab"
+  },
+  {
+   "s": 31.6,
+   "e": 32.52,
+   "t": "uy olgan odam esa"
+  },
+  {
+   "s": 32.52,
+   "e": 33.15,
+   "t": "*o‘z uyida*"
+  },
+  {
+   "s": 33.15,
+   "e": 33.87,
+   "t": "uy narxlari"
+  },
+  {
+   "s": 33.87,
+   "e": 34.95,
+   "t": "kundan-kunga *oshyapti*"
+  },
+  {
+   "s": 34.95,
+   "e": 36.38,
+   "t": "ijaraga bergan pulingiz"
+  },
+  {
+   "s": 36.38,
+   "e": 36.8,
+   "t": "*ketadi*"
+  },
+  {
+   "s": 36.8,
+   "e": 38.34,
+   "t": "o‘z uyingizga bergan pulingiz"
+  },
+  {
+   "s": 38.34,
+   "e": 38.76,
+   "t": "o‘zingizga"
+  },
+  {
+   "s": 38.76,
+   "e": 39.95,
+   "t": "*investitsiya* bo‘ladi"
+  },
+  {
+   "s": 39.95,
+   "e": 41.0,
+   "t": "siz nima deysiz?"
+  },
+  {
+   "s": 41.0,
+   "e": 41.58,
+   "t": "o‘z fikringizni"
+  },
+  {
+   "s": 41.58,
+   "e": 42.7,
+   "t": "*izohlarda* yozib qoldiring"
+  },
+  {
+   "s": 42.7,
+   "e": 43.28,
+   "t": "va bu videoni"
+  },
+  {
+   "s": 43.28,
+   "e": 44.16,
+   "t": "ijarada turadigan"
+  },
+  {
+   "s": 44.16,
+   "e": 44.83,
+   "t": "tanishingizga *jo‘nating*"
+  }
+ ],
+ "punch": [
+  [
+   8.1,
+   11.7
+  ],
+  [
+   16.6,
+   18.2
+  ],
+  [
+   28.8,
+   30.7
+  ],
+  [
+   38.6,
+   39.8
+  ]
+ ]
+}
