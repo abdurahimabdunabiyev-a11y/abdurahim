@@ -29,6 +29,8 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 
 - 2026-12-27: DhVfxJnooy9 yozuv animatsiyalari (30 fps o'lchangan, Ref3.tsx `Animated`): drop — so'zlar tepadan 26 px xiralik bilan tushadi, kulrangdan oqqa; scramble — harflar aralash tartibda kontur→oq (~9 kadr); slide — "QO'SHTIRNOQLI" so'z o'ngdan 160 px harakat xiraligi bilan; rise — katta so'z pastdan 0.45→1 o'sadi + qizil xira chiziq + 4 sariq burchak nuqta; stack — so'zlar ustma-ust o'ngdan kiradi; cascade — so'zlar zinapoya bo'lib chap-tepadan tushadi. Foydalanuvchi yangi qo'pol montajni isxodnik kanalga tashlaydi (IMG_9554) — B-roll'ni undan kes.
 
+- 2026-12-27: DhC-7nWICX1 uslubi (foydalanuvchi "1:1 qil"): yozuv 2–3 qavat — tepada kichik Inter 500 44px, o'rtada katta Inter 700 ≤136px (−0.05em), pastda kichik 40px; har so'z JOYIDA 6 kadrda xira-kulrangdan oqqa (blur 12→0), siljimaydi. Hook — oq karta (radius 26), qora kichik UPPERCASE + yashil (#7E9B69) katta UPPERCASE. Yashil raqamli doira (oq ramka, pop 0.2→1.08→1), oq yorliq quti chapdan harakat xiraligi bilan, neon yashil o'sish chizig'i, uy belgisi pop, ramkali kichik video karta (3 nuqta) + punktir strelka, yer/uchastka ustiga oq chiziq chiziladi. Kod: montaj/uysot_ijara/Ref3.tsx `Dhc`.
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.

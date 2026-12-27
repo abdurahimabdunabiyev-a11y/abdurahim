@@ -23,7 +23,7 @@ const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig
 const SH = "0 3px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)";
 const FLASH = ["#FF7BA9", "#DDF56B"];
 
-const camAt = (_t: number) => 1;
+const camAt = (t: number) => { let i = 0; d.cam.forEach((k, j) => { if (t >= k[0]) i = j; }); return i % 2 ? 1.18 : 1.0; };
 const camAtOld = (t: number) => {
   const K = d.cam; let i = 0; K.forEach((k, j) => { if (t >= k[0]) i = j; });
   const [t0, z0] = K[i]; const prev = i > 0 ? K[i - 1][1] + 0.03 : 1.1; const nxt = K[i + 1]?.[0] ?? d.total;
@@ -223,8 +223,83 @@ export const HookCard: React.FC = () => {
   </div>;
 };
 
+// ===== DhC-7nWICX1 uslubi (30 fps'da o'lchangan) =====
+const SAGE = "#7E9B69";
+const DW: React.FC<{ w: WT; s: number; style?: React.CSSProperties }> = ({ w, s, style }) => {
+  const { f, fps } = useT(); const q = ease(f, (w[1] - s) * fps, 6); const g = Math.round(170 + 85 * q);
+  return <span style={{ display: "inline-block", whiteSpace: "pre", marginRight: "0.24em", opacity: q, color: `rgb(${g},${g},${g})`, filter: q < 0.99 ? `blur(${(1 - q) * 12}px)` : undefined, ...style }}>{w[0]}</span>;
+};
+const Circle: React.FC<{ n: string; L: number; x: number; y: number }> = ({ n, L, x, y }) => {
+  const { f } = useT(); const a = ease(f, L, 5); const sc = interpolate(f - L, [0, 5, 9], [0.2, 1.08, 1], clamp);
+  return <div style={{ position: "absolute", left: x - 85, top: y, width: 170, height: 170, borderRadius: "50%", background: SAGE, border: "5px solid rgba(255,255,255,.9)", boxShadow: "0 6px 22px rgba(0,0,0,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "IN", fontWeight: 700, fontSize: n.length > 1 ? 86 : 104, color: "white", letterSpacing: "-0.04em", opacity: a, transform: `scale(${sc})`, filter: a < 0.99 ? `blur(${(1 - a) * 8}px)` : undefined }}>{n}</div>;
+};
+const House: React.FC<{ L: number }> = ({ L }) => {
+  const { f } = useT(); const a = ease(f, L, 5); const sc = interpolate(f - L, [0, 6, 10], [0.1, 1.12, 1], clamp);
+  return <svg width={220} height={210} viewBox="0 0 110 105" style={{ position: "absolute", left: 760, top: 760, opacity: a, transform: `scale(${sc})`, filter: `drop-shadow(0 6px 14px rgba(0,0,0,.35))` }}>
+    <rect x="70" y="8" width="11" height="22" fill="#C0392B" /><rect x="18" y="45" width="74" height="52" fill="#F3E3C7" />
+    <polygon points="8,50 55,10 102,50 94,55 55,22 16,55" fill="#D63A2F" stroke="#8E2018" strokeWidth="2" />
+    <rect x="46" y="66" width="18" height="31" fill="#A0522D" /><rect x="25" y="60" width="15" height="14" fill="#9BE07A" stroke="#555" strokeWidth="1.5" /><rect x="70" y="60" width="15" height="14" fill="#9BE07A" stroke="#555" strokeWidth="1.5" />
+    <circle cx="14" cy="95" r="9" fill="#8BC86B" /><circle cx="97" cy="95" r="9" fill="#8BC86B" /></svg>;
+};
+const Chart: React.FC<{ L: number; y: number }> = ({ L, y }) => {
+  const { f } = useT(); const p = ease(f, L, 16); const pts = "40,250 160,210 230,235 330,140 400,175 500,90 560,120 680,20";
+  return <svg width={720} height={280} style={{ position: "absolute", left: 180, top: y, overflow: "visible" }}>
+    <polyline points={pts} fill="none" stroke="#3BFF6E" strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} style={{ filter: "drop-shadow(0 0 10px #3BFF6E) drop-shadow(0 0 22px rgba(59,255,110,.6))" }} />
+    <polygon points="680,20 650,26 672,48" fill="#3BFF6E" opacity={p > 0.97 ? 1 : 0} /></svg>;
+};
+const Plot: React.FC<{ L: number }> = ({ L }) => {
+  const { f } = useT(); const p = ease(f, L, 14);
+  return <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><polygon points="300,1180 780,1180 960,1700 120,1700" fill="rgba(255,255,255,.06)" stroke="white" strokeWidth={7} pathLength={1} strokeDasharray="1" strokeDashoffset={1 - p} strokeLinejoin="round" style={{ filter: "drop-shadow(0 2px 6px rgba(0,0,0,.4))" }} /></svg>;
+};
+const MiniCard: React.FC<{ src: string; L: number }> = ({ src, L }) => {
+  const { f } = useT(); const a = ease(f, L, 8); const ar = ease(f, L + 4, 12);
+  return <>
+    <svg width={260} height={260} style={{ position: "absolute", left: 560, top: 1150, overflow: "visible" }}><path d="M 20 10 C 120 40, 200 60, 150 120 C 100 180, 40 150, 80 110 C 120 70, 180 150, 120 230" fill="none" stroke="white" strokeWidth={4} strokeDasharray="10 9" pathLength={300} strokeDashoffset={0} opacity={ar} style={{ clipPath: `inset(0 0 ${(1 - ar) * 100}% 0)` }} /></svg>
+    <div style={{ position: "absolute", left: 250, top: 1400, width: 520, height: 420, borderRadius: 26, background: "#F6F3E6", padding: "44px 16px 16px", boxShadow: "0 16px 40px rgba(0,0,0,.4)", opacity: a, transform: `translateY(${(1 - a) * 90}px) scale(${0.9 + 0.1 * a})`, filter: a < 0.99 ? `blur(${(1 - a) * 8}px)` : undefined }}>
+      {["#222", "#F2B01E", "#E0362C"].map((c, i) => <div key={i} style={{ position: "absolute", top: 16, left: 20 + i * 26, width: 15, height: 15, borderRadius: "50%", background: c }} />)}
+      <div style={{ width: "100%", height: "100%", borderRadius: 14, overflow: "hidden" }}><Video src={staticFile(src)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div>
+    </div></>;
+};
+const LabelBox: React.FC<{ g: any }> = ({ g }) => {
+  const { f, fps } = useT(); const a = ease(f, (g.l1[1] - g.s) * fps, 8); const b = ease(f, (g.l2[1] - g.s) * fps, 6);
+  return <div style={{ position: "absolute", top: 1000, width: W, display: "flex", justifyContent: "center" }}>
+    <div style={{ background: "rgba(250,249,244,.97)", borderRadius: 18, padding: "18px 30px 20px", boxShadow: "0 10px 30px rgba(0,0,0,.3)", opacity: Math.min(1, a * 1.5), transform: `translateX(${(1 - a) * -140}px) scaleX(${0.75 + 0.25 * a})`, filter: a < 0.98 ? `blur(${(1 - a) * 16}px)` : undefined }}>
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 56, color: "#111", letterSpacing: "-0.04em", lineHeight: 1.1, whiteSpace: "nowrap" }}>{g.l1[0]}</div>
+      <div style={{ fontFamily: "IN", fontWeight: 400, fontSize: 44, color: "#333", letterSpacing: "-0.03em", lineHeight: 1.2, whiteSpace: "nowrap", opacity: 0.3 + 0.7 * b, filter: b < 0.99 ? `blur(${(1 - b) * 8}px)` : undefined }}>{g.l2[0]}</div>
+    </div></div>;
+};
+const HookBox: React.FC = () => {
+  const { f, fps } = useT(); const a = ease(f, 0, 7); const out = 1 - ease(f, 3.8 * fps, 5);
+  return <div style={{ position: "absolute", top: 1230, width: W, display: "flex", justifyContent: "center", opacity: a * out }}>
+    <div style={{ background: "#FBFBF8", borderRadius: 26, padding: "18px 40px 20px", boxShadow: "0 12px 34px rgba(0,0,0,.35)", textAlign: "center", transform: `scale(${0.9 + 0.1 * a})`, filter: a < 0.99 ? `blur(${(1 - a) * 8}px)` : undefined }}>
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 50, color: "#1A1A1A", letterSpacing: "-0.035em", lineHeight: 1.05 }}>10 YILDAN KEYIN HAM</div>
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 108, color: SAGE, letterSpacing: "-0.05em", lineHeight: 0.98 }}>IJARADAMISIZ?</div>
+    </div></div>;
+};
+const Dhc: React.FC<{ g: any }> = ({ g }) => {
+  const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 3);
+  if (g.x === "hook") return <HookBox />;
+  if (g.x === "label") return <div style={o}><LabelBox g={g} /></div>;
+  const bigTxt = g.big.map((w: WT) => w[0]).join(" "); const fs = Math.min(136, Math.floor(1750 / Math.max(5, bigTxt.length)));
+  const top = g.br ? 860 : (g.circle ? 1110 : 1030);
+  const sh = { textShadow: "0 2px 14px rgba(0,0,0,.35)" };
+  return <>
+    {g.plot ? <Plot L={(g.plot - g.s) * fps} /> : null}
+    {g.chart ? <Chart L={(g.chart - g.s) * fps} y={top - 90} /> : null}
+    <div style={{ position: "absolute", top, width: W, textAlign: "center", ...sh, ...o }}>
+      {g.top.length ? <div style={{ fontFamily: "IN", fontWeight: 500, fontSize: 44, letterSpacing: "-0.03em", lineHeight: 1.1 }}>{g.top.map((w: WT, i: number) => <DW key={i} w={w} s={g.s} />)}</div> : null}
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: fs, letterSpacing: "-0.05em", lineHeight: 1.0, marginTop: 2 }}>{g.big.map((w: WT, i: number) => <DW key={i} w={w} s={g.s} style={{ marginRight: "0.2em" }} />)}</div>
+      {g.bot.length ? <div style={{ fontFamily: "IN", fontWeight: 500, fontSize: 40, letterSpacing: "-0.03em", lineHeight: 1.15, marginTop: 6 }}>{g.bot.map((w: WT, i: number) => <DW key={i} w={w} s={g.s} />)}</div> : null}
+    </div>
+    {g.circle ? <div style={o}><Circle n={g.circle[0]} L={(g.circle[1] - g.s) * fps} x={W / 2} y={top - 200} /></div> : null}
+    {g.house ? <div style={o}><House L={(g.house - g.s) * fps} /></div> : null}
+    {g.card ? <div style={o}><MiniCard src={g.card[0]} L={(g.card[1] - g.s) * fps} /></div> : null}
+  </>;
+};
+
 const Group: React.FC<{ g: any }> = ({ g }) => {
   const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 4);
+  if (g.k === "dhc") return <Dhc g={g} />;
   if (g.k === "odo") return <Odo g={g} />;
   if (g.k === "count") return <Count g={g} />;
   if (g.k === "pill") { let cur = g.w[0]; g.w.forEach((w: WT) => { if (g.s + f / fps >= w[1]) cur = w; }); const L = (cur[1] - g.s) * fps; const q = ease(f, L, 5);
@@ -315,7 +390,7 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
-    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><AbsoluteFill style={{ filter: "grayscale(1) contrast(1.08)" }}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></AbsoluteFill><HookCard /></Sequence>
+    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></Sequence>
     {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
     {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}
