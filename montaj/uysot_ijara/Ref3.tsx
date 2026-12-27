@@ -279,16 +279,16 @@ const HookBox: React.FC = () => {
 const Btn: React.FC<{ L: number; press: number; a: string; b: string; icon?: React.ReactNode; dark?: boolean }> = ({ L, press, a, b, icon, dark }) => {
   const { f } = useT(); const q = interpolate(f, [L, L + 12], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) });
   const pr = interpolate(f, [press, press + 4, press + 10], [1, 0.9, 1], clamp); const done = f >= press + 4;
-  return <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "18px 34px", borderRadius: 999, background: done ? "#4AA287" : (dark ? "#4AA287" : "white"), color: done || dark ? "white" : "#111", fontFamily: "IN", fontWeight: 700, fontSize: 40, letterSpacing: "-0.03em", boxShadow: "0 10px 28px rgba(0,0,0,.28)", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${pr})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined, whiteSpace: "nowrap" }}>{icon}{done ? b : a}</div>;
+  return <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "13px 28px", borderRadius: 999, background: done ? "#4AA287" : (dark ? "#4AA287" : "white"), color: done || dark ? "white" : "#111", fontFamily: "IN", fontWeight: 700, fontSize: 34, letterSpacing: "-0.03em", boxShadow: "0 10px 28px rgba(0,0,0,.28)", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${pr})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined, whiteSpace: "nowrap" }}>{icon}{done ? b : a}</div>;
 };
-const Plane = ({ c }: { c: string }) => <svg width={40} height={40} viewBox="0 0 24 24"><path d="M22 3 L2 10.5 L9.5 13.5 L12.5 21 Z M9.5 13.5 L22 3" fill="none" stroke={c} strokeWidth={2.2} strokeLinejoin="round" /></svg>;
+const Plane = ({ c }: { c: string }) => <svg width={34} height={34} viewBox="0 0 24 24"><path d="M22 3 L2 10.5 L9.5 13.5 L12.5 21 Z M9.5 13.5 L22 3" fill="none" stroke={c} strokeWidth={2.2} strokeLinejoin="round" /></svg>;
 const Cta: React.FC = () => {
   const { f, fps } = useT(); const T = (s: number) => (s - 40.0) * fps;
   const lq = interpolate(f, [0, 14], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }); const ring = interpolate((f % 45) / 45, [0, 1], [0, 1]);
-  return <div style={{ position: "absolute", top: 1390, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
-    <div style={{ position: "relative", width: 190, height: 190, opacity: lq, transform: `translateY(${(1 - lq) * 50}px) scale(${0.7 + 0.3 * lq})`, filter: lq < 0.99 ? `blur(${(1 - lq) * 10}px)` : undefined }}>
+  return <div style={{ position: "absolute", top: 1165, width: W, display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
+    <div style={{ position: "relative", width: 150, height: 150, opacity: lq, transform: `translateY(${(1 - lq) * 50}px) scale(${0.7 + 0.3 * lq})`, filter: lq < 0.99 ? `blur(${(1 - lq) * 10}px)` : undefined }}>
       <div style={{ position: "absolute", inset: -10, borderRadius: "50%", border: "4px solid rgba(255,255,255,.8)", transform: `scale(${1 + ring * 0.35})`, opacity: 1 - ring }} />
-      <Img src={staticFile("uysot_logo.png")} style={{ width: 190, height: 190, borderRadius: "50%", border: "6px solid white", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }} />
+      <Img src={staticFile("uysot_logo.png")} style={{ width: 150, height: 150, borderRadius: "50%", border: "5px solid white", boxShadow: "0 12px 30px rgba(0,0,0,.35)" }} />
     </div>
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, marginTop: -6 }}>
       <Btn L={T(40.3)} press={T(41.9)} a="Obuna bo‘ling" b="Obunasiz ✓" />
@@ -302,7 +302,7 @@ const Dhc: React.FC<{ g: any }> = ({ g }) => {
   if (g.x === "hook") return <HookBox />;
   if (g.x === "label") return <div style={o}><LabelBox g={g} /></div>;
   const bigTxt = g.big.map((w: WT) => w[0]).join(" "); const fs = Math.min(136, Math.floor(1750 / Math.max(5, bigTxt.length)));
-  const top = g.br ? 860 : (g.circle ? 1110 : 1030);
+  const top = g.ty ?? (g.br ? 860 : (g.circle ? 1110 : 1030));
   const sh = { textShadow: "0 2px 14px rgba(0,0,0,.35)" };
   return <>
     {g.plot ? <Plot L={(g.plot - g.s) * fps} /> : null}
