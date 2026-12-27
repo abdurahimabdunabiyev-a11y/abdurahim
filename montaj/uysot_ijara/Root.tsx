@@ -6,6 +6,7 @@ import { V3 } from "./V3";
 import { V4 } from "./V4";
 import { V5 } from "./V5";
 import { Pro } from "./Pro";
+import { Ref3 } from "./Ref3";
 import dpro from "./data_pro.json";
 import data from "./data.json";
 import data2 from "./data2.json";
@@ -21,4 +22,5 @@ export const RemotionRoot: React.FC = () => (<>
   <Composition id="UysotP1" component={Pro} defaultProps={{ pkg: 1 }} durationInFrames={Math.round(dpro.total * 30)} fps={30} width={1080} height={1920} />
   <Composition id="UysotP2" component={Pro} defaultProps={{ pkg: 2 }} durationInFrames={Math.round(dpro.total * 30)} fps={30} width={1080} height={1920} />
   <Composition id="UysotP3" component={Pro} defaultProps={{ pkg: 3 }} durationInFrames={Math.round(dpro.total * 30)} fps={30} width={1080} height={1920} />
+  <Composition id="UysotR3" component={Ref3} durationInFrames={Math.round(dpro.total * 30)} fps={30} width={1080} height={1920} />
 </>);

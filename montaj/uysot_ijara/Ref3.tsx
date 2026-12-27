@@ -1,0 +1,203 @@
+// Uysot — DhA4Ujuogfb uslubi (2006 boshlanishisiz). Hook: kechki/B-roll kadr ustida oq karta (qora+qizil), fon bilan birga silliq harakat.
+import { Audio, Video } from "@remotion/media";
+import { loadFont } from "@remotion/fonts";
+import React from "react";
+import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import data from "./data_r3.json";
+import { E_IN, E_MOVE, E_OUT, clamp, ease, softIn, softOut } from "./Silliq";
+
+loadFont({ family: "IT", url: staticFile("InterTightBlack.ttf"), weight: "900" });
+loadFont({ family: "IT", url: staticFile("InterTightBold.ttf"), weight: "700" });
+loadFont({ family: "IT", url: staticFile("InterTightSemiBold.ttf"), weight: "600" });
+loadFont({ family: "IN", url: staticFile("InterRegular.ttf"), weight: "400" });
+loadFont({ family: "IN", url: staticFile("InterMedium.ttf"), weight: "500" });
+loadFont({ family: "IN", url: staticFile("InterSemiBold.ttf"), weight: "600" });
+loadFont({ family: "IN", url: staticFile("InterBold.ttf"), weight: "700" });
+loadFont({ family: "INI", url: staticFile("InterSemiBoldItalic.ttf"), weight: "600" });
+loadFont({ family: "INI", url: staticFile("InterExtraBoldItalic.ttf"), weight: "800" });
+loadFont({ family: "INI", url: staticFile("InterBlackItalic.ttf"), weight: "900" });
+
+const W = 1080, H = 1920; type WT = [string, number];
+const d = data as unknown as { total: number; cam: number[][]; br: [string, number, number, number][]; groups: any[]; card: any; hook: { l1: string; l2: string }; bills: number[]; avatar: number };
+const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return { f, fps, t: f / fps }; };
+const SH = "0 3px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)";
+const FLASH = ["#FF7BA9", "#DDF56B"];
+
+const camAt = (t: number) => {
+  const K = d.cam; let i = 0; K.forEach((k, j) => { if (t >= k[0]) i = j; });
+  const [t0, z0] = K[i]; const prev = i > 0 ? K[i - 1][1] + 0.03 : 1.1; const nxt = K[i + 1]?.[0] ?? d.total;
+  const m = interpolate(t - t0, [0, 0.55], [0, 1], { ...clamp, easing: E_MOVE });
+  return prev + (z0 - prev) * m + 0.05 * Math.min(1, (t - t0) / Math.max(0.5, nxt - t0)) * (i % 2 ? -1 : 1);
+};
+const SpeakerLayer: React.FC<{ t: number }> = ({ t }) => (
+  <AbsoluteFill style={{ transform: `scale(${camAt(t)})`, transformOrigin: "50% 27%" }}>
+    <Video src={staticFile("speaker2.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
+  </AbsoluteFill>);
+const Speaker: React.FC = () => { const { t } = useT(); return <AbsoluteFill style={{ overflow: "hidden", background: "black" }}><SpeakerLayer t={t} /></AbsoluteFill>; };
+
+// B-roll: kirishda 1.12→1 silliq zoom-out + blur, ichida sekin push, chiqishda qisqa blur
+const Broll: React.FC<{ src: string; dur: number; trim: number; first?: boolean; idx?: number; chain?: boolean }> = ({ src, dur, trim, first, idx = 0, chain }) => {
+  const { f, fps } = useT(); const end = dur * fps; const a = first ? 1 : ease(f, 0, 7); const b = interpolate(f, [end - 4, end], [0, 1], { ...clamp, easing: E_OUT });
+  const pr = interpolate(f, [0, end], [0, 1], { ...clamp, easing: E_MOVE }); const zz = idx % 2 ? 1.2 - 0.18 * pr : 1.0 + 0.2 * pr; const sc = zz + 0.1 * (1 - a) + 0.05 * b; const bl = (1 - a) * 14 + b * 10;
+  return (<AbsoluteFill style={{ overflow: "hidden", background: "black", opacity: first || chain ? 1 : Math.min(1, a * 1.6) }}>
+    <AbsoluteFill style={{ transform: `scale(${sc})`, filter: bl > 0.3 ? `blur(${bl}px)` : undefined }}>
+      <Video src={staticFile(src)} trimBefore={Math.round(trim * fps)} muted style={{ width: W, height: H, objectFit: "cover" }} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 80%)" }} />
+  </AbsoluteFill>);
+};
+
+// ---------- hook: oq karta + fon birga harakatlanadi ----------
+const Hook: React.FC = () => {
+  const { f, fps } = useT(); const end = 4.1 * fps; const p = f / end;
+  const a = ease(f, 3, 12); const o = interpolate(f, [end - 6, end], [0, 1], { ...clamp, easing: E_OUT });
+  const fl = Math.sin(f / 26) * 6, rot = Math.sin(f / 40) * 0.6;
+  const line = (txt: string, c: string, at: number, fs: number) => { const q = ease(f, at, 9);
+    return <div style={{ fontFamily: "IT", fontWeight: 900, fontSize: fs, color: c, letterSpacing: "-0.035em", lineHeight: 1.0, whiteSpace: "nowrap", opacity: q, transform: `translateY(${(1 - q) * 26}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{txt}</div>; };
+  return (<AbsoluteFill style={{ overflow: "hidden", background: "black" }}>
+    <AbsoluteFill style={{ transform: `scale(${1.04 + 0.11 * interpolate(p, [0, 1], [0, 1], { easing: E_MOVE })}) translateY(${-24 * p}px)`, filter: o > 0.01 ? `blur(${o * 12}px)` : undefined }}>
+      <Video src={staticFile("u_hook.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
+      <AbsoluteFill style={{ background: "rgba(0,0,0,.12)" }} />
+      <div style={{ position: "absolute", top: 760 + fl, width: W, display: "flex", justifyContent: "center" }}>
+        <div style={{ background: "white", borderRadius: 26, padding: "34px 44px 38px", textAlign: "center", boxShadow: "0 22px 60px rgba(0,0,0,.45)",
+          opacity: a * (1 - o), transform: `scale(${0.86 + 0.14 * a + 0.025 * Math.sin(f / 34)}) rotate(${rot}deg)`, filter: a < 0.99 ? `blur(${(1 - a) * 12}px)` : undefined }}>
+          {line(d.hook.l1, "#111", 6, 76)}
+          <div style={{ height: 10 }} />
+          {line(d.hook.l2, "#E0262E", 11, 96)}
+        </div>
+      </div>
+    </AbsoluteFill>
+  </AbsoluteFill>);
+};
+
+// ---------- uchadigan dollarlar ----------
+const Bills: React.FC<{ dur: number }> = ({ dur }) => {
+  const { f, fps } = useT(); const N = 16; const out = [];
+  for (let i = 0; i < N; i++) {
+    const r = (k: number) => { const x = Math.sin((i + 1) * 12.9898 * k) * 43758.5453; return x - Math.floor(x); };
+    const st = r(1) * 0.75 * fps, life = (0.9 + r(2) * 0.5) * fps; const q = (f - st) / life; if (q < 0 || q > 1) continue;
+    const front = i % 4 === 0; const w = front ? 760 + r(3) * 200 : 300 + r(3) * 220;
+    const x0 = r(4) * W - w / 2 + (r(5) - 0.5) * 300, x = x0 + (r(6) - 0.5) * 500 * q;
+    const y = -w * 0.6 + (H + w * 1.2) * (q * (0.75 + 0.25 * q));
+    const rz = (r(7) - 0.5) * 120 + (r(8) - 0.5) * 300 * q; const rx = Math.cos(q * (3 + r(9) * 6)) ;
+    const bl = front ? 7 : 1.2 + r(10) * 2.5;
+    out.push(<Img key={i} src={staticFile("bill.png")} style={{ position: "absolute", left: x, top: y, width: w, transform: `rotate(${rz}deg) scaleY(${0.25 + 0.75 * Math.abs(rx)}) skewX(${rx * 12}deg)`,
+      filter: `blur(${bl}px) brightness(${0.85 + 0.3 * Math.abs(rx)}) saturate(1.15) drop-shadow(0 10px 20px rgba(0,0,0,.35))`, opacity: front ? 0.92 : 1 }} />);
+  }
+  return <AbsoluteFill style={{ pointerEvents: "none" }}>{out}</AbsoluteFill>;
+};
+
+// ---------- yozuvlar ----------
+const Word: React.FC<{ w: WT; s: number; flash?: boolean; idx: number; style?: React.CSSProperties }> = ({ w, s, flash, idx, style }) => {
+  const { f, fps } = useT(); const L = (w[1] - s) * fps; const q = ease(f, L, 6);
+  const c = flash ? (f < L + 10 ? FLASH[idx % 2] : f < L + 16 ? `color-mix(in srgb, ${FLASH[idx % 2]} ${100 - (f - L - 10) * 16}%, white)` : "white") : "white";
+  return <span style={{ display: "inline-block", marginRight: "0.26em", color: c, opacity: q, transform: `translateY(${(1 - q) * 14}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 7}px)` : undefined, ...style }}>{w[0]}</span>;
+};
+const Line: React.FC<{ ws?: WT[]; s: number; flash?: string[]; size: number; weight: number; fam?: string; op?: number }> = ({ ws, s, flash = [], size, weight, fam = "IN", op = 1 }) =>
+  ws ? <div style={{ fontFamily: fam, fontWeight: weight, fontSize: size, letterSpacing: "-0.03em", lineHeight: 1.15, opacity: op }}>{ws.map((w, i) => <Word key={i} w={w} s={s} idx={i} flash={flash.includes(w[0])} />)}</div> : null;
+
+// harf-harf chapdan ochiladigan katta so'z (referensdagi "dadam", "Uyni narxini")
+const Reveal: React.FC<{ txt: string; L: number; fam: string; weight: number; size: number; italic?: boolean }> = ({ txt, L, fam, weight, size }) => {
+  const { f } = useT(); const ch = [...txt];
+  return <div style={{ fontFamily: fam, fontWeight: weight, fontSize: size, letterSpacing: "-0.045em", lineHeight: 1.02, whiteSpace: "nowrap" }}>
+    {ch.map((c, i) => { const q = ease(f, L + i * 1.3, 7); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", opacity: q, transform: `translateX(${(1 - q) * -22}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>{c}</span>; })}</div>;
+};
+
+const Odo: React.FC<{ g: any }> = ({ g }) => {
+  const { f, fps } = useT(); const L = (g.at - g.s) * fps; const chars = [...g.val as string]; const end = (g.e - g.s) * fps;
+  return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", ...softOut(f, end, 5) }}>
+    <div style={{ display: "inline-flex", fontFamily: "IT", fontWeight: 700, fontSize: 250, lineHeight: 1, letterSpacing: "-0.04em", textShadow: "0 0 40px rgba(255,255,255,.35), 0 6px 30px rgba(0,0,0,.5)" }}>
+      {chars.map((c, i) => { if (!/[0-9]/.test(c)) return <span key={i} style={{ whiteSpace: "pre", ...softIn(f, L + i * 3, 8) }}>{c}</span>;
+        const loops = 2 + i; const p = interpolate(f, [L + i * 3, L + i * 3 + 18 + i * 3], [0, 1], { ...clamp, easing: E_IN });
+        const v = +c + 10 * loops * (1 - p) * -1 + 10 * loops; const base = Math.floor(v - 10 * loops * 0) ; const fr = v - Math.floor(v);
+        const d0 = ((Math.floor(v) % 10) + 10) % 10, d1 = (d0 + 1) % 10; const sp = (1 - p) * 10;
+        return <span key={i} style={{ position: "relative", display: "inline-block", width: "0.6em", height: "1em", overflow: "hidden", opacity: Math.min(1, p * 4 + 0.15),
+          WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 22%, black 78%, transparent 100%)", filter: sp > 0.4 ? `blur(${Math.min(6, sp)}px)` : undefined }}>
+          <span style={{ position: "absolute", left: 0, right: 0, top: `${-fr}em` }}>{d0}</span>
+          <span style={{ position: "absolute", left: 0, right: 0, top: `${1 - fr}em` }}>{d1}</span></span>; })}
+    </div>
+    <div style={{ marginTop: 6 }}><Line ws={g.small} s={g.s} size={46} weight={500} /></div>
+  </div>);
+};
+const Count: React.FC<{ g: any }> = ({ g }) => {
+  const { f, fps } = useT(); const L = (g.at - g.s) * fps; const p = interpolate(f, [L, L + g.dur * fps], [0, 1], { ...clamp, easing: E_IN });
+  const v = Math.round(g.v0 + (g.v1 - g.v0) * p); const txt = "$" + v.toLocaleString("en-US");
+  const col = p < 0.5 ? `color-mix(in srgb, #E8263C ${100 - p * 200}%, #F5731E)` : `color-mix(in srgb, #F5731E ${200 - p * 200}%, #F9B90F)`;
+  const pop = 1 + 0.06 * Math.sin(Math.min(1, Math.max(0, (f - L - g.dur * fps) / 8)) * Math.PI);
+  return (<div style={{ position: "absolute", top: 1200, width: W, textAlign: "center", ...softOut(f, (g.e - g.s) * fps, 5) }}>
+    <div style={{ fontFamily: "INI", fontWeight: 900, fontSize: 170, letterSpacing: "-0.05em", lineHeight: 1, color: col, transform: `scale(${pop})`, ...softIn(f, L - 6, 8),
+      textShadow: "0 0 30px rgba(245,115,30,.35), 0 6px 26px rgba(0,0,0,.45)", fontVariantNumeric: "tabular-nums" }}>{txt}</div>
+    <div style={{ marginTop: -6, paddingLeft: 330 }}><Line ws={g.small} s={g.s} size={50} weight={800} fam="INI" /></div>
+  </div>);
+};
+
+const Group: React.FC<{ g: any }> = ({ g }) => {
+  const { f, fps } = useT(); const end = (g.e - g.s) * fps; const o = softOut(f, end, 4);
+  if (g.k === "odo") return <Odo g={g} />;
+  if (g.k === "count") return <Count g={g} />;
+  if (g.k === "pill") { let cur = g.w[0]; g.w.forEach((w: WT) => { if (g.s + f / fps >= w[1]) cur = w; }); const L = (cur[1] - g.s) * fps; const q = ease(f, L, 5);
+    return <div style={{ position: "absolute", top: 1250, width: W, textAlign: "center" }}>
+      <span style={{ display: "inline-block", background: "rgba(90,90,90,.55)", backdropFilter: "blur(10px)", borderRadius: 14, padding: "8px 22px 10px", fontFamily: "IN", fontWeight: 600, fontSize: 46, color: "white", letterSpacing: "-0.02em",
+        opacity: 0.4 + 0.6 * q, transform: `scale(${0.94 + 0.06 * q})` }}>{cur[0]}</span></div>; }
+  if (g.k === "sub") return (<div style={{ position: "absolute", top: 1240, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
+    <Line ws={g.l1} s={g.s} flash={g.flash} size={64} weight={600} /><Line ws={g.l2} s={g.s} flash={g.flash} size={48} weight={400} op={0.95} /></div>);
+  const L = (g.big[1] - g.s) * fps;
+  if (g.k === "key") return (<div style={{ position: "absolute", top: 1180, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
+    <div style={{ display: "inline-block", transform: `scale(${1 + 0.03 * Math.min(1, Math.max(0, f - L) / end)})` }}><Reveal txt={g.big[0]} L={L} fam="INI" weight={800} size={Math.min(128, Math.floor(1500 / g.big[0].length))} /></div>
+    <Line ws={g.l2} s={g.s} flash={g.flash} size={46} weight={500} /></div>);
+  return (<div style={{ position: "absolute", top: 1140, width: W, textAlign: "center", color: "white", textShadow: SH, ...o }}>
+    <Line ws={g.pre} s={g.s} size={44} weight={500} />
+    <Reveal txt={g.big[0]} L={L} fam="IN" weight={700} size={Math.min(140, Math.floor(1700 / g.big[0].length))} />
+    <Line ws={g.l2} s={g.s} size={44} weight={500} /></div>);
+};
+
+// ---------- karta sahnasi (referens 21 s: kadr oq kvadratga kichrayib, katakli fonda karta o'sadi) ----------
+const CardScene: React.FC = () => {
+  const { f, fps } = useT(); const c = d.card; const t = c.s + f / fps; const end = (c.e - c.s) * fps; const L = (x: number) => (x - c.s) * fps;
+  const sh = interpolate(f, [0, 10], [0, 1], { ...clamp, easing: E_MOVE }); const g = ease(f, 8, 16); const out = interpolate(f, [end - 6, end], [0, 1], { ...clamp, easing: E_OUT });
+  const tiles = []; const drift = f * 1.2;
+  for (let r = -1; r < 9; r++) for (let k = -1; k < 6; k++) { const x = k * 230 + ((r % 2) * 115) - (drift % 230), y = r * 250 + 40;
+    const q = ease(f, 6 + ((r * 7 + k * 3) % 9), 10);
+    tiles.push(<div key={`${r}_${k}`} style={{ position: "absolute", left: x, top: y, width: 180, height: 200, borderRadius: 28, background: "#C9C9C9", opacity: q * 0.9, transform: `scale(${0.7 + 0.3 * q})` }} />); }
+  const cw = 160 + 520 * g, chh = cw * 1.12;
+  return (<AbsoluteFill style={{ background: "#DEDEDE", opacity: 1 - out, filter: out > 0.01 ? `blur(${out * 12}px)` : undefined }}>
+    {tiles}
+    {sh < 1 || f < 12 ? <div style={{ position: "absolute", left: W * 0.5 * sh * 0.62, top: H * 0.5 * sh * 0.72, width: W * (1 - 0.62 * sh), height: H * (1 - 0.72 * sh), borderRadius: 80 * sh, overflow: "hidden",
+      opacity: 1 - interpolate(f, [7, 13], [0, 1], clamp), boxShadow: `0 0 ${60 * sh}px ${30 * sh}px rgba(255,255,255,.9)`, filter: `blur(${sh * 6}px) brightness(${1 + sh * 0.6})` }}>
+      <AbsoluteFill style={{ transform: `scale(${1 - 0.0 * sh})` }}><div style={{ width: W, height: H, transform: `scale(${1 / Math.max(0.3, 1)})` }}><SpeakerLayer t={t} /></div></AbsoluteFill></div> : null}
+    <div style={{ position: "absolute", left: (W - cw) / 2, top: 900 - chh / 2, width: cw, height: chh, borderRadius: 34 * (cw / 680), overflow: "hidden", border: `${Math.max(3, 7 * g)}px solid white`,
+      boxShadow: "0 0 0 3px #111, 0 30px 70px rgba(0,0,0,.35)", opacity: Math.min(1, g * 3) }}>
+      <Video src={staticFile(c.src)} trimBefore={0} playbackRate={0.68} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.05 + 0.08 * (f / end)})` }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: "38%", background: "linear-gradient(180deg, rgba(10,40,34,0), rgba(10,40,34,.92) 60%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: 26 * g, textAlign: "center", color: "white", transform: `scale(${cw / 680})`, transformOrigin: "50% 100%" }}>
+        <div style={{ fontFamily: "IT", fontWeight: 700, fontSize: 70, letterSpacing: "-0.04em", ...softIn(f, L(c.lab[1]), 8) }}>{c.lab[0]}</div>
+        <div style={{ fontFamily: "IN", fontWeight: 500, fontSize: 34, marginTop: -2, ...softIn(f, L(c.sub[1]), 6) }}>{c.sub[0]}</div>
+      </div>
+    </div>
+    <div style={{ position: "absolute", top: 1330, width: W, textAlign: "center", color: "#111" }}>
+      <div style={{ fontFamily: "IN", fontWeight: 600, fontSize: 50, letterSpacing: "-0.03em" }}>{c.top.map((w: WT, i: number) => { const q = ease(f, L(w[1]), 6); return <span key={i} style={{ display: "inline-block", marginRight: 14, opacity: q, transform: `translateY(${(1 - q) * 12}px)` }}>{w[0]}</span>; })}</div>
+    </div>
+  </AbsoluteFill>);
+};
+
+const Avatar: React.FC = () => {
+  const { f } = useT(); const q = ease(f, 0, 12);
+  return (<div style={{ position: "absolute", top: 1430, width: W, display: "flex", flexDirection: "column", alignItems: "center", opacity: q, transform: `translateY(${(1 - q) * 40}px) scale(${0.85 + 0.15 * q})`, filter: q < 0.99 ? `blur(${(1 - q) * 8}px)` : undefined }}>
+    <div style={{ width: 170, height: 170, borderRadius: "50%", padding: 6, background: "conic-gradient(#F9B90F, #E8263C, #B832C9, #F9B90F)", transform: `rotate(${f * 0.6}deg)` }}>
+      <Img src={staticFile("avatar.jpg")} style={{ width: 158, height: 158, borderRadius: "50%", border: "5px solid white", transform: `rotate(${-f * 0.6}deg)` }} /></div>
+    <div style={{ marginTop: -16, background: "white", borderRadius: 22, padding: "4px 16px 6px", fontFamily: "IN", fontWeight: 700, fontSize: 26, color: "#111", boxShadow: "0 6px 16px rgba(0,0,0,.3)" }}>@uysot</div></div>);
+};
+
+export const Ref3: React.FC = () => {
+  const { fps } = useVideoConfig(); const F = (t: number) => Math.round(t * fps);
+  return (<AbsoluteFill style={{ background: "black" }}>
+    <Speaker />
+    {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
+    <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>
+    <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>
+    <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>
+    {d.groups.map((g, i) => <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>)}
+    <Sequence name="Avatar" from={F(d.avatar)} layout="none"><Avatar /></Sequence>
+    <Audio src={staticFile("audio_r3.wav")} />
+  </AbsoluteFill>);
+};

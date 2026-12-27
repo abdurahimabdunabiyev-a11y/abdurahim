@@ -18,6 +18,8 @@ Foydalanuvchiga javob — o'zbekcha, qisqa. Ovozni eshitmaysan: faqat o'lchangan
 - 2026-12-27: 3 paket (montaj/uysot_ijara/Pro.tsx, build_pro.py) — har paket bitta referensdan; virtual 2-kamera (keng 1.0 / yaqin 1.24–1.3, kesimda 0.42 s silliq zoom), push/whip o'tishlar, Ken Burns, Mixkit'dan qiziqroq kadrlar (pul mashinasi, kechki shahar dron, qurilish timelapse, kalit, ko'chish). Natijani kutyapmiz.
 - yuz.py B-rolldagi portretlarni ham yuz deb oladi (dollar kupyurasidagi Franklin!) — faqat spiker videosida (speaker.mp4) o'lcha.
 
+- 2026-12-27: DhA4Ujuogfb uslubi (Ref3.tsx, build_r3.py): foydalanuvchi o'z B-roll joylashuvini qo'pol montaj sifatida yuboradi (IMG_9546) — kadrlarni ko'rish farqi bilan aniqlab, aynan o'sha vaqtlarga qo'y. Hook: kadr ustida oq karta (qora+qizil InterTight Black), fon bilan birga qimirlaydi. Pul: uchadigan dollarlar; sanagich qizil→sariq; odometr raqamlar. Kamera har ~1.5 s silliq zoom-in/out (foydalanuvchi: "zoom ko'p bo'lsin, dinamika beradi").
+
 ## 1. Tsikl
 1. **Xom video → transkript bo'laklari.** silencedetect (−35 dB, 0.25 s) bo'yicha nutq bo'laklari, har birini alohida faster-whisper large-v3 (uz).
    Butun faylni bir martada transkript qilma — takrorlar ko'rinmay qoladi.
