@@ -218,7 +218,7 @@ const Group: React.FC<{ g: any }> = ({ g }) => {
     return <div style={{ position: "absolute", top: 1110, width: W, textAlign: "center" }}>
       <span style={{ display: "inline-block", background: "rgba(90,90,90,.55)", backdropFilter: "blur(10px)", borderRadius: 14, padding: "8px 22px 10px", fontFamily: "IN", fontWeight: 600, fontSize: 46, color: "white", letterSpacing: "-0.02em",
         opacity: 0.4 + 0.6 * q, transform: `scale(${0.94 + 0.06 * q})` }}>{cur[0]}</span></div>; }
-  if (g.a && (g.k === "sub" || g.k === "key" || g.k === "brw")) return <Animated g={g} top={g.k === "brw" ? 1080 : 1150} />;
+  if (g.a && (g.k === "sub" || g.k === "key" || g.k === "brw")) return <Animated g={g} top={g.top ?? (g.k === "brw" ? 1080 : 1150)} />;
   if (g.k === "sub") return <TwoTier g={g} big={g.l1 || []} small={g.l2 || []} top={1110} />;
   if (g.k === "key") return <TwoTier g={g} big={[g.big]} small={g.l2 || []} top={1110} />;
   if (g.k === "brw") return <TwoTier g={g} big={[g.big]} small={[...(g.pre || []), ...(g.l2 || [])]} top={1140} />;
@@ -302,9 +302,10 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
-    <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>
+    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></Sequence>
+    {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
-    <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>
+    {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}
     {d.groups.map((g0, i) => { const g = g0.k === "sub" ? { ...g0, side: d.groups.filter((x: any, j: number) => j < i && x.k === "sub").length % 2 === 1 } : g0; return <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>; })}
     {false && <Sequence name="Izoh" from={F(40.3)} durationInFrames={F(42.6) - F(40.3)} layout="none"><CommentBox txt="izohga fikringizni yozing" dur={2.3} /></Sequence>}
     <Sequence name="Avatar" from={F(40.2)} layout="none"><Avatar /></Sequence>
