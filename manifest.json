@@ -1,5 +1,5 @@
 {
- "yangilangan": "2026-12-27T11:53+05:00",
+ "yangilangan": "2026-12-27T11:54+05:00",
  "hafta": "2026-12-28 — 2027-01-03",
  "videolar": [
   {
@@ -196,6 +196,21 @@
    "vaqt": "09:00",
    "tavsif": "LONGi stendida: kompaniya yangi Hi-MO X10 panelini ko'rsatadi — keyingi avlod BC texnologiyasi, energiyani aylantirish samaradorligi yuqori. O'zbekiston bozoriga ham chiqariladi.",
    "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2027-01-02-am.mp4"
+  },
+  {
+   "sana": "2027-01-02",
+   "slot": "pm",
+   "fayl": "2027-01-02-pm.mp4",
+   "papka": "TARGET KR",
+   "asl_nom": "IMG_8324.MP4",
+   "msg_id": 1093,
+   "davomiylik_s": 44.5,
+   "hajm_mb": 67.2,
+   "olcham": "1080x1920",
+   "vertikal": true,
+   "vaqt": "20:00",
+   "tavsif": "Katta miqdorda quyosh paneli kerakmi? Trina Solar, Jinko, ERA, Ronma — qaysi panel kerak bo'lsa, pastdagi havola orqali raqamingizni qoldiring, menejer batafsil ma'lumot beradi.",
+   "raw": "https://raw.githubusercontent.com/abdurahimabdunabiyev-a11y/abdurahim/yt-queue/2027-01-02-pm.mp4"
   }
  ]
 }
