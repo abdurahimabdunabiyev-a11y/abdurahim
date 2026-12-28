@@ -37,14 +37,16 @@ const SpeakerLayer: React.FC<{ t: number }> = ({ t }) => (
 const Speaker: React.FC = () => { const { t } = useT(); return <AbsoluteFill style={{ overflow: "hidden", background: "black" }}><SpeakerLayer t={t} /></AbsoluteFill>; };
 
 // B-roll: kirishda 1.12→1 silliq zoom-out + blur, ichida sekin push, chiqishda qisqa blur
-const Broll: React.FC<{ src: string; dur: number; trim: number; first?: boolean; idx?: number; chain?: boolean }> = ({ src, dur, trim, first, idx = 0, chain }) => {
-  const { f, fps } = useT(); const end = dur * fps; const a = first ? 1 : ease(f, 0, 7); const b = interpolate(f, [end - 4, end], [0, 1], { ...clamp, easing: E_OUT });
-  const sc = 1.0 + 0.04 * (f / end); const bl = (1 - a) * 14 + b * 10;
-  return (<AbsoluteFill style={{ overflow: "hidden", background: "black", opacity: first || chain ? 1 : Math.min(1, a * 1.6) }}>
+const Broll: React.FC<{ src: string; dur: number; trim: number; first?: boolean; idx?: number; chain?: boolean; last?: boolean }> = ({ src, dur, trim, first, chain, last }) => {
+  const { f, fps } = useT(); const end = dur * fps;
+  const inn = first || chain ? 1 : interpolate(f, [0, 7], [0, 1], { ...clamp, easing: Easing.bezier(0.33, 0, 0.2, 1) });
+  const out = last ? interpolate(f, [end - 7, end], [1, 0], { ...clamp, easing: Easing.bezier(0.4, 0, 0.6, 1) }) : 1;
+  const sc = 1.0 + 0.03 * (f / end); const bl = (1 - inn) * 6;
+  return (<AbsoluteFill style={{ overflow: "hidden", opacity: inn * out }}>
     <AbsoluteFill style={{ transform: `scale(${sc})`, filter: bl > 0.3 ? `blur(${bl}px)` : undefined }}>
       <Video src={staticFile(src)} trimBefore={Math.round(trim * fps)} muted style={{ width: W, height: H, objectFit: "cover" }} />
     </AbsoluteFill>
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.35) 80%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(0,0,0,.28) 85%)" }} />
   </AbsoluteFill>);
 };
 
@@ -410,7 +412,7 @@ export const Ref3: React.FC = () => {
   const { fps } = useVideoConfig(); const F = (t: number) => Math.round(t * fps);
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
-    {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
+    {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={Math.abs(d.br[i][2] - s) < 0.06} last={!(d.br[i + 2] && Math.abs(d.br[i + 2][1] - e) < 0.06)} /></Sequence>)}
     {d.br[0][0] ? <Sequence name="Hook B-roll" durationInFrames={F(d.br[0][2])}><Broll src={d.br[0][0]} dur={d.br[0][2]} trim={0} first /></Sequence> : null}
     {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
