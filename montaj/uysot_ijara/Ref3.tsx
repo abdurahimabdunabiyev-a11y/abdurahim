@@ -224,7 +224,7 @@ export const HookCard: React.FC = () => {
 };
 
 // ===== DhC-7nWICX1 uslubi (30 fps'da o'lchangan) =====
-const SAGE = "#7E9B69";
+const SAGE = (data as any).accent || "#7E9B69";
 const DW: React.FC<{ w: WT; s: number; style?: React.CSSProperties }> = ({ w, s, style }) => {
   const { f, fps } = useT(); const L = (w[1] - s) * fps; const q = interpolate(f, [L, L + 11], [0, 1], { ...clamp, easing: Easing.bezier(0.22, 1, 0.36, 1) }); const g = Math.round(200 + 55 * q);
   return <span style={{ display: "inline-block", whiteSpace: "pre", marginRight: "0.24em", opacity: Math.min(1, q * 1.3), color: `rgb(${g},${g},${g})`, transform: `translateY(${(1 - q) * 34}px)`, filter: q < 0.99 ? `blur(${(1 - q) * 9}px)` : undefined, ...style }}>{w[0]}</span>;
@@ -270,7 +270,7 @@ const LabelBox: React.FC<{ g: any }> = ({ g }) => {
 };
 const HookBox: React.FC = () => {
   const { f, fps } = useT(); const a = ease(f, 0, 7); const out = 1 - ease(f, ((d.hookEnd ?? 4.05) - 0.25) * fps, 5);
-  return <div style={{ position: "absolute", top: 1230, width: W, display: "flex", justifyContent: "center", opacity: a * out }}>
+  return <div style={{ position: "absolute", top: (d as any).hookTop ?? 1230, width: W, display: "flex", justifyContent: "center", opacity: a * out }}>
     <div style={{ background: "#FBFBF8", borderRadius: 26, padding: "18px 40px 20px", boxShadow: "0 12px 34px rgba(0,0,0,.35)", textAlign: "center", transform: `scale(${0.9 + 0.1 * a})`, filter: a < 0.99 ? `blur(${(1 - a) * 8}px)` : undefined }}>
       <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 50, color: "#1A1A1A", letterSpacing: "-0.035em", lineHeight: 1.05 }}>{d.hook.l1}</div>
       <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 108, color: SAGE, letterSpacing: "-0.05em", lineHeight: 0.98 }}>{d.hook.l2}</div>
@@ -302,7 +302,7 @@ const Dhc: React.FC<{ g: any }> = ({ g }) => {
   if (g.x === "hook") return <HookBox />;
   if (g.x === "label") return <div style={o}><LabelBox g={g} /></div>;
   const bigTxt = g.big.map((w: WT) => w[0]).join(" "); const fs = Math.min(136, Math.floor(1750 / Math.max(5, bigTxt.length)));
-  const top = g.ty ?? (g.br ? 860 : (g.circle ? 1110 : 1030));
+  const top = g.ty ?? (g.br ? ((d as any).brTop ?? 860) : (g.circle ? 1110 : 1030));
   const sh = { textShadow: "0 2px 14px rgba(0,0,0,.35)" };
   return <>
     {g.plot ? <Plot L={(g.plot - g.s) * fps} /> : null}
@@ -411,7 +411,7 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
-    <Sequence name="Hook B-roll" durationInFrames={F(d.br[0][2])}><Broll src={d.br[0][0]} dur={d.br[0][2]} trim={0} first /></Sequence>
+    {d.br[0][0] ? <Sequence name="Hook B-roll" durationInFrames={F(d.br[0][2])}><Broll src={d.br[0][0]} dur={d.br[0][2]} trim={0} first /></Sequence> : null}
     {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
     {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}
