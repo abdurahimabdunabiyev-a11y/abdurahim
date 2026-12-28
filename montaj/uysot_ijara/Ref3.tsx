@@ -18,7 +18,7 @@ loadFont({ family: "INI", url: staticFile("InterExtraBoldItalic.ttf"), weight: "
 loadFont({ family: "INI", url: staticFile("InterBlackItalic.ttf"), weight: "900" });
 
 const W = 1080, H = 1920; type WT = [string, number];
-const d = data as unknown as { total: number; cam: number[][]; br: [string, number, number, number][]; groups: any[]; card: any; hook: { l1: string; l2: string }; bills: number[]; avatar: number };
+const d = data as unknown as { speaker: string; audio: string; hookEnd: number; ctaShift: number; total: number; cam: number[][]; br: [string, number, number, number][]; groups: any[]; card: any; hook: { l1: string; l2: string }; bills: number[]; avatar: number };
 const useT = () => { const f = useCurrentFrame(); const { fps } = useVideoConfig(); return { f, fps, t: f / fps }; };
 const SH = "0 3px 16px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5)";
 const FLASH = ["#FF7BA9", "#DDF56B"];
@@ -32,7 +32,7 @@ const camAtOld = (t: number) => {
 };
 const SpeakerLayer: React.FC<{ t: number }> = ({ t }) => (
   <AbsoluteFill style={{ transform: `scale(${camAt(t)})`, transformOrigin: "50% 27%" }}>
-    <Video src={staticFile("speaker2.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
+    <Video src={staticFile(d.speaker || "speaker2.mp4")} muted style={{ width: W, height: H, objectFit: "cover" }} />
   </AbsoluteFill>);
 const Speaker: React.FC = () => { const { t } = useT(); return <AbsoluteFill style={{ overflow: "hidden", background: "black" }}><SpeakerLayer t={t} /></AbsoluteFill>; };
 
@@ -269,11 +269,11 @@ const LabelBox: React.FC<{ g: any }> = ({ g }) => {
     </div></div>;
 };
 const HookBox: React.FC = () => {
-  const { f, fps } = useT(); const a = ease(f, 0, 7); const out = 1 - ease(f, 3.8 * fps, 5);
+  const { f, fps } = useT(); const a = ease(f, 0, 7); const out = 1 - ease(f, ((d.hookEnd ?? 4.05) - 0.25) * fps, 5);
   return <div style={{ position: "absolute", top: 1230, width: W, display: "flex", justifyContent: "center", opacity: a * out }}>
     <div style={{ background: "#FBFBF8", borderRadius: 26, padding: "18px 40px 20px", boxShadow: "0 12px 34px rgba(0,0,0,.35)", textAlign: "center", transform: `scale(${0.9 + 0.1 * a})`, filter: a < 0.99 ? `blur(${(1 - a) * 8}px)` : undefined }}>
-      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 50, color: "#1A1A1A", letterSpacing: "-0.035em", lineHeight: 1.05 }}>10 YILDAN KEYIN HAM</div>
-      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 108, color: SAGE, letterSpacing: "-0.05em", lineHeight: 0.98 }}>IJARADAMISIZ?</div>
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 50, color: "#1A1A1A", letterSpacing: "-0.035em", lineHeight: 1.05 }}>{d.hook.l1}</div>
+      <div style={{ fontFamily: "IN", fontWeight: 700, fontSize: 108, color: SAGE, letterSpacing: "-0.05em", lineHeight: 0.98 }}>{d.hook.l2}</div>
     </div></div>;
 };
 const Btn: React.FC<{ L: number; press: number; a: string; b: string; icon?: React.ReactNode; dark?: boolean }> = ({ L, press, a, b, icon, dark }) => {
@@ -411,13 +411,13 @@ export const Ref3: React.FC = () => {
   return (<AbsoluteFill style={{ background: "black" }}>
     <Speaker />
     {d.br.slice(1).map(([src, s, e, trim], i) => <Sequence key={i} name={`B-roll ${src}`} from={F(s)} durationInFrames={F(e) - F(s)}><Broll src={src} dur={e - s} trim={trim} idx={i} chain={i > 0 && Math.abs(d.br[i][2] - s) < 0.06} /></Sequence>)}
-    <Sequence name="Hook B-roll" durationInFrames={F(4.1)}><Broll src="v_hook.mp4" dur={4.1} trim={0} first /></Sequence>
+    <Sequence name="Hook B-roll" durationInFrames={F(d.br[0][2])}><Broll src={d.br[0][0]} dur={d.br[0][2]} trim={0} first /></Sequence>
     {false && <Sequence name="Hook" durationInFrames={F(4.1)}><Hook /></Sequence>}
     {false && <Sequence name="Pul uchadi" from={F(d.bills[0])} durationInFrames={F(d.bills[1]) - F(d.bills[0])} layout="none"><Bills dur={d.bills[1] - d.bills[0]} /></Sequence>}
     {false && <Sequence name="Karta" from={F(d.card.s)} durationInFrames={F(d.card.e) - F(d.card.s)}><CardScene /></Sequence>}
     {d.groups.map((g0, i) => { const g = g0.k === "sub" ? { ...g0, side: d.groups.filter((x: any, j: number) => j < i && x.k === "sub").length % 2 === 1 } : g0; return <Sequence key={i} name={`Yozuv ${g.k}`} from={F(g.s)} durationInFrames={F(g.e) - F(g.s)} layout="none"><Group g={g} /></Sequence>; })}
     {false && <Sequence name="Izoh" from={F(40.3)} durationInFrames={F(42.6) - F(40.3)} layout="none"><CommentBox txt="izohga fikringizni yozing" dur={2.3} /></Sequence>}
-    <Sequence name="Obuna va yuborish" from={F(40.0)} layout="none"><Cta /></Sequence>
-    <Audio src={staticFile("audio_r3.wav")} />
+    <Sequence name="Obuna va yuborish" from={F(40.0 + (d.ctaShift || 0))} layout="none"><Cta /></Sequence>
+    <Audio src={staticFile(d.audio || "audio_r3.wav")} />
   </AbsoluteFill>);
 };
