@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing, Sequence } from "remotion";
+import { AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame, useVideoConfig, interpolate, Easing, Sequence, random } from "remotion";
 import { loadFont } from "@remotion/fonts";
 import TR from "./mebel_track.json";
 
@@ -7,8 +7,7 @@ loadFont({ family: "MS", url: staticFile("MontserratExtraBold.ttf"), weight: "80
 
 const F = (s: number) => Math.round(s * 30);
 const CREAM = "#F6EEDF";
-const EXTRUDE =
-  "0 2px 0 #D9C7A6, 0 4px 0 #BFA77F, 0 6px 0 #9E875F, 0 8px 0 #7A6544, 0 16px 26px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35)";
+const EXTRUDE = [1,2,3,4,5,6,7,8,9,10,11,12].map((i) => `${i * 0.35}px ${i}px 0 ${["#E3D3B4","#D6C3A0","#C8B38D","#BBA37B","#AD936A","#9F845B","#91764E","#836842","#755B37","#684F2E","#5B4426","#4F3A20"][i-1]}`).join(", ") + ", 6px 28px 34px rgba(0,0,0,.6), 0 6px 12px rgba(0,0,0,.35)";
 const ease = Easing.bezier(0.16, 1, 0.3, 1);
 const T = TR as number[][];
 
@@ -49,9 +48,13 @@ const track = (f0: number, t: number, x0: number, y0: number, damp = 0.6) => {
 const Tracked: React.FC<{ f0: number; x: number; y: number; children: React.ReactNode }> = ({ f0, x, y, children }) => {
   const f = useCurrentFrame();
   const m = track(f0, f0 + f, x, y);
+  const ry = Math.max(-22, Math.min(22, -m.dx * 0.09)) - 6;
+  const rx = 10 + Math.max(-10, Math.min(10, m.dy * 0.03));
   return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translate(${m.dx}px, ${m.dy}px) rotate(${m.rot}deg) scale(${m.s})`, transformOrigin: `${x}px ${y}px` }}>
-      {children}
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, perspective: 1100, perspectiveOrigin: `${x}px ${y}px` }}>
+      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transformStyle: "preserve-3d", transform: `translate(${m.dx}px, ${m.dy}px) rotate(${m.rot}deg) scale(${m.s}) rotateY(${ry}deg) rotateX(${rx}deg)`, transformOrigin: `${x}px ${y}px` }}>
+        {children}
+      </div>
     </div>
   );
 };
@@ -68,7 +71,7 @@ const Big: React.FC<{ text: string; dur: number; size?: number; top: number; str
   const shake = strike !== undefined && f >= strike && f < strike + 8 ? Math.sin((f - strike) * 2.6) * (8 - (f - strike)) * 1.6 : 0;
   return (
     <div style={{ position: "absolute", top, left: 0, right: 0, textAlign: "center", fontFamily: "MS", fontWeight: 800, fontSize: size, lineHeight: 0.92, letterSpacing: "-0.02em", color, textShadow: EXTRUDE, transform: `translateX(${shake}px) scale(${breathe})` }}>
-      <div style={{ display: "inline-block", position: "relative" }}>
+      <div style={{ display: "inline-block", position: "relative", transformStyle: "preserve-3d" }}>
         {lines.map((ln, li) => (
           <div key={li}>
             {[...ln].map((ch, ci) => {
@@ -78,7 +81,7 @@ const Big: React.FC<{ text: string; dur: number; size?: number; top: number; str
               const od = out + (total - 1 - i) * 0.8;
               const q = interpolate(f, [od, od + 5], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
               return (
-                <span key={ci} style={{ display: "inline-block", whiteSpace: "pre", opacity: p * q, transform: `translateY(${(1 - p) * 46 - (1 - q) * 20}px) scale(${0.55 + 0.45 * p})`, filter: `blur(${(1 - p) * 8 + (1 - q) * 6}px)` }}>
+                <span key={ci} style={{ display: "inline-block", whiteSpace: "pre", opacity: p * q, transform: `translateY(${(1 - p) * 46 - (1 - q) * 20}px) rotateX(${(1 - p) * -85 + (1 - q) * 60}deg) scale(${0.7 + 0.3 * p})`, transformOrigin: "50% 80%", filter: `blur(${(1 - p) * 8 + (1 - q) * 6}px)` }}>
                   {ch}
                 </span>
               );
@@ -125,6 +128,55 @@ const Save: React.FC<{ text: string; dur: number; top: number; left: number }> =
   const o = interpolate(f, [0, 3, dur - 4, dur], [0, 1, 1, 0], { extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", top, left, padding: "10px 26px 14px", background: "#E5322D", borderRadius: 18, fontFamily: "MS", fontWeight: 800, fontSize: 64, color: "#fff", letterSpacing: "-0.02em", transform: `rotate(-6deg) scale(${p})`, opacity: o, boxShadow: "0 8px 0 #9E1E1A, 0 18px 30px rgba(0,0,0,.5)", filter: `blur(${(1 - Math.min(1, p)) * 4}px)` }}>
+      {text}
+    </div>
+  );
+};
+
+// Yangi yil qori: ikki qatlam (odam orqasida va oldida)
+const Snow: React.FC<{ seed: string; n: number; near: boolean }> = ({ seed, n, near }) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: n }).map((_, i) => {
+        const r = (k: string) => random(seed + i + k);
+        const sz = near ? 10 + r("s") * 14 : 4 + r("s") * 7;
+        const sp = near ? 5 + r("v") * 4 : 2 + r("v") * 2.5;
+        const y = ((r("y") * 2100 + f * sp) % 2100) - 90;
+        const x = r("x") * 1080 + Math.sin(f / (20 + r("w") * 25) + r("p") * 6) * (near ? 40 : 20);
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: sz, height: sz, borderRadius: "50%", background: "#fff", opacity: near ? 0.75 : 0.55, filter: `blur(${near ? 3 : 1}px)` }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Konfetti portlashi
+const Confetti: React.FC<{ seed: string }> = ({ seed }) => {
+  const f = useCurrentFrame();
+  const cols = ["#F6B52F", "#E5322D", "#F6EEDF", "#22A06B", "#4C8DF6"];
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {Array.from({ length: 70 }).map((_, i) => {
+        const r = (k: string) => random(seed + i + k);
+        const ang = r("a") * Math.PI * 2;
+        const v = 18 + r("v") * 26;
+        const x = 540 + Math.cos(ang) * v * f * 0.9;
+        const y = 760 + Math.sin(ang) * v * f * 0.7 + 0.9 * f * f;
+        const o = interpolate(f, [0, 3, 40, 60], [0, 1, 1, 0], { extrapolateRight: "clamp" });
+        return <div key={i} style={{ position: "absolute", left: x, top: y, width: 14 + r("w") * 10, height: 8 + r("h") * 8, background: cols[i % cols.length], opacity: o, transform: `rotate(${f * (10 + r("r") * 20)}deg) rotateX(${f * 17}deg)`, borderRadius: 3 }} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
+// Aylanma muhr (o'ng tepada)
+const Stamp: React.FC<{ text: string; dur: number }> = ({ text, dur }) => {
+  const f = useCurrentFrame();
+  const p = interpolate(f, [0, 5, 9], [2.2, 0.92, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const o = interpolate(f, [0, 3, dur - 4, dur], [0, 1, 1, 0], { extrapolateRight: "clamp" });
+  const rot = -14 + Math.sin(f / 12) * 4;
+  return (
+    <div style={{ position: "absolute", right: 70, top: 470, width: 230, height: 230, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%, #FFD36A, #F6B52F 55%, #C98A12)", border: "8px dashed rgba(255,255,255,.85)", boxShadow: "0 10px 0 #9A6A0C, 0 24px 36px rgba(0,0,0,.5)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "MS", fontWeight: 800, fontSize: text.length > 3 ? 66 : 76, color: "#3A2606", letterSpacing: "-0.03em", transform: `rotate(${rot}deg) scale(${p})`, opacity: o }}>
       {text}
     </div>
   );
@@ -188,7 +240,7 @@ const BIG: B[] = [
   [29.8, 32.68, "-1\nETAJ", 380, 150],
   [32.78, 34.6, "2-ETAJ", 400, 150],
   [34.68, 36.62, "CHEGIRMA", 880, 150],
-  [37.62, 39.05, "YANVAR\nOXIRIGACHA", 840, 128],
+  [37.62, 39.05, "YANVAR\nOXIRIGACHA", 250, 128],
 ];
 // Kichik yorliqlar (ekranga qotgan)
 type S = [number, number, string, number];
@@ -208,16 +260,22 @@ const SMALL: S[] = [
   [29.8, 32.68, "barcha mebellarga", 640],
   [32.78, 34.6, "jami mebellarga", 640],
   [34.68, 36.62, "barcha mebellarga", 1180],
-  [36.67, 37.6, "chegirmalar", 840],
-  [38.3, 39.05, "davom etadi", 1110],
+  [36.67, 37.6, "chegirmalar", 330],
+  [38.3, 39.05, "davom etadi", 1260],
   [39.12, 40.1, "hoziroq", 1300],
   [40.14, 42.75, "izohga + qoldiring", 1300],
   [42.8, 44.25, "ideal mebelga\nobuna bo'ling", 1300],
 ];
 // Tejash yorliqlari
 const SAVE: [number, number, string, number, number][] = [
-  [10.7, 12.15, "−150$", 1110, 600],
-  [16.4, 18.1, "−350$", 1110, 600],
+  [10.7, 12.15, "−150$", 1110, 620],
+  [16.4, 18.1, "−350$", 1110, 620],
+];
+const STAMP: [number, number, string][] = [
+  [10.4, 12.15, "−30%"],
+  [16.1, 18.1, "−39%"],
+  [21.7, 22.9, "HIT"],
+  [35.0, 36.62, "SALE"],
 ];
 // Narx ochilganda kamera "urinadi"
 const PUNCH = [10.14, 15.84, 21.34, 34.68, 2.4];
@@ -257,7 +315,10 @@ export const Mebel: React.FC = () => (
           </Sequence>
         );
       })}
+      <Snow seed="b" n={40} near={false} />
+      <OffthreadVideo src={staticFile("mebel_cut.webm")} transparent />
     </Cam>
+    <Snow seed="f" n={22} near />
     {SMALL.map(([s, e, t, top], i) => (
       <Sequence key={"s" + i} from={F(s)} durationInFrames={F(e) - F(s)}>
         <Small text={t} dur={F(e) - F(s)} top={top} />
@@ -266,6 +327,16 @@ export const Mebel: React.FC = () => (
     {SAVE.map(([s, e, t, top, left], i) => (
       <Sequence key={"v" + i} from={F(s)} durationInFrames={F(e) - F(s)}>
         <Save text={t} dur={F(e) - F(s)} top={top} left={left} />
+      </Sequence>
+    ))}
+    {STAMP.map(([s, e, tx], i) => (
+      <Sequence key={"st" + i} from={F(s)} durationInFrames={F(e) - F(s)}>
+        <Stamp text={tx} dur={F(e) - F(s)} />
+      </Sequence>
+    ))}
+    {[0.1, 34.68, 2.4].map((s, i) => (
+      <Sequence key={"c" + i} from={F(s)} durationInFrames={60}>
+        <Confetti seed={"c" + i} />
       </Sequence>
     ))}
     <Sequence from={F(40.14)} durationInFrames={F(44.25) - F(40.14)}>
