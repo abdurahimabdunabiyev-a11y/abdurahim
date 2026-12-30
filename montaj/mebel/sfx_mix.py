@@ -4,6 +4,8 @@
 import json, subprocess, sys, os
 
 src, items_p, out = sys.argv[1:4]
+audio = sys.argv[4] if len(sys.argv) > 4 else src  # toza nutq manbai (ixtiyoriy)
+G = float(os.environ.get("SFX_GAIN", "0"))  # umumiy kuchaytirish, dB
 D = os.path.dirname(os.path.abspath(__file__)) + "/sfx/"
 items = json.load(open(items_p))
 CARD_ITEMS = {2, 3, 4, 5}
@@ -20,27 +22,27 @@ for i, it in enumerate(items):
     t = it["f0"] / 30
     letters = len(it["text"].replace("\n", ""))
     step = (0.5 if i == 0 else 1.6) * 2 / 30
-    run(t, min(6, (letters + 1) // 2), step, -23)
+    run(t, min(6, (letters + 1) // 2), step, -9 + G)
     if it.get("sub"):
         sd = min(letters * 1.6 + 2, 14) / 30
-        run(t + sd, 2, 0.07, -27)
+        run(t + sd, 2, 0.07, -13 + G)
 # narx kartochkalari: eski narx kirishi, yangi narx chiqishi
 for s, nw in [(6.64, 10.14), (12.84, 15.84)]:
-    run(s, 3, 0.06, -23)
-    run(nw + 0.07, 3, 0.06, -21)
+    run(s, 3, 0.06, -9 + G)
+    run(nw + 0.07, 3, 0.06, -7 + G)
 
-cmd = ["ffmpeg", "-v", "error", "-y", "-i", src]
+cmd = ["ffmpeg", "-v", "error", "-y", "-i", src, "-i", audio]
 for _, name, _, _ in cues:
     cmd += ["-i", D + name + ".mp3"]
 fl = []
-for k, (t, _, db, sp) in enumerate(cues, start=1):
+for k, (t, _, db, sp) in enumerate(cues, start=2):
     ms = max(0, int(t * 1000))
     fl.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,asetrate={int(48000*sp)},aresample=48000,volume={db}dB,adelay={ms}|{ms}[s{k}]")
-mix = "[0:a]aresample=48000,aformat=channel_layouts=stereo[v];[v]" + "".join(f"[s{k}]" for k in range(1, len(cues) + 1))
+mix = "[1:a]aresample=48000,aformat=channel_layouts=stereo[v];[v]" + "".join(f"[s{k}]" for k in range(2, len(cues) + 2))
 fl.append(mix + f"amix=inputs={len(cues) + 1}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]")
 cmd += ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]",
-        "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "20M", "-bufsize", "40M",
-        "-pix_fmt", "yuv420p", "-color_range", "tv", "-profile:v", "high", "-level", "4.2",
+        *(["-c:v", "copy"] if audio != src else ["-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "20M", "-bufsize", "40M",
+        "-pix_fmt", "yuv420p", "-color_range", "tv", "-profile:v", "high", "-level", "4.2"]),
         "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out]
 subprocess.run(cmd, check=True)
 print(len(cues), "ta tiq")
