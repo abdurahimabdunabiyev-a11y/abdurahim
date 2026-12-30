@@ -8,7 +8,7 @@ loadFont({ family: "MS", url: staticFile("MontserratExtraBold.ttf"), weight: "80
 
 const F = (s: number) => Math.round(s * 30);
 const ease = Easing.bezier(0.22, 1, 0.36, 1);
-const GOLD = "#FFC93A";
+const GOLD = "#F6EEDF";
 const DARK = "#3E2503";
 
 // Oltin matn, to'q jigarrang 3D qalinlik — och fonda ham aniq o'qiladi
@@ -18,7 +18,7 @@ const extrude = (n: number) =>
     const c = [Math.round(186 - 120 * t), Math.round(120 - 80 * t), Math.round(14 - 10 * t)];
     return `${(i + 1) * 0.3}px ${i + 1}px 0 rgb(${c.join(",")})`;
   }).join(", ") + ", 0 14px 22px rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.25)";
-const EX_BIG = extrude(10);
+const EX_BIG = "0 2px 0 #D9C7A6, 0 4px 0 #BFA77F, 0 6px 0 #9E875F, 0 8px 0 #7A6544, 0 16px 26px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35)";
 
 type Item = { f0: number; f1: number; text: string; size: number; w: number; h: number };
 type Plan = { box: number[]; H: number[][] };
@@ -46,11 +46,13 @@ const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new" }> =
   const pop = price === "new" ? interpolate(f, [0, 7, 16], [0.86, 1.08, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 1;
   const glow = price === "new" ? interpolate(f, [4, 12, 40], [0, 1, 0.55], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const fromRight = price !== undefined;
+  const shade = interpolate(f, [0, 8, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ transformOrigin: "0 0", transform: m3d(H) }}>
       <div style={{ position: "absolute", left: bx - 60, top: by - 20, width: bw + 120, height: bh + 40, display: "flex", alignItems: "center", justifyContent: "center" }}>
-        {glow > 0 ? <div style={{ position: "absolute", inset: "-10% -5%", background: "radial-gradient(closest-side, rgba(255,201,58,.55), rgba(255,201,58,0))", opacity: glow, filter: "blur(10px)" }} /> : null}
-        <div style={{ position: "relative", textAlign: "center", fontFamily: "MS", fontWeight: 800, fontSize: it.size, lineHeight: 0.95, letterSpacing: "-0.02em", color: price === "old" ? "#FFF3DC" : GOLD, WebkitTextStroke: `2px ${DARK}`, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop})` }}>
+        <div style={{ position: "absolute", inset: "-18% -8%", background: "radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.28) 55%, rgba(0,0,0,0))", opacity: shade, filter: "blur(16px)" }} />
+        {false && glow > 0 ? <div style={{ position: "absolute", inset: "-10% -5%", background: "radial-gradient(closest-side, rgba(255,201,58,.35), rgba(255,201,58,0))", opacity: glow, filter: "blur(10px)" }} /> : null}
+        <div style={{ position: "relative", textAlign: "center", fontFamily: "MS", fontWeight: 800, fontSize: it.size, lineHeight: 0.95, letterSpacing: "-0.02em", color: GOLD, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop})` }}>
           {lines.map((ln, li) => (
             <div key={li} style={{ whiteSpace: "pre" }}>
               {[...ln].map((ch, ci) => {
@@ -114,7 +116,7 @@ const Plus: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const p = interpolate(f, [0, 6, 12], [0.4, 1.08, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const o = interpolate(f, [0, 4, dur - 6, dur], [0, 1, 1, 0], { extrapolateRight: "clamp" });
-  const bar = (w: number, h: number): React.CSSProperties => ({ position: "absolute", left: "50%", top: "50%", width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2, background: GOLD, border: `3px solid ${DARK}`, borderRadius: 12, boxShadow: "0 4px 0 #B97A0D, 0 8px 0 #7A4A06, 0 18px 24px rgba(0,0,0,.5)" });
+  const bar = (w: number, h: number): React.CSSProperties => ({ position: "absolute", left: "50%", top: "50%", width: w, height: h, marginLeft: -w / 2, marginTop: -h / 2, background: "linear-gradient(180deg,#FFF9EF,#E9D9BC)", borderRadius: 14, boxShadow: "0 6px 0 #B39B73, 0 10px 0 #8A744F, 0 22px 30px rgba(0,0,0,.5)" });
   return (
     <div style={{ position: "absolute", left: 540 - 65, top: 1160 - 65 + Math.sin(f / 10) * 4, width: 130, height: 130, opacity: o, transform: `scale(${p})` }}>
       <div style={bar(130, 42)} />
@@ -191,14 +193,8 @@ export const Mebel: React.FC = () => (
     <Sequence from={F(23.9)} durationInFrames={F(25.0) - F(23.9)}>
       <Grid dur={F(25.0) - F(23.9)} from={F(23.9)} />
     </Sequence>
-    {SMALL.map(([s, e, t], i) => (
-      <Sequence key={"s" + i} from={F(s)} durationInFrames={F(e) - F(s)}>
-        <Small text={t} dur={F(e) - F(s)} top={1300} />
-      </Sequence>
-    ))}
     <Sequence from={F(40.14)} durationInFrames={F(44.25) - F(40.14)}>
       <Plus dur={F(44.25) - F(40.14)} />
     </Sequence>
-    <Timer />
   </AbsoluteFill>
 );
