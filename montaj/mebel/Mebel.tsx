@@ -31,7 +31,7 @@ const plan = PLAN as Plan[];
 const m3d = (h: number[]) => `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`;
 
 // Sahnaga yopishgan katta yozuv
-const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new" }> = ({ i, strikeAt, price }) => {
+const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new"; hook?: boolean }> = ({ i, strikeAt, price, hook }) => {
   const f = useCurrentFrame();
   const it = items[i];
   const pl = plan[i];
@@ -58,12 +58,12 @@ const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new" }> =
         <div style={{ position: "absolute", inset: "-18% -8%", background: "radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.28) 55%, rgba(0,0,0,0))", opacity: shade, filter: "blur(16px)" }} />
         {false && glow > 0 ? <div style={{ position: "absolute", inset: "-10% -5%", background: "radial-gradient(closest-side, rgba(255,201,58,.35), rgba(255,201,58,0))", opacity: glow, filter: "blur(10px)" }} /> : null}
         <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", fontFamily: "MS", fontWeight: 800, letterSpacing: "-0.02em", color: GOLD }}>
-        <div style={{ position: "relative", fontSize: it.size, lineHeight: 0.95, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop})` }}>
+        <div style={{ position: "relative", fontSize: it.size, lineHeight: 0.95, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop * (hook ? interpolate(f, [0, 10], [1.55, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 1)})`, filter: hook ? `blur(${interpolate(f, [0, 8], [10, 0], { extrapolateRight: "clamp" })}px)` : undefined }}>
           {lines.map((ln, li) => (
             <div key={li} style={{ whiteSpace: "pre" }}>
               {[...ln].map((ch, ci) => {
                 const k = idx++;
-                const d = k * 1.6;
+                const d = hook ? k * 0.5 : k * 1.6;
                 const p = interpolate(f, [d, d + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
                 const od = outStart + (total - 1 - k) * 0.6;
                 const q = interpolate(f, [od, od + 7], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) });
@@ -177,11 +177,45 @@ const SMALL: S[] = [
   [29.8, 36.62, "barcha mebellarga"],
   [40.14, 44.25, "izohga + qoldiring"],
 ];
+
+// Eski va yangi narx bitta kadrda: eski narx chiziladi, kichrayib tepaga chiqadi, ostidan yangi narx chiqadi
+const PriceCard: React.FC<{ oldP: string; newP: string; sub: string; y: number; strike: number; nw: number; dur: number }> = ({ oldP, newP, sub, y, strike, nw, dur }) => {
+  const f = useCurrentFrame();
+  const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const inP = interpolate(f, [0, 12], [0, 1], { ...cl, easing: ease });
+  const out = interpolate(f, [dur - 9, dur], [1, 0], cl);
+  const sw = interpolate(f, [strike, strike + 7], [0, 1], { ...cl, easing: ease });
+  const mv = interpolate(f, [nw, nw + 12], [0, 1], { ...cl, easing: ease });
+  const np = interpolate(f, [nw + 2, nw + 14], [0, 1], { ...cl, easing: ease });
+  const pop = interpolate(f, [nw + 2, nw + 9, nw + 18], [0.8, 1.1, 1], { ...cl, easing: Easing.out(Easing.cubic) });
+  const dimOld = interpolate(f, [strike, strike + 8], [1, 0.72], cl);
+  const row = (top: number): React.CSSProperties => ({ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center" });
+  return (
+    <AbsoluteFill style={{ opacity: out, filter: `blur(${(1 - out) * 8}px)` }}>
+      <div style={{ position: "absolute", left: 140, right: 140, top: y - 150, height: 520, background: "radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.26) 55%, rgba(0,0,0,0))", opacity: inP, filter: "blur(18px)" }} />
+      <div style={{ ...row(y - 75 - 95 * mv), opacity: inP * dimOld, transform: `translateY(${(1 - inP) * 40}px) scale(${1 - 0.38 * mv})`, filter: `blur(${(1 - inP) * 8}px)` }}>
+        <div style={{ position: "relative", fontFamily: "MS", fontWeight: 800, fontSize: 150, lineHeight: 1, letterSpacing: "-0.02em", color: GOLD, textShadow: EX_BIG }}>
+          {oldP}
+          <div style={{ position: "absolute", left: "-6%", top: "44%", height: 17, width: `${112 * sw}%`, background: "#E0342C", borderRadius: 10, transform: "rotate(-8deg)", transformOrigin: "left center", boxShadow: "0 3px 0 #7E1A16, 0 8px 16px rgba(0,0,0,.45)" }} />
+        </div>
+      </div>
+      <div style={{ ...row(y - 20), opacity: np, transform: `translateX(${(1 - np) * 90}px) scale(${pop})`, filter: `blur(${(1 - np) * 8}px)` }}>
+        <div style={{ fontFamily: "MS", fontWeight: 800, fontSize: 175, lineHeight: 1, letterSpacing: "-0.02em", color: GOLD, textShadow: EX_BIG }}>{newP}</div>
+      </div>
+      <div style={{ ...row(y + 100 + 115 * mv), opacity: interpolate(f, [6, 16], [0, 1], cl), fontFamily: "MS", fontWeight: 800, fontSize: SUB, letterSpacing: "0.04em", color: GOLD, textShadow: EX_SUB }}>{sub}</div>
+    </AbsoluteFill>
+  );
+};
+const CARDS = [
+  { s: 6.64, e: 12.15, oldP: "500$", newP: "350$", sub: "ELEGANT MODEL", y: 520, strike: 9.04, nw: 10.14 },
+  { s: 12.84, e: 18.1, oldP: "900$", newP: "550$", sub: "KLASSIK MODEL", y: 330, strike: 15.36, nw: 15.84 },
+];
+const CARD_ITEMS = new Set([2, 3, 4, 5]);
 const PUNCH = [10.14, 15.84, 21.34];
 
 const Cam: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
-  let s = 1;
+  let s = 1 + interpolate(f, [0, 14], [0.16, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   for (const p of PUNCH) {
     const d = f - F(p);
     if (d >= 0 && d < 30) s += interpolate(d, [0, 6, 30], [0, 0.035, 0], { easing: Easing.inOut(Easing.sin) });
@@ -193,9 +227,14 @@ export const Mebel: React.FC = () => (
   <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
     <Cam>
       <OffthreadVideo src={staticFile("mebel.mp4")} />
-      {items.map((it, i) => (
+      {items.map((it, i) => CARD_ITEMS.has(i) ? null : (
         <Sequence key={"b" + i} from={it.f0} durationInFrames={it.f1 - it.f0}>
-          <Stuck i={i} strikeAt={META[i]?.strike !== undefined ? F(META[i].strike!) - it.f0 : undefined} price={META[i]?.price} />
+          <Stuck i={i} hook={i === 0} strikeAt={META[i]?.strike !== undefined ? F(META[i].strike!) - it.f0 : undefined} price={META[i]?.price} />
+        </Sequence>
+      ))}
+      {CARDS.map((c, k) => (
+        <Sequence key={"c" + k} from={F(c.s)} durationInFrames={F(c.e) - F(c.s)}>
+          <PriceCard oldP={c.oldP} newP={c.newP} sub={c.sub} y={c.y} strike={F(c.strike) - F(c.s)} nw={F(c.nw) - F(c.s)} dur={F(c.e) - F(c.s)} />
         </Sequence>
       ))}
       <OffthreadVideo src={staticFile("mebel_cut.webm")} transparent />
