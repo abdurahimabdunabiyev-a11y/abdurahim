@@ -18,9 +18,11 @@ const extrude = (n: number) =>
     const c = [Math.round(186 - 120 * t), Math.round(120 - 80 * t), Math.round(14 - 10 * t)];
     return `${(i + 1) * 0.3}px ${i + 1}px 0 rgb(${c.join(",")})`;
   }).join(", ") + ", 0 14px 22px rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.25)";
+const SUB = 56;
+const EX_SUB = "0 2px 0 #BFA77F, 0 4px 0 #7A6544, 0 8px 16px rgba(0,0,0,.6)";
 const EX_BIG = "0 2px 0 #D9C7A6, 0 4px 0 #BFA77F, 0 6px 0 #9E875F, 0 8px 0 #7A6544, 0 16px 26px rgba(0,0,0,.55), 0 4px 10px rgba(0,0,0,.35)";
 
-type Item = { f0: number; f1: number; text: string; size: number; w: number; h: number };
+type Item = { f0: number; f1: number; text: string; size: number; w: number; h: number; sub?: string };
 type Plan = { box: number[]; H: number[][] };
 const items = ITEMS as Item[];
 const plan = PLAN as Plan[];
@@ -46,13 +48,17 @@ const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new" }> =
   const pop = price === "new" ? interpolate(f, [0, 7, 16], [0.86, 1.08, 1], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 1;
   const glow = price === "new" ? interpolate(f, [4, 12, 40], [0, 1, 0.55], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
   const fromRight = price !== undefined;
+  const subD = Math.min(total * 1.6 + 2, 14);
+  const subIn = interpolate(f, [subD, subD + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+  const subOut = interpolate(f, [outStart - 2, outStart + 6], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const shade = interpolate(f, [0, 8, dur - 8, dur], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ transformOrigin: "0 0", transform: m3d(H) }}>
       <div style={{ position: "absolute", left: bx - 60, top: by - 20, width: bw + 120, height: bh + 40, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ position: "absolute", inset: "-18% -8%", background: "radial-gradient(closest-side, rgba(0,0,0,.5), rgba(0,0,0,.28) 55%, rgba(0,0,0,0))", opacity: shade, filter: "blur(16px)" }} />
         {false && glow > 0 ? <div style={{ position: "absolute", inset: "-10% -5%", background: "radial-gradient(closest-side, rgba(255,201,58,.35), rgba(255,201,58,0))", opacity: glow, filter: "blur(10px)" }} /> : null}
-        <div style={{ position: "relative", textAlign: "center", fontFamily: "MS", fontWeight: 800, fontSize: it.size, lineHeight: 0.95, letterSpacing: "-0.02em", color: GOLD, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop})` }}>
+        <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", fontFamily: "MS", fontWeight: 800, letterSpacing: "-0.02em", color: GOLD }}>
+        <div style={{ position: "relative", fontSize: it.size, lineHeight: 0.95, textShadow: EX_BIG, opacity: dim, transform: `scale(${pop})` }}>
           {lines.map((ln, li) => (
             <div key={li} style={{ whiteSpace: "pre" }}>
               {[...ln].map((ch, ci) => {
@@ -74,6 +80,10 @@ const Stuck: React.FC<{ i: number; strikeAt?: number; price?: "old" | "new" }> =
           {strikeAt !== undefined ? (
             <div style={{ position: "absolute", left: "-6%", top: "44%", height: it.size * 0.11, width: `${112 * sw}%`, background: "#E0342C", borderRadius: 10, transform: "rotate(-8deg)", transformOrigin: "left center", boxShadow: `0 3px 0 #7E1A16, 0 8px 16px rgba(0,0,0,.45)` }} />
           ) : null}
+        </div>
+        {it.sub ? (
+          <div style={{ marginTop: 18, fontSize: SUB, lineHeight: 1, letterSpacing: "0.04em", textShadow: EX_SUB, whiteSpace: "pre", opacity: Math.min(subIn, subOut), transform: `translateY(${(1 - subIn) * 26}px)`, filter: `blur(${(1 - subIn) * 6 + (1 - subOut) * 6}px)` }}>{it.sub}</div>
+        ) : null}
         </div>
       </div>
     </AbsoluteFill>
@@ -190,11 +200,8 @@ export const Mebel: React.FC = () => (
       ))}
       <OffthreadVideo src={staticFile("mebel_cut.webm")} transparent />
     </Cam>
-    <Sequence from={F(23.9)} durationInFrames={F(25.0) - F(23.9)}>
-      <Grid dur={F(25.0) - F(23.9)} from={F(23.9)} />
-    </Sequence>
-    <Sequence from={F(40.14)} durationInFrames={F(44.25) - F(40.14)}>
-      <Plus dur={F(44.25) - F(40.14)} />
+    <Sequence from={F(40.14)} durationInFrames={F(42.7) - F(40.14)}>
+      <Plus dur={F(42.7) - F(40.14)} />
     </Sequence>
   </AbsoluteFill>
 );
