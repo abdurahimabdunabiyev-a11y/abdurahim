@@ -1,14 +1,66 @@
-{"dir":"/tmp/claude-0/s/172612407861/scratchpad/golib","account":"17841477602480300","isxodnik_ids":"176-186 (-1005869091683)",
-"items":[
-{"n":1,"file":"176_s_01.mp4","caption":"🥇 1-o‘rin — Feruz Salomov!\nXitoy safarining birinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33","posted":"17900475846477303"},
-{"n":2,"file":"177_s_02.mp4","caption":"🥈 2-o‘rin — Sultamurad Janabayev!\nXitoy safarining ikkinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":3,"file":"178_s_03.mp4","caption":"🥉 3-o‘rin — Otabek Sotibov!\nXitoy safarining uchinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":4,"file":"179_s_04.mp4","caption":"🏆 4-o‘rin — Boburjon Xusayinov!\nXitoy safari g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":5,"file":"180_s_05.mp4","caption":"🏆 5-o‘rin — Xasanboy Roximov!\nXitoy safari g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":6,"file":"181_s_06.mp4","caption":"🎱 Barabandan chiqqan g‘olib — Akmaljon aka!\nIsmi barabandan begona mehmon qo‘li bilan chiqdi. Tabriklaymiz! Yanvarda Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":7,"file":"182_s_07.mp4","caption":"🎱 Barabandan chiqqan g‘olib — Akmal aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":8,"file":"183_s_08.mp4","caption":"🎱 Barabandan chiqqan g‘olib — Murod aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":9,"file":"184_s_09.mp4","caption":"🎱 Barabandan chiqqan g‘olib — Adham aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":10,"file":"185_s_10.mp4","caption":"🎱 Barabandan chiqqan g‘olib — Boybo‘ta aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"},
-{"n":11,"file":"186_s_11.mp4","caption":"🎁 Rahbariyat sovg‘asi — Abror aka!\nXitoy safariga rahbariyat sovg‘asi bilan qo‘shildi. Tabriklaymiz, aka! ✈️🇨🇳\n\n📞 +998 78-113-88-33"}
-]}
+{
+ "dir": "/tmp/claude-0/s/172612407861/scratchpad/golib",
+ "account": "17841477602480300",
+ "isxodnik_ids": "176-186 (-1005869091683)",
+ "items": [
+  {
+   "n": 1,
+   "file": "176_s_01.mp4",
+   "caption": "🥇 1-o‘rin — Feruz Salomov!\nXitoy safarining birinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33",
+   "posted": "17900475846477303"
+  },
+  {
+   "n": 2,
+   "file": "177_s_02.mp4",
+   "caption": "🥈 2-o‘rin — Sultamurad Janabayev!\nXitoy safarining ikkinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33",
+   "posted": "2x: 13:23 va 13:50 UTC (dublikat — bittasini ilovada o'chirish kerak)"
+  },
+  {
+   "n": 3,
+   "file": "178_s_03.mp4",
+   "caption": "🥉 3-o‘rin — Otabek Sotibov!\nXitoy safarining uchinchi g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33",
+   "posted": "18111031154645284"
+  },
+  {
+   "n": 4,
+   "file": "179_s_04.mp4",
+   "caption": "🏆 4-o‘rin — Boburjon Xusayinov!\nXitoy safari g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 5,
+   "file": "180_s_05.mp4",
+   "caption": "🏆 5-o‘rin — Xasanboy Roximov!\nXitoy safari g‘olibi. Tabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 6,
+   "file": "181_s_06.mp4",
+   "caption": "🎱 Barabandan chiqqan g‘olib — Akmaljon aka!\nIsmi barabandan begona mehmon qo‘li bilan chiqdi. Tabriklaymiz! Yanvarda Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 7,
+   "file": "182_s_07.mp4",
+   "caption": "🎱 Barabandan chiqqan g‘olib — Akmal aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 8,
+   "file": "183_s_08.mp4",
+   "caption": "🎱 Barabandan chiqqan g‘olib — Murod aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 9,
+   "file": "184_s_09.mp4",
+   "caption": "🎱 Barabandan chiqqan g‘olib — Adham aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 10,
+   "file": "185_s_10.mp4",
+   "caption": "🎱 Barabandan chiqqan g‘olib — Boybo‘ta aka!\nTabriklaymiz, aka! Yanvarda birga Xitoyga uchamiz ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  },
+  {
+   "n": 11,
+   "file": "186_s_11.mp4",
+   "caption": "🎁 Rahbariyat sovg‘asi — Abror aka!\nXitoy safariga rahbariyat sovg‘asi bilan qo‘shildi. Tabriklaymiz, aka! ✈️🇨🇳\n\n📞 +998 78-113-88-33"
+  }
+ ],
+ "qoida": "execute_action timeout bersa QAYTA URMANG: 2 daqiqa kutib get_action_history bilan tekshiring. Har safar JSON'dagi 'posted' bo'lmagan birinchi itemni joylang."
+}
