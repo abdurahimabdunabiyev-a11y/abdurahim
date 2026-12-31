@@ -1,0 +1,572 @@
+{
+ "total": 33.81,
+ "cuts": [
+  0,
+  3.7,
+  10.56,
+  16.11,
+  21.37,
+  29.71
+ ],
+ "caps2": [
+  {
+   "start": 0.0,
+   "end": 2.06,
+   "l1": [
+    {
+     "t": "Gaz",
+     "at": 0.12,
+     "hl": false
+    },
+    {
+     "t": "va",
+     "at": 0.6,
+     "hl": false
+    },
+    {
+     "t": "svet",
+     "at": 0.68,
+     "hl": true
+    },
+    {
+     "t": "muammosi",
+     "at": 0.88,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "bo‘lgan",
+     "at": 1.38,
+     "hl": false
+    },
+    {
+     "t": "paytda",
+     "at": 1.6,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 2.06,
+   "end": 3.76,
+   "l1": [
+    {
+     "t": "uyga",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "panel",
+     "at": 0.28,
+     "hl": false
+    },
+    {
+     "t": "qo‘ydirsam",
+     "at": 0.58,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "nima",
+     "at": 1.04,
+     "hl": false
+    },
+    {
+     "t": "bo‘ladi?",
+     "at": 1.22,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 3.76,
+   "end": 6.8,
+   "l1": [
+    {
+     "t": "Hozir",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "hamma",
+     "at": 0.6,
+     "hl": false
+    },
+    {
+     "t": "xonadonda",
+     "at": 1.0,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "gaz",
+     "at": 1.72,
+     "hl": false
+    },
+    {
+     "t": "va",
+     "at": 1.94,
+     "hl": false
+    },
+    {
+     "t": "svet",
+     "at": 2.06,
+     "hl": true
+    },
+    {
+     "t": "muammosi",
+     "at": 2.34,
+     "hl": false
+    },
+    {
+     "t": "bor",
+     "at": 2.8,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 6.8,
+   "end": 9.4,
+   "l1": [
+    {
+     "t": "Agar",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "xonadoningizda",
+     "at": 0.48,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "chiroq",
+     "at": 1.3,
+     "hl": true
+    },
+    {
+     "t": "o‘chmasligini",
+     "at": 1.44,
+     "hl": false
+    },
+    {
+     "t": "xohlasangiz",
+     "at": 2.0,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 9.4,
+   "end": 10.52,
+   "l1": [
+    {
+     "t": "videoni",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "oxirigacha",
+     "at": 0.36,
+     "hl": false
+    },
+    {
+     "t": "ko‘ring",
+     "at": 0.58,
+     "hl": false
+    }
+   ],
+   "l2": []
+  },
+  {
+   "start": 10.52,
+   "end": 14.44,
+   "l1": [
+    {
+     "t": "Svet",
+     "at": 0.04,
+     "hl": true
+    },
+    {
+     "t": "o‘chishi",
+     "at": 0.82,
+     "hl": false
+    },
+    {
+     "t": "mumkin,",
+     "at": 1.18,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "lekin",
+     "at": 1.54,
+     "hl": false
+    },
+    {
+     "t": "xonadoningizga",
+     "at": 1.98,
+     "hl": false
+    },
+    {
+     "t": "panel",
+     "at": 2.68,
+     "hl": false
+    },
+    {
+     "t": "o‘rnatgan",
+     "at": 3.02,
+     "hl": false
+    },
+    {
+     "t": "bo‘lsangiz",
+     "at": 3.36,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 14.44,
+   "end": 16.12,
+   "l1": [
+    {
+     "t": "xonadoningizda",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "doim",
+     "at": 0.66,
+     "hl": true
+    }
+   ],
+   "l2": [
+    {
+     "t": "chiroq",
+     "at": 0.88,
+     "hl": true
+    },
+    {
+     "t": "bo‘ladi",
+     "at": 1.2,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 16.12,
+   "end": 19.14,
+   "l1": [
+    {
+     "t": "Hamma",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "qachon",
+     "at": 0.68,
+     "hl": false
+    },
+    {
+     "t": "elektr",
+     "at": 0.92,
+     "hl": false
+    },
+    {
+     "t": "kelarkin",
+     "at": 1.7,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "deb",
+     "at": 2.14,
+     "hl": false
+    },
+    {
+     "t": "kutib",
+     "at": 2.22,
+     "hl": false
+    },
+    {
+     "t": "o‘tirganda",
+     "at": 2.34,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 19.14,
+   "end": 21.38,
+   "l1": [
+    {
+     "t": "siz",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "bemalol",
+     "at": 0.18,
+     "hl": false
+    },
+    {
+     "t": "elektrdan",
+     "at": 0.66,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "foydalanib",
+     "at": 1.12,
+     "hl": false
+    },
+    {
+     "t": "tursangiz",
+     "at": 1.42,
+     "hl": false
+    },
+    {
+     "t": "bo‘ladi",
+     "at": 1.94,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 21.38,
+   "end": 23.32,
+   "l1": [
+    {
+     "t": "Lekin",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "buning",
+     "at": 0.68,
+     "hl": false
+    },
+    {
+     "t": "uchun",
+     "at": 0.92,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "xonadoningizga",
+     "at": 1.32,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 23.32,
+   "end": 25.76,
+   "l1": [
+    {
+     "t": "akkumulyator",
+     "at": 0.04,
+     "hl": true
+    },
+    {
+     "t": "va",
+     "at": 0.54,
+     "hl": false
+    },
+    {
+     "t": "gibrid",
+     "at": 0.64,
+     "hl": true
+    },
+    {
+     "t": "invertor",
+     "at": 1.08,
+     "hl": true
+    }
+   ],
+   "l2": [
+    {
+     "t": "qo‘ydirishingiz",
+     "at": 1.52,
+     "hl": false
+    },
+    {
+     "t": "kerak",
+     "at": 2.06,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 25.76,
+   "end": 28.38,
+   "l1": [
+    {
+     "t": "Agar",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "buni",
+     "at": 0.64,
+     "hl": false
+    },
+    {
+     "t": "qo‘ydirmasangiz,",
+     "at": 0.82,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "hammaga",
+     "at": 1.66,
+     "hl": false
+    },
+    {
+     "t": "o‘xshab",
+     "at": 2.26,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 28.38,
+   "end": 30.39,
+   "l1": [
+    {
+     "t": "xonadoningizda",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "svet",
+     "at": 0.48,
+     "hl": true
+    },
+    {
+     "t": "bo‘lmaydi",
+     "at": 0.8,
+     "hl": true
+    }
+   ],
+   "l2": []
+  },
+  {
+   "start": 30.39,
+   "end": 32.33,
+   "l1": [
+    {
+     "t": "Xonadoningizda",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "kuniga",
+     "at": 0.58,
+     "hl": false
+    }
+   ],
+   "l2": [
+    {
+     "t": "necha",
+     "at": 0.98,
+     "hl": false
+    },
+    {
+     "t": "marta",
+     "at": 1.14,
+     "hl": false
+    },
+    {
+     "t": "svet",
+     "at": 1.36,
+     "hl": true
+    },
+    {
+     "t": "o‘chadi?",
+     "at": 1.54,
+     "hl": false
+    }
+   ]
+  },
+  {
+   "start": 32.33,
+   "end": 33.81,
+   "l1": [
+    {
+     "t": "Izohlarda",
+     "at": 0.04,
+     "hl": false
+    },
+    {
+     "t": "yozib",
+     "at": 0.52,
+     "hl": false
+    },
+    {
+     "t": "qoldiring",
+     "at": 0.78,
+     "hl": false
+    },
+    {
+     "t": "👇",
+     "at": 0.9,
+     "hl": false
+    }
+   ],
+   "l2": []
+  }
+ ],
+ "cutaways": [
+  {
+   "src": "svet_b_shamlar.mp4",
+   "trim": 4.0,
+   "start": 5.43,
+   "end": 6.91
+  },
+  {
+   "src": "svet_b_sham.mp4",
+   "trim": 1.0,
+   "start": 10.56,
+   "end": 12.06
+  },
+  {
+   "src": "svet_b_panel.mp4",
+   "trim": 3.0,
+   "start": 13.1,
+   "end": 14.36
+  },
+  {
+   "src": "svet_b_lampa.mp4",
+   "trim": 3.75,
+   "start": 15.05,
+   "end": 16.11
+  },
+  {
+   "src": "svet_b_sham.mp4",
+   "trim": 10.3,
+   "start": 28.37,
+   "end": 29.71
+  }
+ ],
+ "punch": [
+  [
+   23.31,
+   25.75
+  ],
+  [
+   32.32,
+   33.81
+  ]
+ ]
+}
