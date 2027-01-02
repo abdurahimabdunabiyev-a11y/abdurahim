@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📰 Soha yangiliklari: 2027-yilda qaysi loyihalar ishga tushadi</b>\n\nAkalar, bu yil O'zbekistonda katta quyosh loyihalari kutilyapti:\n\n<b>1. Samarqand, ACWA Power.</b> 1000 MW quyosh stansiyasi va katta akkumulyator. Akkumulyator 2027-yil birinchi yarmida, stansiya to'liq — yil oxirida.\n<b>2. Qashqadaryo, G'uzor (Masdar).</b> 300 MW quyosh va 75 MWh akkumulyator, 2027-yilda.\n<b>3. Xitoyda xomashyo</b> — plastina va element narxi dekabrda ham tushdi.\n\nUstaga xulosa: davlat ham akkumulyatorga o'tyapti — uy va biznes mijozlari ham akkumulyator haqida ko'proq so'raydi.\n\n<i>Manba: Trend.Az, Energetika vazirligi, InfoLink</i>\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, mijozlaringiz akkumulyator so'rayaptimi?",
+   "options": [
+    "Ha, ko'pchilik",
+    "Ba'zilari",
+    "Deyarli so'ramaydi",
+    "Narxini eshitib voz kechadi"
+   ]
+  }
+ ]
+}

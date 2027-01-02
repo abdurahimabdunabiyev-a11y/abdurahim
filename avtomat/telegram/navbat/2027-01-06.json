@@ -1,0 +1,27 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🛠 Montaj maktabi: panelni qanday burchakda qo'yish kerak?</b>\n\nAkalar, burchak noto'g'ri bo'lsa, panel butun yil kam tok beradi.\n\n• <b>Yil bo'yi uchun:</b> Toshkent atrofida taxminan 30–35° — janubga qaratib.\n• <b>Qishda ko'proq kerak bo'lsa:</b> tikroq qo'ying (40° va undan ko'p) — quyosh past turadi.\n• <b>Juda tekis qo'ymang</b> (10° dan kam): chang va qor yotib qoladi, yomg'ir yuvmaydi.\n\nUstaga xulosa: tom tekis bo'lsa ham konstruksiya bilan burchak bering — bu yil davomida o'zini oqlaydi.\n\nSiz qanday burchakda qo'yasiz? So'rovnomada belgilang 👇\n\n<i>Manba: PVGIS (Yevropa Komissiyasi)</i>\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, tomga panelni odatda qanday burchakda qo'yasiz?",
+   "options": [
+    "0–15° (deyarli tekis)",
+    "15–30°",
+    "30–40°",
+    "Tom qanday bo'lsa shunday",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

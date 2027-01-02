@@ -1,0 +1,27 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>🇨🇳 Xitoy: g'oliblarimiz zavodlarda</b>\n\nAkalar, g'oliblarimiz shu hafta Xitoyda. Reja bo'yicha LONGi, Deye va Ronma zavodlariga boradi, keyin Xitoy bo'ylab sayohat.\n\nZavodda nimalarni ko'rishadi:\n• panel qanday yig'iladi\n• qanday sinovdan o'tadi\n• invertor qanday yig'iladi\n\nKadrlarni shu kanalda va Instagram'da ko'rsatamiz.\n\nG'oliblarimizga yaxshi yo'l tilab, ❤️ bosib qo'ying!\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, g'oliblarimiz zavodda nimani so'rab kelishini xohlaysiz?",
+   "options": [
+    "Panel sinovi qanday o'tadi",
+    "Kafolat qanday beriladi",
+    "Yangi texnologiyalar",
+    "Narx qanday shakllanadi",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

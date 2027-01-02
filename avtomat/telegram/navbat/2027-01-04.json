@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📊 Narx indeksi — 4-yanvar</b>\n\nAkalar, Xitoyda panel narxi yil oxirida joyida turdi.\n\n• <b>Zavoddan chiqish narxi</b> (TOPCon panel, chet elga): vattiga o'rtacha 0,112 dollar. Ya'ni 600 W panel — taxminan 67 dollar, yo'l va bojsiz.\n• <b>Xitoy ichida</b> — vattiga 0,65–0,76 yuan.\n• <b>Xomashyo</b> (plastina va element) arzonlashishda davom etyapti.\n\nUstaga xulosa: yanvar boshida keskin o'zgarish kutilmayapti. Mijozga narx aytganda shuni hisobga oling.\n\nNarx bo'yicha savol bo'lsa — izohga yozing 👇\n\n<i>Manba: InfoLink (17–23-dekabr), OPIS</i>\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, narx yangiliklarini qanday ko'rish sizga qulay?",
+   "options": [
+    "Har dushanba qisqa post",
+    "Har kuni bitta raqam",
+    "Oyda bitta katta tahlil",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

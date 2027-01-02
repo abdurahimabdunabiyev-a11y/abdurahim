@@ -1,0 +1,21 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>📌 Hafta xulosasi</b>\n\nAkalar, bu hafta kanalda:\n\n• <b>Narx</b> — Xitoyda joyida: vattiga o'rtacha 0,112 dollar.\n• <b>Ikki tomonli panel</b> — yerga va baland konstruksiyaga foydali.\n• <b>Burchak</b> — Toshkent atrofida yil bo'yi uchun 30–35°.\n• <b>Panel olish</b> — qadoq, seriya raqami, hujjat.\n• <b>Uy uchun 5 kVt</b> — 9 ta panel, 5 kVt invertor.\n• <b>Xitoy</b> — g'oliblarimiz zavodlarda.\n\nBugun yakshanba, omborimiz dam oladi. Dushanbadan yana kutamiz!\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, keyingi hafta nima haqida gaplashamiz?",
+   "options": [
+    "Narx yangiliklari",
+    "Uy stansiyasini hisoblash",
+    "Akkumulyator tanlash",
+    "Xitoydan kadrlar",
+    "Izohda o'zim yozaman 👇"
+   ]
+  }
+ ]
+}

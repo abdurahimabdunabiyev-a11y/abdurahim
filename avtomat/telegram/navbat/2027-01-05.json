@@ -1,0 +1,26 @@
+{
+ "slots": [
+  {
+   "time": "09:00",
+   "type": "text",
+   "text": "<b>⚖️ Qaysi biri yaxshi: bir tomonli yoki ikki tomonli panel?</b>\n\nAkalar, ikki tomonli panel (bifacial) orqa tomoni bilan ham yorug'lik oladi — yerdan qaytgan nurni.\n\n• <b>Qachon foyda beradi:</b> panel yerdan baland tursa, tagi oq yoki ochiq rangli bo'lsa (shag'al, qor, oq tom). Odatda 5–10% atrofida qo'shimcha tok beradi.\n• <b>Qachon farqi kam:</b> panel tomga yopishtirib qo'yilsa, tagi qoramtir bo'lsa. Orqasiga nur tushmaydi.\n\nUstaga xulosa: yerga va baland konstruksiyaga — ikki tomonli; tomga zich — farqi kam.\n\nSiz qaysini ko'proq qo'yasiz? Pastdagi so'rovnomada belgilang 👇\n\n<i>Manba: NREL tadqiqotlari</i>\n\nPremium Solar — optom quyosh panellari\n📞 +998 78-113-88-33"
+  },
+  {
+   "time": "12:00",
+   "type": "inbox",
+   "kind": "video_note",
+   "skip": true
+  },
+  {
+   "time": "17:45",
+   "type": "poll",
+   "question": "Akalar, siz ko'proq qaysi panelni o'rnatasiz?",
+   "options": [
+    "Bir tomonli",
+    "Ikki tomonli (bifacial)",
+    "Mijoz nima desa",
+    "Farqini bilmayman 🙂"
+   ]
+  }
+ ]
+}

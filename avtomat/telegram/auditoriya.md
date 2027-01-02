@@ -14,6 +14,14 @@ Bu faylni har shanba haftalik navbat yozuvchi yangilaydi (`poster.py statistika`
 > 5. Real rasm (foto_baza/, rasmlar/) bo'lsa — haftada 2 post rasm bilan. Dumaloq video eng kuchli format — 12:00 slot jamoa videosi uchun.
 > 6. Har shanba: o'tgan haftadagi qarorlar ishladimi — raqam bilan tekshir, ishlamasa o'zgartir va sababini shu faylga yoz.
 
+## 2027-01-02 (shanba tahlili)
+- Eng ko'p (27-dek – 2-yan): 28-dek kechki "Safar rejasi: 8 kun" 1770, 27-dek "Xitoy safari: g'oliblar tayyorlanmoqda" 478, 28-dek "Hafta xulosasi" 469.
+- Eng kam: 1-yan 21:02–21:07 ketma-ket 4 post — 135, 151, 163, 176 (bir vaqtda ko'p post bir-birining ko'rishini bo'ldi). Ertalabki postlar ham pasaygan: 29-dek 382 → 30-dek 335 → 31-dek 296 → 1-yan 253 (bayram kunlari).
+- So'rovnomalar: "2027-yilda kanalda nima ko'proq" (34 ovoz) — narx yangiliklari 76%; "mijozlar nimani so'raydi" (33 ovoz) — uy uchun kichik stansiya 45%, akkumulyatorli tizim 39%, katta stansiya 3%.
+- Xulosa: Xitoy safari posti eng ko'p ko'rilgan; auditoriya narx va uy stansiyasini so'rayapti.
+- O'tgan qarorlar: kuniga 2 post qoidasi 1-yanvarda buzildi (4 ta post birdan) — natija past; zavod videosi hali yo'q (safar 4-yanvardan).
+- Qarorlar (4–10-yan): 1) narx mavzusi: dushanba indeksi + so'rovnoma orqali qanday ko'rish qulayligini so'rash; 2) uy uchun 5 kVt va akkumulyator postlari (45% / 39% so'ragan); 3) safar kadrlari kelishi bilan Xitoy postlari — eng ko'p ko'riladigan mavzu.
+
 ## 2026-12-26 (shanba tahlili)
 - Eng ko'p (20–26-dek): 20-dek "Xitoy safari: kim boradi?" 493, 22-dek "25-dekabr, 20:00 — jonli efir" 473, 20-dek poll "Xitoy zavodida nimani so'raysiz" 453.
 - Eng kam: 25-dek efir kuni kechki postlar — "10 daqiqa!" 169, "Efirni ko'rganlarga rahmat" 171, "20 daqiqa qoldi" 176 (efir kuni 30+ post chiqdi, har biri kam ko'rildi).
